@@ -1,0 +1,9 @@
+
+public enum AppState
+{
+    Bootstrap,
+    Authentication,
+    StudentHub,
+    TeachersHub,
+    Gameplay
+}
