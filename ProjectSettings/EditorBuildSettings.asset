@@ -6,8 +6,17 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/Bootstrap.unity
+    guid: cbc57edb000433e419609b8f0a3913c6
+  - enabled: 1
+    path: Assets/Scenes/Authentication.unity
+    guid: 61fdcd47fd4178442a00b6db67f42471
+  - enabled: 1
     path: Assets/Scenes/StudentHub.unity
     guid: 5c1f7a2a79b84e1458e6e8a199b02aab
+  - enabled: 1
+    path: Assets/Scenes/TeachersHub.unity
+    guid: 352b728cb31627d4aa9e09f4f8b7c66f
   - enabled: 1
     path: Assets/Scenes/MaryShelleyHome.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
