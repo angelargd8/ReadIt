@@ -1,11 +1,11 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class RelatoCap3 : MonoBehaviour, IDragHandler
 {
+    [SerializeField] private AppEventChannelsSO events;
     [SerializeField] private Button panelTexto;
     [SerializeField] private TMP_Text textoRelato;
     [SerializeField] private Button panelFrankenstein;
@@ -72,7 +72,8 @@ public class RelatoCap3 : MonoBehaviour, IDragHandler
                 break;
             case Etapa.Cierre:
                 panelTexto.interactable = false;
-                SceneManager.LoadScene("Bookshelf");
+                if (events == null || !events.TryRequestStudentHub())
+                    SceneFlowManager.LoadStandalone("StudentHub");
                 break;
         }
     }

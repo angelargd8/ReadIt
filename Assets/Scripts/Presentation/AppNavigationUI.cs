@@ -1,9 +1,13 @@
+using System.Collections;
 using UnityEngine;
 
 public class AppNavigationUI : MonoBehaviour
 {
     [SerializeField]
     private AppEventChannelsSO events;
+
+    [SerializeField] private AudioClip openBookSound;
+    private bool openingBook;
 
     public void LoginAsStudent()
     {
@@ -22,7 +26,31 @@ public class AppNavigationUI : MonoBehaviour
 
     public void OpenGameplay()
     {
+        if (openingBook)
+            return;
+
+        if (openBookSound != null && AudioManager.Instance != null)
+        {
+            StartCoroutine(OpenAfterBookSound());
+            return;
+        }
+
         events.RequestGameplay();
+    }
+
+    private IEnumerator OpenAfterBookSound()
+    {
+        openingBook = true;
+        AudioManager.Instance.PlaySFX(openBookSound);
+        yield return new WaitForSecondsRealtime(openBookSound.length);
+        openingBook = false;
+        events.RequestGameplay();
+    }
+
+    private void OnDisable()
+    {
+        StopAllCoroutines();
+        openingBook = false;
     }
 
     public void ReturnToStudentHub()

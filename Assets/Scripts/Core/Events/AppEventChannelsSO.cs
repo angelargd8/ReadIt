@@ -10,6 +10,7 @@ public class AppEventChannelsSO : ScriptableObject
     public event Action<UserRole> LoginRequested;
     public event Action LogoutRequested;
     public event Action GameplayRequested;
+    public event Action TimelineRequested;
     public event Action StudentHubRequested;
 
     // Notifications
@@ -33,6 +34,24 @@ public class AppEventChannelsSO : ScriptableObject
     public void RequestStudentHub()
     {
         StudentHubRequested?.Invoke();
+    }
+
+    public bool TryRequestStudentHub()
+    {
+        if (StudentHubRequested == null)
+            return false;
+
+        RequestStudentHub();
+        return true;
+    }
+
+    public bool TryRequestTimeline()
+    {
+        if (TimelineRequested == null)
+            return false;
+
+        TimelineRequested.Invoke();
+        return true;
     }
 
     public void RaiseStateChanged(AppState state)

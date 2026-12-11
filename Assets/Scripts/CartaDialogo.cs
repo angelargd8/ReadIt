@@ -1,9 +1,9 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class CartaDialogo : MonoBehaviour
 {
+    [SerializeField] private AppEventChannelsSO events;
     [Header("UI")]
     [SerializeField] private GameObject panelTexto;
     [SerializeField] private TMP_Text textoUI;
@@ -90,12 +90,7 @@ public class CartaDialogo : MonoBehaviour
         cartaLeida = true;
 
         panelTexto.SetActive(false);
-        CambiarDeEscena();
-    }
-
-        void CambiarDeEscena()
-    {
-        // Puedes usar el nombre exacto de tu escena entre comillas
-        SceneManager.LoadScene("Timeline");
+        if (events == null || !events.TryRequestTimeline())
+            SceneFlowManager.LoadStandalone("Timeline");
     }
 }

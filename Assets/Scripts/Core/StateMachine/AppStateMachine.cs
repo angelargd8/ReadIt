@@ -26,6 +26,8 @@ public class AppStateMachine : MonoBehaviour
     private string gameplayScene
         = "Cap3";
 
+    [SerializeField] private string timelineScene = "Timeline";
+
     [Header("Runtime State")]
     [SerializeField]
     private AppState currentState
@@ -56,6 +58,7 @@ public class AppStateMachine : MonoBehaviour
         events.LoginRequested += HandleLogin;
         events.LogoutRequested += HandleLogout;
         events.GameplayRequested += HandleGameplay;
+        events.TimelineRequested += HandleTimeline;
         events.StudentHubRequested += HandleStudentHub;
     }
 
@@ -67,6 +70,7 @@ public class AppStateMachine : MonoBehaviour
         events.LoginRequested -= HandleLogin;
         events.LogoutRequested -= HandleLogout;
         events.GameplayRequested -= HandleGameplay;
+        events.TimelineRequested -= HandleTimeline;
         events.StudentHubRequested -= HandleStudentHub;
     }
 
@@ -126,9 +130,18 @@ public class AppStateMachine : MonoBehaviour
             gameplayScene);
     }
 
-    private void HandleStudentHub()
+    private void HandleTimeline()
     {
         if (currentState != AppState.Gameplay ||
+            session.CurrentRole != UserRole.Student)
+            return;
+
+        RequestTransition(AppState.Timeline, timelineScene);
+    }
+
+    private void HandleStudentHub()
+    {
+        if ((currentState != AppState.Gameplay && currentState != AppState.Timeline) ||
             session.CurrentRole != UserRole.Student)
             return;
 

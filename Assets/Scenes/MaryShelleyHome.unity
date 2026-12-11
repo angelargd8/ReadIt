@@ -2055,6 +2055,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0dc30d1641ab514280da065463daa77, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CartaDialogo
+  events: {fileID: 11400000, guid: 9ead5899c6f2bd74aa0281e993b8d987, type: 2}
   panelTexto: {fileID: 1300891029}
   textoUI: {fileID: 1241472888}
   textos:

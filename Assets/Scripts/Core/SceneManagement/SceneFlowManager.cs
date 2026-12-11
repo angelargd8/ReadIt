@@ -4,6 +4,9 @@ using UnityEngine.SceneManagement;
 
 public class SceneFlowManager : MonoBehaviour
 {
+    public const string LoadingScene = "Loading";
+    [SerializeField, Min(0f)] private float minimumLoadingSeconds = 0.5f;
+
     private Scene currentContentScene;
 
     public bool CanLoadScene(string sceneName)
@@ -11,18 +14,22 @@ public class SceneFlowManager : MonoBehaviour
         if (string.IsNullOrWhiteSpace(sceneName))
             return false;
 
-        if (sceneName == gameObject.scene.name)
+        if (sceneName == gameObject.scene.name || sceneName == LoadingScene)
             return false;
 
-        return Application.CanStreamedLevelBeLoaded(
-            sceneName);
+        return Application.CanStreamedLevelBeLoaded(LoadingScene)
+            && Application.CanStreamedLevelBeLoaded(sceneName);
     }
 
     public IEnumerator LoadScene(string sceneName)
     {
         Debug.Log($"[SceneFlow] Loading {sceneName}");
 
-        SceneManager.SetActiveScene(gameObject.scene);
+        yield return SceneManager.LoadSceneAsync(LoadingScene, LoadSceneMode.Additive);
+        Scene loading = SceneManager.GetSceneByName(LoadingScene);
+        SceneManager.SetActiveScene(loading);
+        float visibleUntil = Time.realtimeSinceStartup + minimumLoadingSeconds;
+        yield return null;
 
         if (currentContentScene.IsValid() &&
             currentContentScene.isLoaded)
@@ -31,16 +38,44 @@ public class SceneFlowManager : MonoBehaviour
                 currentContentScene);
         }
 
-        yield return SceneManager.LoadSceneAsync(
-            sceneName,
-            LoadSceneMode.Additive);
+        AsyncOperation destination = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
+        destination.allowSceneActivation = false;
+        while (Time.realtimeSinceStartup < visibleUntil)
+            yield return null;
+        destination.allowSceneActivation = true;
+        yield return destination;
 
         currentContentScene =
             SceneManager.GetSceneByName(sceneName);
 
         SceneManager.SetActiveScene(
             currentContentScene);
+        yield return SceneManager.UnloadSceneAsync(loading);
 
         Debug.Log($"[SceneFlow] Loaded {sceneName}");
+    }
+
+    // Also support playing a content scene directly in the Editor, without Bootstrap.
+    public static void LoadStandalone(string sceneName)
+    {
+        if (FindFirstObjectByType<SceneFlowManager>() != null)
+            return;
+
+        Scene previous = SceneManager.GetActiveScene();
+        var host = new GameObject(nameof(SceneFlowManager));
+        DontDestroyOnLoad(host);
+        var flow = host.AddComponent<SceneFlowManager>();
+        flow.currentContentScene = previous;
+        flow.StartCoroutine(flow.LoadStandaloneAndFinish(sceneName));
+    }
+
+    private IEnumerator LoadStandaloneAndFinish(string sceneName)
+    {
+        if (CanLoadScene(sceneName))
+            yield return LoadScene(sceneName);
+        else
+            Debug.LogError($"[SceneFlow] Cannot load {LoadingScene} or {sceneName}.");
+
+        Destroy(gameObject);
     }
 }

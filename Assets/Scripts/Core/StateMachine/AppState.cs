@@ -5,5 +5,6 @@ public enum AppState
     Authentication,
     StudentHub,
     TeachersHub,
-    Gameplay
+    Gameplay,
+    Timeline
 }
