@@ -6,5 +6,8 @@ public enum AppState
     StudentHub,
     TeachersHub,
     Gameplay,
-    Timeline
+    Timeline,
+    Profile,
+    ConfigTipografias,
+    ConfigIdiomas
 }

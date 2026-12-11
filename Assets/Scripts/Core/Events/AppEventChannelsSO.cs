@@ -12,6 +12,7 @@ public class AppEventChannelsSO : ScriptableObject
     public event Action GameplayRequested;
     public event Action TimelineRequested;
     public event Action StudentHubRequested;
+    public event Action<AppState> StudentMenuRequested;
 
     // Notifications
     public event Action<AppState> StateChanged;
@@ -51,6 +52,15 @@ public class AppEventChannelsSO : ScriptableObject
             return false;
 
         TimelineRequested.Invoke();
+        return true;
+    }
+
+    public bool TryRequestStudentMenu(AppState menu)
+    {
+        if (StudentMenuRequested == null)
+            return false;
+
+        StudentMenuRequested.Invoke(menu);
         return true;
     }
 

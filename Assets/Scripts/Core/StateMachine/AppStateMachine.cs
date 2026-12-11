@@ -60,6 +60,7 @@ public class AppStateMachine : MonoBehaviour
         events.GameplayRequested += HandleGameplay;
         events.TimelineRequested += HandleTimeline;
         events.StudentHubRequested += HandleStudentHub;
+        events.StudentMenuRequested += HandleStudentMenu;
     }
 
     private void OnDisable()
@@ -72,6 +73,7 @@ public class AppStateMachine : MonoBehaviour
         events.GameplayRequested -= HandleGameplay;
         events.TimelineRequested -= HandleTimeline;
         events.StudentHubRequested -= HandleStudentHub;
+        events.StudentMenuRequested -= HandleStudentMenu;
     }
 
     private void Start()
@@ -141,13 +143,30 @@ public class AppStateMachine : MonoBehaviour
 
     private void HandleStudentHub()
     {
-        if ((currentState != AppState.Gameplay && currentState != AppState.Timeline) ||
+        if ((currentState != AppState.Gameplay && currentState != AppState.Timeline && currentState != AppState.Profile) ||
             session.CurrentRole != UserRole.Student)
             return;
 
         RequestTransition(
             AppState.StudentHub,
             studentHubScene);
+    }
+
+    private void HandleStudentMenu(AppState menu)
+    {
+        if (session.CurrentRole != UserRole.Student)
+            return;
+
+        bool allowed = menu switch
+        {
+            AppState.Profile => currentState == AppState.StudentHub ||
+                                currentState == AppState.ConfigTipografias || currentState == AppState.ConfigIdiomas,
+            AppState.ConfigTipografias or AppState.ConfigIdiomas => currentState == AppState.Profile,
+            _ => false
+        };
+
+        if (allowed)
+            RequestTransition(menu, menu.ToString());
     }
 
     private void RequestTransition(

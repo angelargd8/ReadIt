@@ -55,6 +55,17 @@ public class AppNavigationUI : MonoBehaviour
 
     public void ReturnToStudentHub()
     {
-        events.RequestStudentHub();
+        if (!events.TryRequestStudentHub())
+            SceneFlowManager.LoadStandalone("StudentHub");
+    }
+
+    public void OpenProfile() => OpenStudentMenu(AppState.Profile);
+    public void OpenFontSettings() => OpenStudentMenu(AppState.ConfigTipografias);
+    public void OpenLanguageSettings() => OpenStudentMenu(AppState.ConfigIdiomas);
+
+    private void OpenStudentMenu(AppState menu)
+    {
+        if (!events.TryRequestStudentMenu(menu))
+            SceneFlowManager.LoadStandalone(menu.ToString());
     }
 }
