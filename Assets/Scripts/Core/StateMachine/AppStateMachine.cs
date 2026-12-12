@@ -14,6 +14,8 @@ public class AppStateMachine : MonoBehaviour
     private string authenticationScene
         = "Authentication";
 
+    [SerializeField] private string loginScene = "Login";
+
     [SerializeField]
     private string studentHubScene
         = "StudentHub";
@@ -56,6 +58,8 @@ public class AppStateMachine : MonoBehaviour
     private void OnEnable()
     {
         events.LoginRequested += HandleLogin;
+        events.AuthenticationSucceeded += HandleAuthenticationSucceeded;
+        events.RoleSelectionRequested += HandleRoleSelection;
         events.LogoutRequested += HandleLogout;
         events.GameplayRequested += HandleGameplay;
         events.TimelineRequested += HandleTimeline;
@@ -69,6 +73,8 @@ public class AppStateMachine : MonoBehaviour
             return;
 
         events.LoginRequested -= HandleLogin;
+        events.AuthenticationSucceeded -= HandleAuthenticationSucceeded;
+        events.RoleSelectionRequested -= HandleRoleSelection;
         events.LogoutRequested -= HandleLogout;
         events.GameplayRequested -= HandleGameplay;
         events.TimelineRequested -= HandleTimeline;
@@ -83,31 +89,32 @@ public class AppStateMachine : MonoBehaviour
             authenticationScene);
     }
 
-    private void HandleLogin(UserRole role)
+    private void HandleLogin(AccessMode mode)
     {
-        if (currentState != AppState.Authentication)
+        if (currentState != AppState.Authentication ||
+            (mode != AccessMode.Student && mode != AccessMode.Teacher))
             return;
 
-        switch (role)
-        {
-            case UserRole.Student:
-                RequestTransition(
-                    AppState.StudentHub,
-                    studentHubScene,
-                    () => session.StartSession(
-                        "student-demo",
-                        UserRole.Student));
-                break;
+        RequestTransition(AppState.Login, loginScene, () => session.SetPendingAccessMode(mode));
+    }
 
-            case UserRole.Teacher:
-                RequestTransition(
-                    AppState.TeachersHub,
-                    teachersHubScene,
-                    () => session.StartSession(
-                        "teacher-demo",
-                        UserRole.Teacher));
-                break;
-        }
+    private void HandleAuthenticationSucceeded(AuthenticatedUser user, AccessMode mode)
+    {
+        if (currentState != AppState.Login || mode != session.PendingAccessMode ||
+            user == null || !RolePermissions.CanAccess(user.Role, mode))
+            return;
+
+        bool isStudent = mode == AccessMode.Student;
+        RequestTransition(
+            isStudent ? AppState.StudentHub : AppState.TeachersHub,
+            isStudent ? studentHubScene : teachersHubScene,
+            () => session.StartSession(user, mode));
+    }
+
+    private void HandleRoleSelection()
+    {
+        if (currentState == AppState.Login)
+            RequestTransition(AppState.Authentication, authenticationScene, session.ClearPendingAccessMode);
     }
 
     private void HandleLogout()
@@ -124,7 +131,7 @@ public class AppStateMachine : MonoBehaviour
     private void HandleGameplay()
     {
         if (currentState != AppState.StudentHub ||
-            session.CurrentRole != UserRole.Student)
+            session.CurrentMode != AccessMode.Student)
             return;
 
         RequestTransition(
@@ -135,7 +142,7 @@ public class AppStateMachine : MonoBehaviour
     private void HandleTimeline()
     {
         if (currentState != AppState.Gameplay ||
-            session.CurrentRole != UserRole.Student)
+            session.CurrentMode != AccessMode.Student)
             return;
 
         RequestTransition(AppState.Timeline, timelineScene);
@@ -144,7 +151,7 @@ public class AppStateMachine : MonoBehaviour
     private void HandleStudentHub()
     {
         if ((currentState != AppState.Gameplay && currentState != AppState.Timeline && currentState != AppState.Profile) ||
-            session.CurrentRole != UserRole.Student)
+            session.CurrentMode != AccessMode.Student)
             return;
 
         RequestTransition(
@@ -154,7 +161,7 @@ public class AppStateMachine : MonoBehaviour
 
     private void HandleStudentMenu(AppState menu)
     {
-        if (session.CurrentRole != UserRole.Student)
+        if (session.CurrentMode != AccessMode.Student)
             return;
 
         bool allowed = menu switch

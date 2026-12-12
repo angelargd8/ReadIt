@@ -6,21 +6,45 @@ using UnityEngine;
     menuName = "ReadIt/Events/App Event Channels")]
 public class AppEventChannelsSO : ScriptableObject
 {
-    // Requests
-    public event Action<UserRole> LoginRequested;
+    
+    public event Action<AccessMode> LoginRequested;
+
+    public event Action<AuthenticatedUser, AccessMode>
+        AuthenticationSucceeded;
+
+    public event Action RoleSelectionRequested;
+
+    
     public event Action LogoutRequested;
     public event Action GameplayRequested;
-    public event Action TimelineRequested;
     public event Action StudentHubRequested;
+    public event Action TimelineRequested;
     public event Action<AppState> StudentMenuRequested;
 
-    // Notifications
     public event Action<AppState> StateChanged;
 
-    public void RequestLogin(UserRole role)
+    #region Authentication
+
+    public void RequestLogin(AccessMode mode)
     {
-        LoginRequested?.Invoke(role);
+        LoginRequested?.Invoke(mode);
     }
+
+    public void RaiseAuthenticationSucceeded(
+        AuthenticatedUser user,
+        AccessMode mode)
+    {
+        AuthenticationSucceeded?.Invoke(user, mode);
+    }
+
+    public void RequestRoleSelection()
+    {
+        RoleSelectionRequested?.Invoke();
+    }
+
+    #endregion
+
+    #region Navigation
 
     public void RequestLogout()
     {
@@ -41,7 +65,6 @@ public class AppEventChannelsSO : ScriptableObject
     {
         if (StudentHubRequested == null)
             return false;
-
         RequestStudentHub();
         return true;
     }
@@ -50,7 +73,6 @@ public class AppEventChannelsSO : ScriptableObject
     {
         if (TimelineRequested == null)
             return false;
-
         TimelineRequested.Invoke();
         return true;
     }
@@ -59,13 +81,18 @@ public class AppEventChannelsSO : ScriptableObject
     {
         if (StudentMenuRequested == null)
             return false;
-
         StudentMenuRequested.Invoke(menu);
         return true;
     }
+
+    #endregion
+
+    #region State
 
     public void RaiseStateChanged(AppState state)
     {
         StateChanged?.Invoke(state);
     }
+
+    #endregion
 }

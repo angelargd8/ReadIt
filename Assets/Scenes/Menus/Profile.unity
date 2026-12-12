@@ -728,8 +728,28 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 157530522144660189, guid: 7a7622086c3c8ad458493c3ca8dd85b9, type: 3}
       insertIndex: 2
       addedObject: {fileID: 1150618780}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7674732875117760750, guid: 7a7622086c3c8ad458493c3ca8dd85b9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 758300164}
   m_SourcePrefab: {fileID: 100100000, guid: 7a7622086c3c8ad458493c3ca8dd85b9, type: 3}
+--- !u!1 &758300163 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7674732875117760750, guid: 7a7622086c3c8ad458493c3ca8dd85b9, type: 3}
+  m_PrefabInstance: {fileID: 758300161}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &758300164
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 758300163}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac68a2ca5bfb41518879db7d999c6bb5, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ProfileNameView
 --- !u!224 &758300162 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 157530522144660189, guid: 7a7622086c3c8ad458493c3ca8dd85b9, type: 3}

@@ -2,5 +2,6 @@ public enum UserRole
 {
     None,
     Student,
-    Teacher
+    Teacher,
+    Admin
 }

@@ -9,5 +9,6 @@ public enum AppState
     Timeline,
     Profile,
     ConfigTipografias,
-    ConfigIdiomas
+    ConfigIdiomas,
+    Login
 }

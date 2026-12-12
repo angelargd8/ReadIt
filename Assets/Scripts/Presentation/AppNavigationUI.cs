@@ -11,12 +11,12 @@ public class AppNavigationUI : MonoBehaviour
 
     public void LoginAsStudent()
     {
-        events.RequestLogin(UserRole.Student);
+        events.RequestLogin(AccessMode.Student);
     }
 
     public void LoginAsTeacher()
     {
-        events.RequestLogin(UserRole.Teacher);
+        events.RequestLogin(AccessMode.Teacher);
     }
 
     public void Logout()
