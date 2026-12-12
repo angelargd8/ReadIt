@@ -61,6 +61,7 @@ public class AppStateMachine : MonoBehaviour
         events.AuthenticationSucceeded += HandleAuthenticationSucceeded;
         events.RoleSelectionRequested += HandleRoleSelection;
         events.LogoutRequested += HandleLogout;
+        session.SessionInvalidated += HandleSessionInvalidated;
         events.GameplayRequested += HandleGameplay;
         events.TimelineRequested += HandleTimeline;
         events.StudentHubRequested += HandleStudentHub;
@@ -76,17 +77,27 @@ public class AppStateMachine : MonoBehaviour
         events.AuthenticationSucceeded -= HandleAuthenticationSucceeded;
         events.RoleSelectionRequested -= HandleRoleSelection;
         events.LogoutRequested -= HandleLogout;
+        if (session != null)
+            session.SessionInvalidated -= HandleSessionInvalidated;
         events.GameplayRequested -= HandleGameplay;
         events.TimelineRequested -= HandleTimeline;
         events.StudentHubRequested -= HandleStudentHub;
         events.StudentMenuRequested -= HandleStudentMenu;
     }
 
-    private void Start()
+    private IEnumerator Start()
     {
-        RequestTransition(
-            AppState.Authentication,
-            authenticationScene);
+        var saved = session.ReadSavedSession();
+        if (saved != null)
+        {
+            yield return sceneFlow.ShowLoading();
+            yield return session.Restore(saved);
+        }
+
+        if (session.IsAuthenticated)
+            OpenHub(session.CurrentMode);
+        else
+            RequestTransition(AppState.Authentication, authenticationScene);
     }
 
     private void HandleLogin(AccessMode mode)
@@ -104,11 +115,16 @@ public class AppStateMachine : MonoBehaviour
             user == null || !RolePermissions.CanAccess(user.Role, mode))
             return;
 
+        OpenHub(mode, () => session.StartSession(user, mode));
+    }
+
+    private void OpenHub(AccessMode mode, Action beforeLoad = null)
+    {
         bool isStudent = mode == AccessMode.Student;
         RequestTransition(
             isStudent ? AppState.StudentHub : AppState.TeachersHub,
             isStudent ? studentHubScene : teachersHubScene,
-            () => session.StartSession(user, mode));
+            beforeLoad);
     }
 
     private void HandleRoleSelection()
@@ -126,6 +142,18 @@ public class AppStateMachine : MonoBehaviour
             AppState.Authentication,
             authenticationScene,
             session.EndSession);
+    }
+
+    private void HandleSessionInvalidated()
+    {
+        StartCoroutine(ReturnAfterTransition());
+    }
+
+    private IEnumerator ReturnAfterTransition()
+    {
+        while (IsTransitioning)
+            yield return null;
+        HandleLogout();
     }
 
     private void HandleGameplay()

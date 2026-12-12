@@ -8,6 +8,8 @@ public class SceneFlowManager : MonoBehaviour
     [SerializeField, Min(0f)] private float minimumLoadingSeconds = 0.5f;
 
     private Scene currentContentScene;
+    private Scene loading;
+    private float visibleUntil;
 
     public bool CanLoadScene(string sceneName)
     {
@@ -21,15 +23,20 @@ public class SceneFlowManager : MonoBehaviour
             && Application.CanStreamedLevelBeLoaded(sceneName);
     }
 
+    public IEnumerator ShowLoading()
+    {
+        yield return SceneManager.LoadSceneAsync(LoadingScene, LoadSceneMode.Additive);
+        loading = SceneManager.GetSceneByName(LoadingScene);
+        SceneManager.SetActiveScene(loading);
+        visibleUntil = Time.realtimeSinceStartup + minimumLoadingSeconds;
+        yield return null;
+    }
+
     public IEnumerator LoadScene(string sceneName)
     {
         Debug.Log($"[SceneFlow] Loading {sceneName}");
-
-        yield return SceneManager.LoadSceneAsync(LoadingScene, LoadSceneMode.Additive);
-        Scene loading = SceneManager.GetSceneByName(LoadingScene);
-        SceneManager.SetActiveScene(loading);
-        float visibleUntil = Time.realtimeSinceStartup + minimumLoadingSeconds;
-        yield return null;
+        if (!loading.IsValid() || !loading.isLoaded)
+            yield return ShowLoading();
 
         if (currentContentScene.IsValid() &&
             currentContentScene.isLoaded)

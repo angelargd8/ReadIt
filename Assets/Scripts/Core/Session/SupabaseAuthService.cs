@@ -11,6 +11,11 @@ public class SupabaseAuthService : MonoBehaviour
     [SerializeField]
     private SupabaseConfigSO config;
 
+    internal string ProjectUrl => config != null ? config.ProjectUrl : null;
+
+    private bool IsConfigured => !string.IsNullOrWhiteSpace(ProjectUrl) &&
+        !string.IsNullOrWhiteSpace(config.PublishableKey);
+
     #region Data Transfer Objects
 
     [Serializable]
@@ -21,9 +26,17 @@ public class SupabaseAuthService : MonoBehaviour
     }
 
     [Serializable]
+    private class RefreshRequest
+    {
+        public string refresh_token;
+    }
+
+    [Serializable]
     private class AuthResponse
     {
         public string access_token;
+        public string refresh_token;
+        public int expires_in;
         public AuthUser user;
     }
 
@@ -58,27 +71,14 @@ public class SupabaseAuthService : MonoBehaviour
         Action<AuthenticatedUser> onSuccess,
         Action<string> onError)
     {
-        if (config == null ||
-            string.IsNullOrWhiteSpace(config.ProjectUrl) ||
-            string.IsNullOrWhiteSpace(config.PublishableKey))
-        {
-            onError?.Invoke(
-                "Supabase no est· configurado.");
-
-            yield break;
-        }
-
         if (string.IsNullOrWhiteSpace(email) ||
             string.IsNullOrEmpty(password))
         {
             onError?.Invoke(
-                "Ingresa tu correo y contraseÒa.");
+                "Ingresa tu correo y contrase√±a.");
 
             yield break;
         }
-
-        string url = config.ProjectUrl
-            + "/auth/v1/token?grant_type=password";
 
         var credentials = new LoginRequest
         {
@@ -86,8 +86,27 @@ public class SupabaseAuthService : MonoBehaviour
             password = password
         };
 
-        string json = JsonUtility.ToJson(credentials);
+        yield return RequestTokens("password", JsonUtility.ToJson(credentials), onSuccess, onError);
+    }
 
+    internal IEnumerator Refresh(string refreshToken, Action<string> onRotated,
+        Action<AuthenticatedUser> onSuccess, Action onInvalid)
+    {
+        var body = new RefreshRequest { refresh_token = refreshToken };
+        yield return RequestTokens("refresh_token", JsonUtility.ToJson(body),
+            onSuccess, null, onRotated, onInvalid);
+    }
+
+    private IEnumerator RequestTokens(string grant, string json, Action<AuthenticatedUser> onSuccess,
+        Action<string> onError, Action<string> onRotated = null, Action onInvalid = null)
+    {
+        if (!IsConfigured)
+        {
+            onError?.Invoke("Supabase no est√° configurado.");
+            yield break;
+        }
+
+        string url = ProjectUrl + "/auth/v1/token?grant_type=" + grant;
         AuthResponse auth;
 
         using (var request = new UnityWebRequest(
@@ -116,9 +135,10 @@ public class SupabaseAuthService : MonoBehaviour
                 Debug.LogWarning(
                     $"[SupabaseAuth] HTTP {request.responseCode}");
 
-                onError?.Invoke(
-                    GetAuthenticationError(
-                        request.responseCode));
+                if (request.responseCode == 400 || request.responseCode == 403)
+                    onInvalid?.Invoke();
+
+                onError?.Invoke(GetAuthenticationError(request.responseCode));
 
                 yield break;
             }
@@ -130,29 +150,25 @@ public class SupabaseAuthService : MonoBehaviour
         if (auth == null ||
             auth.user == null ||
             string.IsNullOrEmpty(auth.user.id) ||
-            string.IsNullOrEmpty(auth.access_token))
+            string.IsNullOrEmpty(auth.access_token) ||
+            string.IsNullOrEmpty(auth.refresh_token))
         {
             onError?.Invoke(
-                "No se pudo recuperar la sesiÛn.");
+                "No se pudo recuperar la sesi√≥n.");
 
             yield break;
         }
 
-        Debug.Log(
-            "[SupabaseAuth] Authentication successful.");
-
-        yield return LoadProfile(
-            auth,
-            onSuccess,
-            onError);
+        // A profile request can fail after Supabase has already rotated the token.
+        onRotated?.Invoke(auth.refresh_token);
+        yield return LoadProfile(auth, onSuccess, onError, onInvalid);
     }
 
     public IEnumerator Logout(string accessToken)
     {
-        if (config == null || string.IsNullOrEmpty(config.ProjectUrl) ||
-            string.IsNullOrEmpty(config.PublishableKey))
+        if (!IsConfigured)
         {
-            Debug.LogWarning("[SupabaseAuth] No se pudo notificar el cierre de sesiÛn: falta la configuraciÛn.");
+            Debug.LogWarning("[SupabaseAuth] No se pudo notificar el cierre de sesi√≥n: falta la configuraci√≥n.");
             yield break;
         }
 
@@ -165,7 +181,7 @@ public class SupabaseAuthService : MonoBehaviour
             yield return request.SendWebRequest();
 
             if (request.result != UnityWebRequest.Result.Success)
-                Debug.LogWarning($"[SupabaseAuth] SesiÛn cerrada en el juego. Supabase no confirmÛ el cierre (HTTP {request.responseCode}).");
+                Debug.LogWarning($"[SupabaseAuth] Sesi√≥n cerrada en el juego. Supabase no confirm√≥ el cierre (HTTP {request.responseCode}).");
         }
     }
 
@@ -176,7 +192,8 @@ public class SupabaseAuthService : MonoBehaviour
     private IEnumerator LoadProfile(
         AuthResponse auth,
         Action<AuthenticatedUser> onSuccess,
-        Action<string> onError)
+        Action<string> onError,
+        Action onInvalid)
     {
         string userId = UnityWebRequest.EscapeURL(
             auth.user.id);
@@ -222,10 +239,15 @@ public class SupabaseAuthService : MonoBehaviour
                 wrappedJson);
         }
 
-        if (result == null ||
-            result.profiles == null ||
-            result.profiles.Length != 1)
+        if (result?.profiles == null)
         {
+            onError?.Invoke("No se pudo leer el perfil.");
+            yield break;
+        }
+
+        if (result.profiles.Length != 1)
+        {
+            onInvalid?.Invoke();
             onError?.Invoke(
                 "Tu cuenta no tiene un perfil asignado.");
 
@@ -239,8 +261,9 @@ public class SupabaseAuthService : MonoBehaviour
             string.IsNullOrWhiteSpace(
                 profile.display_name))
         {
+            onInvalid?.Invoke();
             onError?.Invoke(
-                "El perfil no es v·lido.");
+                "El perfil no es v√°lido.");
 
             yield break;
         }
@@ -263,8 +286,9 @@ public class SupabaseAuthService : MonoBehaviour
                 break;
 
             default:
+                onInvalid?.Invoke();
                 onError?.Invoke(
-                    "El rol del usuario no es v·lido.");
+                    "El rol del usuario no es v√°lido.");
 
                 yield break;
         }
@@ -274,7 +298,9 @@ public class SupabaseAuthService : MonoBehaviour
             profile.display_name,
             auth.user.email,
             role,
-            auth.access_token
+            auth.access_token,
+            auth.refresh_token,
+            auth.expires_in
         );
 
         Debug.Log(
@@ -307,16 +333,16 @@ public class SupabaseAuthService : MonoBehaviour
         {
             case 400:
             case 401:
-                return "Credenciales inv·lidas o cuenta no habilitada.";
+                return "Credenciales inv√°lidas o cuenta no habilitada.";
 
             case 403:
                 return "Acceso denegado.";
 
             case 429:
-                return "Demasiados intentos. Intenta m·s tarde.";
+                return "Demasiados intentos. Intenta m√°s tarde.";
 
             case 0:
-                return "Comprueba tu conexiÛn a internet.";
+                return "Comprueba tu conexi√≥n a internet.";
 
             default:
                 return "No se pudo conectar con el servidor.";
