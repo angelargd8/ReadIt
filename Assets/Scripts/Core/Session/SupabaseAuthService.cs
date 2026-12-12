@@ -147,6 +147,28 @@ public class SupabaseAuthService : MonoBehaviour
             onError);
     }
 
+    public IEnumerator Logout(string accessToken)
+    {
+        if (config == null || string.IsNullOrEmpty(config.ProjectUrl) ||
+            string.IsNullOrEmpty(config.PublishableKey))
+        {
+            Debug.LogWarning("[SupabaseAuth] No se pudo notificar el cierre de sesión: falta la configuración.");
+            yield break;
+        }
+
+        string url = config.ProjectUrl + "/auth/v1/logout?scope=local";
+        using (var request = new UnityWebRequest(url, "POST"))
+        {
+            request.SetRequestHeader("apikey", config.PublishableKey);
+            request.SetRequestHeader("Authorization", "Bearer " + accessToken);
+            request.timeout = 10;
+            yield return request.SendWebRequest();
+
+            if (request.result != UnityWebRequest.Result.Success)
+                Debug.LogWarning($"[SupabaseAuth] Sesión cerrada en el juego. Supabase no confirmó el cierre (HTTP {request.responseCode}).");
+        }
+    }
+
     #endregion
 
     #region Profile

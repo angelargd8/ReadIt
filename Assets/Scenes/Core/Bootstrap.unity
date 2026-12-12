@@ -472,6 +472,7 @@ GameObject:
   m_Component:
   - component: {fileID: 867924755}
   - component: {fileID: 867924756}
+  - component: {fileID: 867924757}
   m_Layer: 0
   m_Name: SessionService
   m_TagString: Untagged
@@ -494,6 +495,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1497725516}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &867924757
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 867924754}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca4ca7bb043f2af42bfdb0629cfd8d04, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SupabaseAuthService
+  config: {fileID: 11400000, guid: db670254da86ac14985b4c771ac62639, type: 2}
 --- !u!114 &867924756
 MonoBehaviour:
   m_ObjectHideFlags: 0

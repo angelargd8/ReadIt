@@ -1,6 +1,7 @@
 
 using UnityEngine;
 
+[RequireComponent(typeof(SupabaseAuthService))]
 public class SessionService : MonoBehaviour
 {
     public AuthenticatedUser CurrentUser
@@ -71,10 +72,14 @@ public class SessionService : MonoBehaviour
 
     public void EndSession()
     {
+        string token = AccessToken;
         CurrentUser = null;
         CurrentMode = AccessMode.None;
 
         ClearPendingAccessMode();
+
+        if (!string.IsNullOrEmpty(token))
+            StartCoroutine(GetComponent<SupabaseAuthService>().Logout(token));
 
         Debug.Log("[Session] Ended");
     }

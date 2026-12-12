@@ -7,7 +7,6 @@ using UnityEngine.UI;
 public class LoginUIController : MonoBehaviour
 {
     [Header("Dependencies")]
-    [SerializeField] private SupabaseAuthService authService;
     [SerializeField] private AppEventChannelsSO events;
 
     [Header("Login Form")]
@@ -24,6 +23,7 @@ public class LoginUIController : MonoBehaviour
     [SerializeField] private Sprite teacherIcon;
 
     private SessionService session;
+    private SupabaseAuthService authService;
 
     private AccessMode selectedMode = AccessMode.None;
 
@@ -44,6 +44,7 @@ public class LoginUIController : MonoBehaviour
             return;
         }
 
+        authService = session.GetComponent<SupabaseAuthService>();
         selectedMode = session.PendingAccessMode;
 
         if (selectedMode != AccessMode.Student &&

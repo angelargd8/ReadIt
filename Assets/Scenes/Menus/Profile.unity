@@ -2267,7 +2267,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 659898610}
         m_TargetAssemblyTypeName: AppNavigationUI, Assembly-CSharp
-        m_MethodName: OpenLanguageSettings
+        m_MethodName: Logout
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
