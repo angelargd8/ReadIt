@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11bbc4f233573e54f91272a347330671, type: 3}
+  m_Name: Cap3_Reflection
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Systems.Dialogue.Data.DialogueData
+  dialogueId: CAP3_REFLECTION
+  dialogueName: "Reflexi\xF3n Cap3"
+  startNodeId: REF_01
+  nodes:
+  - nodeId: REF_01
+    nodeType: 1
+    speaker: {fileID: 0}
+    dialogueText: "\xBFTen\xEDa yo derecho, en aras de mi propio inter\xE9s, a dotar
+      con esta maldici\xF3n a las generaciones futuras?"
+    nextNodeId: REF_02
+    choices: []
+  - nodeId: REF_02
+    nodeType: 1
+    speaker: {fileID: 0}
+    dialogueText: "Pero ahora por primera vez ve\xEDa claramente lo devastadora que
+      pod\xEDa llegar a ser mi promesa"
+    nextNodeId: REF_03
+    choices: []
+  - nodeId: REF_03
+    nodeType: 1
+    speaker: {fileID: 0}
+    dialogueText: "temblaba al pensar que generaciones futuras me podr\xEDan maldecir
+      como el causante de esa plaga,"
+    nextNodeId: REF_04
+    choices: []
+  - nodeId: REF_04
+    nodeType: 1
+    speaker: {fileID: 0}
+    dialogueText: "como el ser cuyo ego\xEDsmo no hab\xEDa tenido reparos en comprar
+      su propia paz al precio quiz\xE1 de la existencia de todo el g\xE9nero humano"
+    nextNodeId: REF_05
+    choices: []
+  - nodeId: REF_05
+    nodeType: 1
+    speaker: {fileID: 0}
+    dialogueText: "Un escalofr\xEDo me recorri\xF3 el cuerpo"
+    nextNodeId: 
+    choices: []

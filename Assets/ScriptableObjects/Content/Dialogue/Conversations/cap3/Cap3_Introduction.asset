@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11bbc4f233573e54f91272a347330671, type: 3}
+  m_Name: Cap3_Introduction
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Systems.Dialogue.Data.DialogueData
+  dialogueId: CAP3_INTRODUCTION
+  dialogueName: "Introducci\xF3n Cap3"
+  startNodeId: INTRO_01
+  nodes:
+  - nodeId: INTRO_01
+    nodeType: 1
+    speaker: {fileID: 0}
+    dialogueText: Una noche me encontraba sentado en mi laboratorio;
+    nextNodeId: INTRO_02
+    choices: []
+  - nodeId: INTRO_02
+    nodeType: 1
+    speaker: {fileID: 0}
+    dialogueText: "el sol se hab\xEDa puesto,"
+    nextNodeId: INTRO_03
+    choices: []
+  - nodeId: INTRO_03
+    nodeType: 1
+    speaker: {fileID: 0}
+    dialogueText: y la luna empezaba a asomar por entre las olas;
+    nextNodeId: INTRO_04
+    choices: []
+  - nodeId: INTRO_04
+    nodeType: 1
+    speaker: {fileID: 0}
+    dialogueText: "no ten\xEDa suficiente luz para seguir trabajando y permanec\xEDa
+      ocioso,"
+    nextNodeId: INTRO_05
+    choices: []
+  - nodeId: INTRO_05
+    nodeType: 1
+    speaker: {fileID: 0}
+    dialogueText: "pregunt\xE1ndome si deb\xEDa dar por terminada la jornada o, por
+      el contrario,"
+    nextNodeId: INTRO_06
+    choices: []
+  - nodeId: INTRO_06
+    nodeType: 1
+    speaker: {fileID: 0}
+    dialogueText: "hacer un esfuerzo y continuar mi labor y acelerar as\xED su final"
+    nextNodeId: 
+    choices: []

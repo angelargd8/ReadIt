@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11bbc4f233573e54f91272a347330671, type: 3}
+  m_Name: TEST_BranchingDialogue
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Systems.Dialogue.Data.DialogueData
+  dialogueId: test_branching_01
+  dialogueName: "Conversaci\xF3n de prueba"
+  startNodeId: TEST_01
+  nodes:
+  - nodeId: TEST_01
+    nodeType: 0
+    speaker: {fileID: 11400000, guid: fc8e99144338bb745b2c9e0bc6fa4ed0, type: 2}
+    dialogueText: "\xBFTe gustar\xEDa conocer mi historia?"
+    nextNodeId: 
+    choices:
+    - choiceId: CHOICE_A
+      choiceText: "S\xED, cu\xE9ntame."
+      nextNodeId: TEST_02A
+    - choiceId: CHOICE_B
+      choiceText: "Quiz\xE1s despu\xE9s."
+      nextNodeId: TEST_02B
+  - nodeId: TEST_02A
+    nodeType: 0
+    speaker: {fileID: 11400000, guid: fc8e99144338bb745b2c9e0bc6fa4ed0, type: 2}
+    dialogueText: "\xA1Me alegra que quieras escucharme!"
+    nextNodeId: TEST_03
+    choices: []
+  - nodeId: TEST_02B
+    nodeType: 0
+    speaker: {fileID: 11400000, guid: fc8e99144338bb745b2c9e0bc6fa4ed0, type: 2}
+    dialogueText: "Est\xE1 bien, podemos hablar despu\xE9s."
+    nextNodeId: TEST_03
+    choices: []
+  - nodeId: TEST_03
+    nodeType: 1
+    speaker: {fileID: 0}
+    dialogueText: "Frankenstina sonri\xF3 suavemente."
+    nextNodeId: 
+    choices: []

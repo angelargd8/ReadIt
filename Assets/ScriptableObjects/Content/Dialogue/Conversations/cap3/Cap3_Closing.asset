@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11bbc4f233573e54f91272a347330671, type: 3}
+  m_Name: Cap3_Closing
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Systems.Dialogue.Data.DialogueData
+  dialogueId: CAP3_CLOSING
+  dialogueName: Cierre Cap3
+  startNodeId: END_01
+  nodes:
+  - nodeId: END_01
+    nodeType: 1
+    speaker: {fileID: 0}
+    dialogueText: "Aquel engendro me vio destruir la criatura en cuya futura existencia
+      hab\xEDa fundado sus esperanzas de felicidad, y, con un aullido de diab\xF3lica
+      desesperaci\xF3n y venganza, se alej\xF3."
+    nextNodeId: END_02
+    choices: []
+  - nodeId: END_02
+    nodeType: 1
+    speaker: {fileID: 0}
+    dialogueText: "Sal\xED de la habitaci\xF3n, y, cerrando la puerta, me hice la
+      solemne promesa de no reanudar jam\xE1s mi labor."
+    nextNodeId: 
+    choices: []
