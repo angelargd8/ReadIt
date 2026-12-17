@@ -83,12 +83,26 @@ namespace Game.Systems.Dialogue.Data
         public static List<DialogueNode> PaginatedNarration(string text)
         {
             var pages = new List<DialogueNode>();
+            foreach (string sentence in SplitText(text))
+            {
+                var page = Narration($"texto_{pages.Count + 1}", sentence);
+                page.ShowOnlyThisPage = true;
+                if (pages.Count > 0)
+                    pages[pages.Count - 1].nextNodeId = page.NodeId;
+                pages.Add(page);
+            }
+            return pages;
+        }
+
+        public static IEnumerable<string> SplitText(string text)
+        {
+            if (string.IsNullOrEmpty(text)) yield break;
             int start = 0;
             for (int i = 0; i < text.Length; i++)
             {
                 bool last = i == text.Length - 1;
-                if (!last && text[i] != '.') continue;
-                if (!last && i > 0 && char.IsDigit(text[i - 1]) && char.IsDigit(text[i + 1]))
+                if (!last && text[i] != '.' && text[i] != '\r' && text[i] != '\n') continue;
+                if (!last && text[i] == '.' && i > 0 && char.IsDigit(text[i - 1]) && char.IsDigit(text[i + 1]))
                     continue;
 
                 if (text[i] == '.')
@@ -100,14 +114,8 @@ namespace Game.Systems.Dialogue.Data
                 string sentence = text.Substring(start, i - start + 1).Trim();
                 start = i + 1;
                 if (sentence.Length == 0) continue;
-
-                var page = Narration($"texto_{pages.Count + 1}", sentence);
-                page.ShowOnlyThisPage = true;
-                if (pages.Count > 0)
-                    pages[pages.Count - 1].nextNodeId = page.NodeId;
-                pages.Add(page);
+                yield return sentence;
             }
-            return pages;
         }
 
         public bool IsValid()

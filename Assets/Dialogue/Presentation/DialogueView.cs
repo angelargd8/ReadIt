@@ -68,6 +68,13 @@ namespace Game.Systems.Dialogue.Presentation
 
         private DialogueData currentDialogue;
 
+        private DialogueNode currentNode;
+        private readonly List<string> fragments = new List<string>();
+        private readonly List<int> pageStarts = new List<int>();
+        private int fragmentIndex;
+        private bool canReturnToPreviousNode;
+        private bool IsLastFragment => fragmentIndex == fragments.Count - 1;
+
         private int totalPages;
         private readonly List<string> passages = new List<string>();
 
@@ -178,6 +185,9 @@ namespace Game.Systems.Dialogue.Presentation
         private void HandleDialogueStarted(
             DialogueData dialogue)
         {
+            pageStarts.Clear();
+            fragments.Clear();
+            currentNode = null;
             passages.Clear();
             currentDialogue = dialogue;
             responsiveLayout?.SetTitle(dialogue.DisplayTitle);
@@ -196,30 +206,52 @@ namespace Game.Systems.Dialogue.Presentation
             if (currentDialogue == null || node == null)
                 return;
 
-            if (accumulatePassages)
+            bool movingBack = currentPage < pageStarts.Count;
+            int depth = currentPage - 1;
+            if (depth == pageStarts.Count)
             {
-                // CurrentPage is the depth of the selected path, including repeated nodes.
-                int keep = Mathf.Clamp(currentPage - 1, 0, passages.Count);
-                passages.RemoveRange(keep, passages.Count - keep);
-                string passage = node.DialogueText;
-                if (!node.IsNarration && node.Speaker != null)
-                    passage = $"<b>{node.Speaker.DisplayName}</b>\n{passage}";
-                passages.Add(passage);
-                dialogueText.text = string.Join("\n\n", passages);
-                responsiveLayout?.SetCurrentPassage(passage, passages.Count > 1);
+                int start = depth == 0 ? 1 : pageStarts[depth - 1] + fragments.Count;
+                pageStarts.Add(start);
             }
             else
             {
-                dialogueText.text = node.DialogueText;
+                pageStarts.RemoveRange(currentPage, pageStarts.Count - currentPage);
             }
 
-            UpdateNavigation(
-                node,
-                currentPage,
-                canGoBack
-            );
+            currentNode = node;
+            canReturnToPreviousNode = canGoBack;
+            fragments.Clear();
+            fragments.AddRange(DialogueNode.SplitText(node.DialogueText));
+            if (fragments.Count == 0)
+                fragments.Add(string.Empty); // A choices-only node can have no prompt.
+            fragmentIndex = movingBack ? fragments.Count - 1 : 0;
+            RenderFragment();
+        }
 
-            UpdatePresentation(node);
+        private void RenderFragment()
+        {
+            string passage = fragments[fragmentIndex];
+            if (accumulatePassages && fragmentIndex == 0 && !currentNode.IsNarration && currentNode.Speaker != null)
+                passage = $"<b>{currentNode.Speaker.DisplayName}</b>\n{passage}";
+
+            int depth = pageStarts.Count - 1;
+            int page = pageStarts[depth] + fragmentIndex;
+            if (accumulatePassages)
+            {
+                int keep = page - 1;
+                passages.RemoveRange(keep, passages.Count - keep);
+                passages.Add(passage);
+                dialogueText.text = string.Join("\n\n", passages);
+            }
+            else
+            {
+                dialogueText.text = passage;
+            }
+
+            responsiveLayout?.SetCurrentPassage(passage, accumulatePassages && page > 1);
+            UpdateNavigation(currentNode, page,
+                fragmentIndex > 0 || canReturnToPreviousNode);
+            UpdatePresentation(currentNode);
         }
 
         private void HandleDialogueEnded(
@@ -240,6 +272,14 @@ namespace Game.Systems.Dialogue.Presentation
             if (currentDialogue == null)
                 return;
 
+            if (currentNode == null) return;
+            if (!IsLastFragment)
+            {
+                fragmentIndex++;
+                RenderFragment();
+                return;
+            }
+
             events.RequestNext();
         }
 
@@ -247,6 +287,14 @@ namespace Game.Systems.Dialogue.Presentation
         {
             if (currentDialogue == null)
                 return;
+
+            if (currentNode == null) return;
+            if (fragmentIndex > 0)
+            {
+                fragmentIndex--;
+                RenderFragment();
+                return;
+            }
 
             events.RequestPrevious();
         }
@@ -271,10 +319,10 @@ namespace Game.Systems.Dialogue.Presentation
                 canGoBack;
 
             nextButton.interactable =
-                !node.HasChoices;
+                !IsLastFragment || !node.HasChoices;
 
             nextButtonLabel.text =
-                node.IsEndNode
+                IsLastFragment && node.IsEndNode
                     ? finishLabel
                     : nextLabel;
 
@@ -293,7 +341,7 @@ namespace Game.Systems.Dialogue.Presentation
             characterView.Render(node);
 
             choicesView.Render(
-                node,
+                IsLastFragment ? node : null,
                 RequestChoice
             );
 
@@ -373,6 +421,9 @@ namespace Game.Systems.Dialogue.Presentation
 
         private void HidePanel()
         {
+            pageStarts.Clear();
+            fragments.Clear();
+            currentNode = null;
             passages.Clear();
             currentDialogue = null;
             totalPages = 0;
@@ -430,7 +481,10 @@ namespace Game.Systems.Dialogue.Presentation
                 if (node == null || node.HasChoices)
                     return 0;
 
-                count++;
+                int fragmentCount = 0;
+                foreach (string fragment in DialogueNode.SplitText(node.DialogueText))
+                    fragmentCount++;
+                count += Mathf.Max(1, fragmentCount);
 
                 if (node.IsEndNode)
                     return count;
