@@ -1,0 +1,95 @@
+using UnityEngine;
+
+[CreateAssetMenu(
+    fileName = "Interactive",
+    menuName = "ReadIt/Interactive"
+)]
+public class InteractiveSO : ScriptableObject
+{
+    [Header("Información general")]
+    [SerializeField] private string narratorName;
+
+    [Header("Observar")]
+    [SerializeField] private bool canObserve;
+
+    [SerializeField, TextArea(3, 10)]
+    private string observeText;
+
+    [SerializeField]
+    private InteractionAction observeAction;
+
+    [SerializeField]
+    private DialogueSO observeDialogue;
+
+    [Header("Usar")]
+    [SerializeField] private bool canUse;
+
+    [SerializeField]
+    private string useLabel = "Usar";
+
+    [SerializeField, TextArea(3, 10)]
+    private string useText;
+
+    [SerializeField]
+    private InteractionAction useAction;
+
+    [SerializeField]
+    private DialogueSO useDialogue;
+
+    // Información general
+    public string ObjectName => narratorName;
+
+    // Observar
+    public bool CanObserve => canObserve;
+    public string ObserveText => observeText;
+    public InteractionAction ObserveAction => observeAction;
+    public DialogueSO ObserveDialogue => observeDialogue;
+
+    // Usar
+    public bool CanUse => canUse;
+    public string UseText => useText;
+    public InteractionAction UseAction => useAction;
+    public DialogueSO UseDialogue => useDialogue;
+
+    public string UseLabel =>
+        string.IsNullOrWhiteSpace(useLabel)
+            ? "Usar"
+            : useLabel;
+
+    // Validaciones
+    public bool HasObservation =>
+        canObserve && IsValidInteraction(
+            observeText,
+            observeAction,
+            observeDialogue
+        );
+
+    public bool HasUse =>
+        canUse && IsValidInteraction(
+            useText,
+            useAction,
+            useDialogue
+        );
+
+    private bool IsValidInteraction(
+        string text,
+        InteractionAction action,
+        DialogueSO dialogue)
+    {
+        switch (action)
+        {
+            case InteractionAction.ShowText:
+                return !string.IsNullOrWhiteSpace(text);
+
+            case InteractionAction.StartDialogue:
+                return dialogue != null && dialogue.HasPages;
+
+            case InteractionAction.OpenBook:
+            case InteractionAction.AdvanceStory:
+                return true;
+
+            default:
+                return false;
+        }
+    }
+}

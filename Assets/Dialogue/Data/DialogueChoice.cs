@@ -20,6 +20,11 @@ namespace Game.Systems.Dialogue.Data
         public string ChoiceText => choiceText;
         public string NextNodeId => nextNodeId;
 
+        public static DialogueChoice ForNode(string targetId, string label)
+        {
+            return new DialogueChoice { choiceId = targetId, choiceText = label, nextNodeId = targetId };
+        }
+
         public bool IsValid()
         {
             return !string.IsNullOrWhiteSpace(choiceId)

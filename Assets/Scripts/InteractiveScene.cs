@@ -1,0 +1,313 @@
+using Game.Systems.Dialogue.Data;
+using Game.Systems.Dialogue.Events;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
+
+public class InteractiveScene : MonoBehaviour
+{
+    [SerializeField] private DialogueEventChannelsSO events;
+    [SerializeField] private AppEventChannelsSO appEvents;
+    [SerializeField] private AnimationClip shake;
+    [SerializeField, Min(1f)] private float idleSeconds = 15f;
+    [SerializeField] private RectTransform choiceMenu;
+    [SerializeField] private Button observeButton;
+    [SerializeField] private Button interactButton;
+    [SerializeField] private Vector2 choiceMenuOffset = new Vector2(0f, 60f);
+
+    private InteractiveObject selected;
+    private DialogueData interaction;
+    private DialogueData activeDialogue;
+    private InteractionAction pendingAction;
+    private DialogueSO pendingDialogue;
+    private InteractiveSO pendingData;
+    private string pendingDestination;
+    private float nextHint;
+    private bool menuListenersBound;
+
+    private void OnEnable()
+    {
+        events.DialogueStarted += OnStarted;
+        events.DialogueNodeChanged += OnPage;
+        events.DialogueFinished += OnFinished;
+        events.DialogueCancelled += OnCancelled;
+        ResolveChoiceMenuReferences();
+        BindChoiceMenu();
+        ResetTimer();
+    }
+
+    private void Start() => HintUnexplored();
+
+    private void Update()
+    {
+        if (activeDialogue != null) return;
+        if (Pointer.current != null && Pointer.current.press.wasPressedThisFrame)
+            ResetTimer();
+        if (Time.unscaledTime >= nextHint)
+            HintUnexplored();
+    }
+
+    private void HintUnexplored()
+    {
+        ResetTimer();
+        foreach (var item in GetComponentsInChildren<InteractiveObject>())
+            if (item.Data != null && (item.Data.HasObservation || item.Data.HasUse))
+                item.ShowHint(shake);
+    }
+
+    private void ResetTimer() => nextHint = Time.unscaledTime + idleSeconds;
+
+    public void Select(InteractiveObject item)
+    {
+        if (!isActiveAndEnabled || item.Data == null) return;
+        var data = item.Data;
+        if (!data.HasObservation && !data.HasUse) return;
+        if (activeDialogue != null) return;
+
+        if (selected == item && choiceMenu != null && choiceMenu.gameObject.activeSelf)
+        {
+            HideChoiceMenu();
+            selected = null;
+            return;
+        }
+
+        selected = item;
+        UpdateChoiceMenu(data);
+        ResetTimer();
+    }
+
+    private void UpdateChoiceMenu(InteractiveSO data)
+    {
+        if (choiceMenu == null || selected == null)
+            return;
+
+        RectTransform itemRect = selected.GetComponent<RectTransform>();
+        if (itemRect != null)
+        {
+            RectTransform menuParent =
+                choiceMenu.parent as RectTransform;
+            RectTransform itemParent =
+                itemRect.parent as RectTransform;
+
+            if (menuParent == itemParent)
+            {
+                choiceMenu.anchoredPosition =
+                    itemRect.anchoredPosition +
+                    choiceMenuOffset +
+                    new Vector2(
+                        0f,
+                        itemRect.rect.height *
+                        itemRect.localScale.y * 0.5f
+                    );
+            }
+        }
+
+        if (observeButton != null)
+            observeButton.gameObject.SetActive(data.HasObservation);
+        if (interactButton != null)
+            interactButton.gameObject.SetActive(data.HasUse);
+
+        choiceMenu.gameObject.SetActive(true);
+    }
+
+    private void ResolveChoiceMenuReferences()
+    {
+        if (choiceMenu == null)
+        {
+            Transform menu = transform.Find("ButtonsChoices");
+            if (menu == null)
+            {
+                foreach (Transform item
+                         in GetComponentsInChildren<Transform>(true))
+                {
+                    if (item.name == "ButtonsChoices")
+                    {
+                        menu = item;
+                        break;
+                    }
+                }
+            }
+            choiceMenu = menu as RectTransform;
+        }
+
+        if (choiceMenu != null)
+        {
+            observeButton = observeButton != null
+                ? observeButton
+                : choiceMenu.Find("ButtonObserve")?.GetComponent<Button>();
+            interactButton = interactButton != null
+                ? interactButton
+                : choiceMenu.Find("ButtonInteract")?.GetComponent<Button>();
+        }
+    }
+
+    private void BindChoiceMenu()
+    {
+        if (menuListenersBound)
+            return;
+
+        if (observeButton != null)
+            observeButton.onClick.AddListener(OpenObservation);
+        if (interactButton != null)
+            interactButton.onClick.AddListener(OpenUse);
+        menuListenersBound = true;
+    }
+
+    private void OpenObservation()
+    {
+        if (selected != null)
+            ExecuteInteraction(
+                selected.Data,
+                selected.Data.ObserveText,
+                selected.Data.ObserveAction,
+                selected.Data.ObserveDialogue);
+    }
+
+    private void OpenUse()
+    {
+        if (selected != null)
+            ExecuteInteraction(
+                selected.Data,
+                selected.Data.UseText,
+                selected.Data.UseAction,
+                selected.Data.UseDialogue);
+    }
+
+    private void ExecuteInteraction(
+        InteractiveSO data,
+        string text,
+        InteractionAction action,
+        DialogueSO dialogue)
+    {
+        if (selected == null || data == null)
+            return;
+
+        pendingAction = action;
+        pendingDialogue = dialogue;
+        pendingData = data;
+        pendingDestination = gameObject.scene.name;
+
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            HideChoiceMenu();
+            selected.MarkExplored();
+            selected = null;
+            ExecuteAction(data);
+            return;
+        }
+
+        string title = string.IsNullOrWhiteSpace(data.ObjectName)
+            ? data.name
+            : data.ObjectName;
+
+        interaction = DialogueData.CreateRuntime(
+            title,
+            DialogueNode.PaginatedNarration(text)
+        );
+
+        HideChoiceMenu();
+        selected.MarkExplored();
+        events.RequestDialogue(interaction, gameObject.scene.handle);
+        if (activeDialogue != interaction)
+            ReleaseInteraction();
+    }
+
+    private void HideChoiceMenu()
+    {
+        if (choiceMenu != null)
+            choiceMenu.gameObject.SetActive(false);
+    }
+
+    private void OnStarted(DialogueData dialogue) => activeDialogue = dialogue;
+
+    private void OnPage(DialogueNode node, int page, bool canGoBack)
+    {
+        if (selected != null && activeDialogue == interaction && page > 1)
+            selected.MarkExplored();
+    }
+
+    private void OnFinished(DialogueData dialogue)
+    {
+        if (dialogue == interaction)
+        {
+            InteractiveSO data = pendingData;
+            ReleaseInteraction();
+            if (data != null)
+                ExecuteAction(data);
+        }
+        if (dialogue == activeDialogue) activeDialogue = null;
+        ResetTimer();
+    }
+
+    private void OnCancelled(DialogueData dialogue)
+    {
+        if (dialogue == interaction)
+        {
+            ReleaseInteraction();
+            pendingAction = InteractionAction.ShowText;
+            pendingDialogue = null;
+            pendingData = null;
+            pendingDestination = null;
+        }
+        if (dialogue == activeDialogue) activeDialogue = null;
+        ResetTimer();
+    }
+
+    private void ExecuteAction(InteractiveSO data)
+    {
+        InteractionAction action = pendingAction;
+        DialogueSO dialogue = pendingDialogue;
+        string destination = pendingDestination;
+
+        pendingAction = InteractionAction.ShowText;
+        pendingDialogue = null;
+        pendingData = null;
+        pendingDestination = null;
+
+        switch (action)
+        {
+            case InteractionAction.StartDialogue:
+                if (dialogue == null ||
+                    !dialogue.HasPages ||
+                    NarrativeSceneController.IsDialogueCompleted(dialogue))
+                    return;
+
+                if (appEvents != null)
+                {
+                    appEvents.RequestNarrative(
+                        dialogue,
+                        destination);
+                }
+                break;
+
+            case InteractionAction.ShowText:
+            case InteractionAction.OpenBook:
+            case InteractionAction.AdvanceStory:
+                break;
+        }
+    }
+
+    private void ReleaseInteraction()
+    {
+        if (interaction != null) Destroy(interaction);
+        interaction = null;
+        selected = null;
+    }
+
+    private void OnDisable()
+    {
+        if (interaction != null && interaction == activeDialogue) events.RequestCancel();
+        if (observeButton != null)
+            observeButton.onClick.RemoveListener(OpenObservation);
+        if (interactButton != null)
+            interactButton.onClick.RemoveListener(OpenUse);
+        menuListenersBound = false;
+        HideChoiceMenu();
+        events.DialogueStarted -= OnStarted;
+        events.DialogueNodeChanged -= OnPage;
+        events.DialogueFinished -= OnFinished;
+        events.DialogueCancelled -= OnCancelled;
+        activeDialogue = null;
+        ReleaseInteraction();
+    }
+}

@@ -26,24 +26,54 @@ public class AppNavigationUI : MonoBehaviour
 
     public void OpenGameplay()
     {
+        OpenBookRoute(null);
+    }
+
+    public void OpenBookRoute(BookDefinitionSO book)
+    {
         if (openingBook)
             return;
 
         if (openBookSound != null && AudioManager.Instance != null)
         {
-            StartCoroutine(OpenAfterBookSound());
+            StartCoroutine(OpenAfterBookSound(book));
             return;
         }
 
-        events.RequestGameplay();
+        RequestBookRoute(book);
     }
 
-    private IEnumerator OpenAfterBookSound()
+    private IEnumerator OpenAfterBookSound(BookDefinitionSO book)
     {
         openingBook = true;
         AudioManager.Instance.PlaySFX(openBookSound);
         yield return new WaitForSecondsRealtime(openBookSound.length);
         openingBook = false;
+        RequestBookRoute(book);
+    }
+
+    private void RequestBookRoute(BookDefinitionSO book)
+    {
+        if (book == null)
+        {
+            events.RequestGameplay();
+            return;
+        }
+
+        if (book.introduction != null)
+        {
+            events.RequestNarrative(
+                book.introduction,
+                book.destinationScene);
+            return;
+        }
+
+        if (!string.IsNullOrWhiteSpace(book.destinationScene))
+        {
+            events.RequestGameplayDestination(book.destinationScene);
+            return;
+        }
+
         events.RequestGameplay();
     }
 

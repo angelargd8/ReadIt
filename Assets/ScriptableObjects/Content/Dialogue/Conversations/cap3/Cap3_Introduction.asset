@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Systems.Dialogue.Data.DialogueData
   dialogueId: CAP3_INTRODUCTION
   dialogueName: "Introducci\xF3n Cap3"
+  displayTitle: "La creaci\xF3n"
   startNodeId: INTRO_01
   nodes:
   - nodeId: INTRO_01

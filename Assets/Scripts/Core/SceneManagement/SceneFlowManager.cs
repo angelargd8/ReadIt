@@ -76,6 +76,11 @@ public class SceneFlowManager : MonoBehaviour
         flow.StartCoroutine(flow.LoadStandaloneAndFinish(sceneName));
     }
 
+    public static bool CanStartStandalone(string sceneName) =>
+        FindFirstObjectByType<SceneFlowManager>() == null &&
+        Application.CanStreamedLevelBeLoaded(LoadingScene) &&
+        Application.CanStreamedLevelBeLoaded(sceneName);
+
     private IEnumerator LoadStandaloneAndFinish(string sceneName)
     {
         if (CanLoadScene(sceneName))

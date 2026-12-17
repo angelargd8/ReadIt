@@ -17,6 +17,47 @@ public class AppEventChannelsSO : ScriptableObject
     
     public event Action LogoutRequested;
     public event Action GameplayRequested;
+    public event Action<DialogueSO, string> NarrativeRequested;
+    public event Action<string> NarrativeCompleted;
+    public event Action<string> GameplayDestinationRequested;
+
+    public void RequestNarrative(DialogueSO dialogue, string destination)
+    {
+        if (dialogue == null || !dialogue.HasPages || string.IsNullOrWhiteSpace(destination) ||
+            !Application.CanStreamedLevelBeLoaded(destination))
+        {
+            Debug.LogError("Invalid narrative dialogue or destination.");
+            return;
+        }
+        if (NarrativeRequested != null)
+            NarrativeRequested(dialogue, destination);
+        else if (SceneFlowManager.CanStartStandalone(NarrativeSceneController.SceneName))
+        {
+            NarrativeSceneController.Prepare(dialogue, destination);
+            SceneFlowManager.LoadStandalone(NarrativeSceneController.SceneName);
+        }
+    }
+
+    public void CompleteNarrative(string destination)
+    {
+        if (NarrativeCompleted != null) NarrativeCompleted(destination);
+        else SceneFlowManager.LoadStandalone(destination);
+    }
+
+    public void RequestGameplayDestination(string destination)
+    {
+        if (string.IsNullOrWhiteSpace(destination) ||
+            !Application.CanStreamedLevelBeLoaded(destination))
+        {
+            Debug.LogError("Invalid gameplay destination.");
+            return;
+        }
+
+        if (GameplayDestinationRequested != null)
+            GameplayDestinationRequested(destination);
+        else
+            SceneFlowManager.LoadStandalone(destination);
+    }
     public event Action StudentHubRequested;
     public event Action TimelineRequested;
     public event Action<AppState> StudentMenuRequested;

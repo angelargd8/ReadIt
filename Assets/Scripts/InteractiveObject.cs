@@ -1,0 +1,57 @@
+using System.Collections;
+using UnityEngine;
+using UnityEngine.EventSystems;
+
+public class InteractiveObject : MonoBehaviour, IPointerClickHandler
+{
+    [SerializeField] private InteractiveSO data;
+
+    public InteractiveSO Data => data;
+    public bool Explored { get; private set; }
+
+    private Coroutine hint;
+    private Quaternion restRotation;
+
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        if (eventData.button == PointerEventData.InputButton.Left)
+            GetComponentInParent<InteractiveScene>()?.Select(this);
+    }
+
+    public void MarkExplored()
+    {
+        Explored = true;
+        StopHint();
+    }
+
+    public void ShowHint(AnimationClip clip)
+    {
+        if (Explored || !isActiveAndEnabled || hint != null || clip == null || clip.length <= 0)
+            return;
+
+        restRotation = transform.localRotation;
+        hint = StartCoroutine(Shake(clip));
+    }
+
+    private IEnumerator Shake(AnimationClip clip)
+    {
+        for (float time = 0; time < clip.length; time += Time.unscaledDeltaTime)
+        {
+            clip.SampleAnimation(gameObject, time);
+            transform.localRotation = restRotation * transform.localRotation;
+            yield return null;
+        }
+        transform.localRotation = restRotation;
+        hint = null;
+    }
+
+    private void OnDisable() => StopHint();
+
+    private void StopHint()
+    {
+        if (hint == null) return;
+        StopCoroutine(hint);
+        hint = null;
+        transform.localRotation = restRotation;
+    }
+}

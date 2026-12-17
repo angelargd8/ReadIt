@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 676729db56cb0e747bccf13dde276adc, type: 3}
+  m_Name: CH3_RememberingThePast
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueSO
+  dialogueTitle: Victor
+  pages:
+  - characterName: Victor
+    characterSprite: {fileID: -622086430413047212, guid: 1c2a5d78f4879fa499e04b21becf2536, type: 3}
+    text: "Tres a\xF1os atr\xE1s me hab\xEDa ocupado en la misma tarea y hab\xEDa
+      creado un demonio cuya barbarie sin igual me hab\xEDa destrozado el coraz\xF3n
+      y lo hab\xEDa colmado para siempre del m\xE1s amargo remordimiento. "
+  - characterName: Victor
+    characterSprite: {fileID: -622086430413047212, guid: 1c2a5d78f4879fa499e04b21becf2536, type: 3}
+    text: "Ahora estaba a punto de dar forma a otro ser cuyo car\xE1cter me era igualmente
+      desconocido. Ella podr\xEDa llegar a ser diez mil veces m\xE1s malvada que
+      su compa\xF1ero y deleitarse en el asesinato y la desdicha por el mero placer
+      de causarlos"

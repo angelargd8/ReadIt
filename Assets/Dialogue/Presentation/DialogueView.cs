@@ -7,6 +7,7 @@ using Game.Systems.Dialogue.Events;
 
 namespace Game.Systems.Dialogue.Presentation
 {
+    [ExecuteAlways]
     public class DialogueView : MonoBehaviour
     {
         [Header("Dependencies")]
@@ -20,6 +21,9 @@ namespace Game.Systems.Dialogue.Presentation
         [Header("Content")]
         [SerializeField]
         private TMP_Text dialogueText;
+
+        [SerializeField]
+        private bool accumulatePassages = true;
 
         [Header("Navigation")]
         [SerializeField]
@@ -49,6 +53,9 @@ namespace Game.Systems.Dialogue.Presentation
         [SerializeField]
         private float speakerTextOffset = 60f;
 
+        [SerializeField]
+        private DialoguePanelLayout responsiveLayout;
+
         private Vector2 defaultTextOffsetMin;
         private Vector2 defaultTextOffsetMax;
 
@@ -62,11 +69,31 @@ namespace Game.Systems.Dialogue.Presentation
         private DialogueData currentDialogue;
 
         private int totalPages;
+        private readonly List<string> passages = new List<string>();
 
         #region Unity Lifecycle
 
-        private void Awake()
+        private bool gameplayListenersActive;
+#if UNITY_EDITOR
+        private bool previewDirty;
+        private string lastPreviewText;
+        private float lastPreviewFontSize;
+
+        private void OnValidate() => previewDirty = true;
+
+        private void OnTransformParentChanged() => previewDirty = true;
+#endif
+
+        private void OnEnable()
         {
+            if (!Application.IsPlaying(gameObject))
+            {
+#if UNITY_EDITOR
+                previewDirty = true;
+#endif
+                return;
+            }
+
             if (!ValidateReferences())
             {
                 enabled = false;
@@ -80,12 +107,7 @@ namespace Game.Systems.Dialogue.Presentation
                 dialogueText.rectTransform.offsetMax;
 
             HidePanel();
-        }
-
-        private void OnEnable()
-        {
-            if (!ValidateReferences())
-                return;
+            gameplayListenersActive = true;
 
             events.DialogueStarted +=
                 HandleDialogueStarted;
@@ -110,6 +132,13 @@ namespace Game.Systems.Dialogue.Presentation
 
         private void OnDisable()
         {
+#if UNITY_EDITOR
+            responsiveLayout?.EndPreview();
+#endif
+            if (!gameplayListenersActive)
+                return;
+            gameplayListenersActive = false;
+
             if (events != null)
             {
                 events.DialogueStarted -=
@@ -149,7 +178,9 @@ namespace Game.Systems.Dialogue.Presentation
         private void HandleDialogueStarted(
             DialogueData dialogue)
         {
+            passages.Clear();
             currentDialogue = dialogue;
+            responsiveLayout?.SetTitle(dialogue.DisplayTitle);
 
             totalPages =
                 CalculateLinearPageCount(dialogue);
@@ -165,7 +196,22 @@ namespace Game.Systems.Dialogue.Presentation
             if (currentDialogue == null || node == null)
                 return;
 
-            dialogueText.text = node.DialogueText;
+            if (accumulatePassages)
+            {
+                // CurrentPage is the depth of the selected path, including repeated nodes.
+                int keep = Mathf.Clamp(currentPage - 1, 0, passages.Count);
+                passages.RemoveRange(keep, passages.Count - keep);
+                string passage = node.DialogueText;
+                if (!node.IsNarration && node.Speaker != null)
+                    passage = $"<b>{node.Speaker.DisplayName}</b>\n{passage}";
+                passages.Add(passage);
+                dialogueText.text = string.Join("\n\n", passages);
+                responsiveLayout?.SetCurrentPassage(passage, passages.Count > 1);
+            }
+            else
+            {
+                dialogueText.text = node.DialogueText;
+            }
 
             UpdateNavigation(
                 node,
@@ -246,13 +292,37 @@ namespace Game.Systems.Dialogue.Presentation
         {
             characterView.Render(node);
 
-            UpdateTextLayout(node);
-
             choicesView.Render(
                 node,
                 RequestChoice
             );
+
+            if (responsiveLayout != null && responsiveLayout.IsConfigured)
+                responsiveLayout.Refresh((RectTransform)transform, dialogueText, true);
+            else
+                UpdateTextLayout(node);
         }
+
+        private void LateUpdate()
+        {
+#if UNITY_EDITOR
+            if (!Application.IsPlaying(gameObject))
+            {
+                if (dialogueText == null || responsiveLayout == null || !responsiveLayout.IsConfigured)
+                    return;
+                bool changed = previewDirty || lastPreviewText != dialogueText.text ||
+                    lastPreviewFontSize != dialogueText.fontSize;
+                previewDirty = false;
+                lastPreviewText = dialogueText.text;
+                lastPreviewFontSize = dialogueText.fontSize;
+                responsiveLayout.Refresh((RectTransform)transform, dialogueText, changed, true);
+                return;
+            }
+#endif
+            if (currentDialogue != null && responsiveLayout != null && responsiveLayout.IsConfigured)
+                responsiveLayout.Refresh((RectTransform)transform, dialogueText, false);
+        }
+
         private void UpdateTextLayout(DialogueNode node)
 {
     ResetTextLayout();
@@ -303,6 +373,7 @@ namespace Game.Systems.Dialogue.Presentation
 
         private void HidePanel()
         {
+            passages.Clear();
             currentDialogue = null;
             totalPages = 0;
 

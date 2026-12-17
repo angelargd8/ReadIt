@@ -10,5 +10,6 @@ public enum AppState
     Profile,
     ConfigTipografias,
     ConfigIdiomas,
-    Login
+    Login,
+    NarrativeDialogue
 }

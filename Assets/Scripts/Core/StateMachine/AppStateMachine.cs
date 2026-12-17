@@ -63,6 +63,9 @@ public class AppStateMachine : MonoBehaviour
         events.LogoutRequested += HandleLogout;
         session.SessionInvalidated += HandleSessionInvalidated;
         events.GameplayRequested += HandleGameplay;
+        events.GameplayDestinationRequested += HandleGameplayDestination;
+        events.NarrativeRequested += HandleNarrative;
+        events.NarrativeCompleted += HandleNarrativeCompleted;
         events.TimelineRequested += HandleTimeline;
         events.StudentHubRequested += HandleStudentHub;
         events.StudentMenuRequested += HandleStudentMenu;
@@ -80,6 +83,9 @@ public class AppStateMachine : MonoBehaviour
         if (session != null)
             session.SessionInvalidated -= HandleSessionInvalidated;
         events.GameplayRequested -= HandleGameplay;
+        events.GameplayDestinationRequested -= HandleGameplayDestination;
+        events.NarrativeRequested -= HandleNarrative;
+        events.NarrativeCompleted -= HandleNarrativeCompleted;
         events.TimelineRequested -= HandleTimeline;
         events.StudentHubRequested -= HandleStudentHub;
         events.StudentMenuRequested -= HandleStudentMenu;
@@ -165,6 +171,32 @@ public class AppStateMachine : MonoBehaviour
         RequestTransition(
             AppState.Gameplay,
             gameplayScene);
+    }
+
+    private void HandleGameplayDestination(string destination)
+    {
+        if (currentState != AppState.StudentHub ||
+            session.CurrentMode != AccessMode.Student)
+            return;
+
+        RequestTransition(
+            AppState.Gameplay,
+            destination);
+    }
+
+    private void HandleNarrative(DialogueSO dialogue, string destination)
+    {
+        if ((currentState == AppState.StudentHub ||
+             currentState == AppState.Gameplay) &&
+            session.CurrentMode == AccessMode.Student)
+            RequestTransition(AppState.NarrativeDialogue, NarrativeSceneController.SceneName,
+                () => NarrativeSceneController.Prepare(dialogue, destination));
+    }
+
+    private void HandleNarrativeCompleted(string destination)
+    {
+        if (currentState == AppState.NarrativeDialogue && session.CurrentMode == AccessMode.Student)
+            RequestTransition(AppState.Gameplay, destination);
     }
 
     private void HandleTimeline()

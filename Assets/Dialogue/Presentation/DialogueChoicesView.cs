@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Game.Systems.Dialogue.Data;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Game.Systems.Dialogue.Presentation
 {
@@ -15,8 +16,16 @@ namespace Game.Systems.Dialogue.Presentation
         [SerializeField]
         private DialogueChoiceButton choiceButtonPrefab;
 
+        [SerializeField]
+        private GameObject choicesPrefab;
+
         private readonly List<DialogueChoiceButton>
             activeButtons = new List<DialogueChoiceButton>();
+
+        private readonly List<Button>
+            fixedChoiceButtons = new List<Button>();
+
+        private GameObject activeChoicesPrefab;
 
         private Action<string> onChoiceSelected;
 
@@ -26,7 +35,7 @@ namespace Game.Systems.Dialogue.Presentation
             choicesContainer != null &&
             choicesContainer != gameObject &&
             choicesContainer.transform.IsChildOf(transform) &&
-            choiceButtonPrefab != null;
+            (choicesPrefab != null || choiceButtonPrefab != null);
 
         public void Render(
             DialogueNode node,
@@ -48,6 +57,12 @@ namespace Game.Systems.Dialogue.Presentation
             }
 
             onChoiceSelected = callback;
+
+            if (choicesPrefab != null)
+            {
+                RenderFixedChoices(node);
+                return;
+            }
 
             foreach (DialogueChoice choice in node.Choices)
             {
@@ -73,6 +88,72 @@ namespace Game.Systems.Dialogue.Presentation
             );
         }
 
+        private void RenderFixedChoices(DialogueNode node)
+        {
+            activeChoicesPrefab = Instantiate(
+                choicesPrefab,
+                choicesContainer.transform
+            );
+
+            DeactivateFixedChoiceButtons();
+
+            foreach (DialogueChoice choice in node.Choices)
+            {
+                if (choice == null || !choice.IsValid())
+                    continue;
+
+                Button button = FindFixedChoiceButton(choice.ChoiceId);
+                if (button == null)
+                    continue;
+
+                fixedChoiceButtons.Add(button);
+                button.gameObject.SetActive(true);
+                button.interactable = true;
+                button.onClick.AddListener(
+                    () => HandleChoiceSelected(choice.ChoiceId)
+                );
+            }
+
+            choicesContainer.SetActive(
+                fixedChoiceButtons.Count > 0
+            );
+        }
+
+        private void DeactivateFixedChoiceButtons()
+        {
+            DeactivateFixedChoiceButton("ButtonObserve");
+            DeactivateFixedChoiceButton("ButtonInteract");
+        }
+
+        private void DeactivateFixedChoiceButton(string buttonName)
+        {
+            Transform buttonTransform =
+                activeChoicesPrefab.transform.Find(buttonName);
+
+            if (buttonTransform != null)
+                buttonTransform.gameObject.SetActive(false);
+        }
+
+        private Button FindFixedChoiceButton(string choiceId)
+        {
+            string buttonName =
+                choiceId.Equals("ver", StringComparison.OrdinalIgnoreCase)
+                    ? "ButtonObserve"
+                    : choiceId.Equals("interactuar", StringComparison.OrdinalIgnoreCase)
+                        ? "ButtonInteract"
+                        : null;
+
+            if (string.IsNullOrWhiteSpace(buttonName))
+                return null;
+
+            Transform buttonTransform =
+                activeChoicesPrefab.transform.Find(buttonName);
+
+            return buttonTransform != null
+                ? buttonTransform.GetComponent<Button>()
+                : null;
+        }
+
         private void HandleChoiceSelected(string choiceId)
         {
             if (selectionLocked ||
@@ -88,6 +169,12 @@ namespace Game.Systems.Dialogue.Presentation
             {
                 if (button != null)
                     button.SetInteractable(false);
+            }
+
+            foreach (Button button in fixedChoiceButtons)
+            {
+                if (button != null)
+                    button.interactable = false;
             }
 
             onChoiceSelected.Invoke(choiceId);
@@ -111,6 +198,24 @@ namespace Game.Systems.Dialogue.Presentation
             }
 
             activeButtons.Clear();
+
+            for (int i = 0; i < fixedChoiceButtons.Count; i++)
+            {
+                Button button = fixedChoiceButtons[i];
+                if (button == null)
+                    continue;
+
+                button.onClick.RemoveAllListeners();
+                button.interactable = false;
+            }
+
+            fixedChoiceButtons.Clear();
+
+            if (activeChoicesPrefab != null)
+            {
+                Destroy(activeChoicesPrefab);
+                activeChoicesPrefab = null;
+            }
 
             if (choicesContainer != null)
                 choicesContainer.SetActive(false);

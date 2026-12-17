@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Systems.Dialogue.Data.DialogueData
   dialogueId: CAP3_CLOSING
   dialogueName: Cierre Cap3
+  displayTitle: "La creaci\xF3n"
   startNodeId: END_01
   nodes:
   - nodeId: END_01

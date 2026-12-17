@@ -58,6 +58,58 @@ namespace Game.Systems.Dialogue.Data
         public bool IsEndNode =>
             !HasChoices && !HasNextNode;
 
+        public static DialogueNode Narration(string id, string text, List<DialogueChoice> options = null)
+        {
+            return new DialogueNode
+            {
+                nodeId = id,
+                nodeType = DialogueNodeType.Narration,
+                dialogueText = text,
+                choices = options ?? new List<DialogueChoice>()
+            };
+        }
+
+        // Object descriptions are read one sentence at a time in either panel format.
+        public static DialogueNode SinglePage(string id, string text, string nextId)
+        {
+            var node = Narration(id, text);
+            node.nextNodeId = nextId;
+            node.ShowOnlyThisPage = true;
+            return node;
+        }
+
+        public bool ShowOnlyThisPage { get; private set; }
+
+        public static List<DialogueNode> PaginatedNarration(string text)
+        {
+            var pages = new List<DialogueNode>();
+            int start = 0;
+            for (int i = 0; i < text.Length; i++)
+            {
+                bool last = i == text.Length - 1;
+                if (!last && text[i] != '.') continue;
+                if (!last && i > 0 && char.IsDigit(text[i - 1]) && char.IsDigit(text[i + 1]))
+                    continue;
+
+                if (text[i] == '.')
+                {
+                    while (i + 1 < text.Length && text[i + 1] == '.') i++;
+                    while (i + 1 < text.Length && "»”’\"')]".IndexOf(text[i + 1]) >= 0) i++;
+                }
+
+                string sentence = text.Substring(start, i - start + 1).Trim();
+                start = i + 1;
+                if (sentence.Length == 0) continue;
+
+                var page = Narration($"texto_{pages.Count + 1}", sentence);
+                page.ShowOnlyThisPage = true;
+                if (pages.Count > 0)
+                    pages[pages.Count - 1].nextNodeId = page.NodeId;
+                pages.Add(page);
+            }
+            return pages;
+        }
+
         public bool IsValid()
         {
             if (string.IsNullOrWhiteSpace(nodeId))
@@ -69,7 +121,7 @@ namespace Game.Systems.Dialogue.Data
                     return false;
             }
 
-            if (string.IsNullOrWhiteSpace(dialogueText))
+            if (!HasChoices && string.IsNullOrWhiteSpace(dialogueText))
                 return false;
 
             if (HasChoices && HasNextNode)
