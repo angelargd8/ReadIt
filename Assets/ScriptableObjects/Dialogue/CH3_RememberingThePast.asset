@@ -16,12 +16,16 @@ MonoBehaviour:
   pages:
   - characterName: Victor
     characterSprite: {fileID: -622086430413047212, guid: 1c2a5d78f4879fa499e04b21becf2536, type: 3}
-    text: "Tres a\xF1os atr\xE1s me hab\xEDa ocupado en la misma tarea y hab\xEDa
+    text: "Tres a\xF1os atr\xE1s me hab\xEDa ocupado en la misma tarea.\n\nY hab\xEDa
       creado un demonio cuya barbarie sin igual me hab\xEDa destrozado el coraz\xF3n
       y lo hab\xEDa colmado para siempre del m\xE1s amargo remordimiento. "
   - characterName: Victor
     characterSprite: {fileID: -622086430413047212, guid: 1c2a5d78f4879fa499e04b21becf2536, type: 3}
     text: "Ahora estaba a punto de dar forma a otro ser cuyo car\xE1cter me era igualmente
-      desconocido. Ella podr\xEDa llegar a ser diez mil veces m\xE1s malvada que
+      desconocido.\n\nElla podr\xEDa llegar a ser diez mil veces m\xE1s malvada que
       su compa\xF1ero y deleitarse en el asesinato y la desdicha por el mero placer
-      de causarlos"
+      de causarlos.\n\n\xC9l hab\xEDa jurado apartarse de los hombres y ocultarse
+      en lugares desiertos, pero ella nada hab\xEDa jurado.\n\nY ella, que con toda
+      probabilidad ser\xEDa capaz de pensar y razonar, podr\xEDa negarse a cumplir
+      un pacto acordado antes de su creaci\xF3n. \n\nHasta podr\xEDan odiarse el
+      uno al otro. "
