@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 840db927a4b55d84aabde483d02919c5, type: 3}
+  m_Name: MaryShelleyTimelineCollection
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Minigames.Timeline.TimelineCardCollection
+  cards:
+  - {fileID: 11400000, guid: 5361e55e5cda609478282df0a24fdbb5, type: 2}
+  - {fileID: 11400000, guid: 6206a2815e79e824b9fa2a9872912da2, type: 2}
+  - {fileID: 11400000, guid: bf2d51f4e7c7f1b45b8c12b7973bf762, type: 2}
+  - {fileID: 11400000, guid: 475b075b2266fca4ca87b1eeeb14c281, type: 2}
+  - {fileID: 11400000, guid: 5fa96bde2c6619a48b9fe9900fa66966, type: 2}
+  - {fileID: 11400000, guid: 0b702d2c3c199554aa113e45bc08e5ee, type: 2}
+  - {fileID: 11400000, guid: d049a1fe7b1ad4044af0a6741c57b7d2, type: 2}
+  - {fileID: 11400000, guid: 99b870d5e9975b746a3e3cfc655b4aa7, type: 2}
+  - {fileID: 11400000, guid: 520f1ba41c9f8e84ab13f03b9db3cade, type: 2}
+  - {fileID: 11400000, guid: 8c25110bf5d8ef049bc36dd14f01d5c2, type: 2}
