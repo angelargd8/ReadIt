@@ -54,19 +54,15 @@ namespace Game.Minigames.VictorThoughts
             yield return backgroundShake.PlayAndWait();
 
             var destinations = new List<Vector2>(columns * rows);
-            Coroutine lastArrival = null;
             for (int row = 0; row < rows; row++)
                 for (int column = 0; column < columns; column++)
                     destinations.Add(new Vector2((column + 0.5f) / columns, (row + 0.5f) / rows));
-                    if (lastArrival != null)
-                        yield return lastArrival;
-
-onScreenCovered.Invoke();
 
             // Cubrir los bordes antes de cerrar el centro.
             Vector2 center = Vector2.one * 0.5f;
             destinations.Sort((a, b) => (b - center).sqrMagnitude.CompareTo((a - center).sqrMagnitude));
 
+            Coroutine lastArrival = null;
             for (int i = 0; i < destinations.Count; i++)
             {
                 RectTransform cloud = CreateCloud(destinations[i]);
@@ -78,7 +74,7 @@ onScreenCovered.Invoke();
                 yield return lastArrival;
 
             onScreenCovered.Invoke();
-            }
+        }
 
         private RectTransform CreateCloud(Vector2 destination)
         {
