@@ -209,6 +209,7 @@ GameObject:
   - component: {fileID: 333760862}
   - component: {fileID: 333760864}
   - component: {fileID: 333760863}
+  - component: {fileID: 1865412021}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -235,6 +236,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -57.8029}
   m_SizeDelta: {x: 0, y: 115.6057}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1865412021
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 333760861}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18a0c29b98b542a7be35900496d73367, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::TypographyTitle
 --- !u!114 &333760863
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -625,6 +638,7 @@ GameObject:
   - component: {fileID: 495339577}
   - component: {fileID: 495339579}
   - component: {fileID: 495339578}
+  - component: {fileID: 1865412022}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -651,6 +665,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -57.8029}
   m_SizeDelta: {x: 0, y: 115.6057}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1865412022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 495339576}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18a0c29b98b542a7be35900496d73367, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::TypographyTitle
 --- !u!114 &495339578
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1959,6 +1985,7 @@ GameObject:
   - component: {fileID: 2115966284}
   - component: {fileID: 2115966286}
   - component: {fileID: 2115966285}
+  - component: {fileID: 1865412023}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -1985,6 +2012,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -57.8029}
   m_SizeDelta: {x: 0, y: 115.6057}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1865412023
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2115966283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18a0c29b98b542a7be35900496d73367, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::TypographyTitle
 --- !u!114 &2115966285
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -8,6 +8,8 @@ public class GameTypography : ScriptableObject
 {
     private const string PreferenceKey = "ReadIt.Typography.Font";
     [SerializeField] private TMP_FontAsset[] fonts;
+    [SerializeField] private TMP_FontAsset defaultTitleFont;
+    [SerializeField] private TMP_FontAsset defaultBodyFont;
 
     private TMP_FontAsset selected;
     private readonly HashSet<TMP_Text> pending = new HashSet<TMP_Text>();
@@ -30,27 +32,46 @@ public class GameTypography : ScriptableObject
         if (font == null || System.Array.IndexOf(fonts, font) < 0)
             return;
 
-        selected = font;
         PlayerPrefs.SetString(PreferenceKey, font.name);
+        ApplySelection(font);
+    }
+
+    public void SelectDefaultFonts()
+    {
+        PlayerPrefs.DeleteKey(PreferenceKey);
+        ApplySelection(null);
+    }
+
+    private void ApplySelection(TMP_FontAsset font)
+    {
+        selected = font;
         PlayerPrefs.Save();
         foreach (var label in FindObjectsByType<TMP_Text>(FindObjectsInactive.Include, FindObjectsSortMode.None))
-            label.font = selected;
+            ApplyFont(label);
     }
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        if (selected == null)
-            return;
-
         foreach (var root in scene.GetRootGameObjects())
             foreach (var label in root.GetComponentsInChildren<TMP_Text>(true))
-                label.font = selected;
+                ApplyFont(label);
+    }
+
+    private TMP_FontAsset FontFor(TMP_Text label)
+    {
+        if (selected != null) return selected;
+        return label.TryGetComponent<TypographyTitle>(out _) ? defaultTitleFont : defaultBodyFont;
+    }
+
+    private void ApplyFont(TMP_Text label)
+    {
+        var font = FontFor(label);
+        if (font != null && label.font != font) label.font = font;
     }
 
     private void OnTextChanged(Object changed)
     {
-
-        if (selected != null && changed is TMP_Text label && label.font != selected)
+        if (changed is TMP_Text label && label.font != FontFor(label))
             pending.Add(label);
     }
 
@@ -58,7 +79,7 @@ public class GameTypography : ScriptableObject
     {
         foreach (var label in pending)
             if (label != null)
-                label.font = selected;
+                ApplyFont(label);
         pending.Clear();
     }
 

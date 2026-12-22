@@ -406,6 +406,7 @@ GameObject:
   - component: {fileID: 5818850656041014456}
   - component: {fileID: 7575401091309877634}
   - component: {fileID: 6024367747416096275}
+  - component: {fileID: 1865412021}
   - component: {fileID: 6743853337767064952}
   m_Layer: 0
   m_Name: Perfil
@@ -441,6 +442,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7674732875117760750}
   m_CullTransparentMesh: 1
+--- !u!114 &1865412021
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7674732875117760750}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18a0c29b98b542a7be35900496d73367, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::TypographyTitle
 --- !u!114 &6024367747416096275
 MonoBehaviour:
   m_ObjectHideFlags: 0

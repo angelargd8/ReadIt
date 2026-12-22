@@ -482,6 +482,7 @@ GameObject:
   - component: {fileID: 124223479}
   - component: {fileID: 124223481}
   - component: {fileID: 124223480}
+  - component: {fileID: 1865412021}
   m_Layer: 5
   m_Name: PreviewTitle
   m_TagString: Untagged
@@ -508,6 +509,18 @@ RectTransform:
   m_AnchoredPosition: {x: -9.999998, y: -100}
   m_SizeDelta: {x: -39.999996, y: 65}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1865412021
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 124223478}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18a0c29b98b542a7be35900496d73367, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::TypographyTitle
 --- !u!114 &124223480
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1236,6 +1249,7 @@ GameObject:
   - component: {fileID: 459967257}
   - component: {fileID: 459967259}
   - component: {fileID: 459967258}
+  - component: {fileID: 1865412022}
   m_Layer: 5
   m_Name: CompletionTitle
   m_TagString: Untagged
@@ -1262,6 +1276,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -175}
   m_SizeDelta: {x: -120, y: 90}
   m_Pivot: {x: 0.5, y: 1}
+--- !u!114 &1865412022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 459967256}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18a0c29b98b542a7be35900496d73367, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::TypographyTitle
 --- !u!114 &459967258
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f46301717fca499f8d49bca0f1828f82, type: 3}
   m_Name: GameTypography
   m_EditorClassIdentifier: Assembly-CSharp::GameTypography
+  defaultTitleFont: {fileID: 11400000, guid: 44f6d281189b25e499f76acf22c19627, type: 2}
+  defaultBodyFont: {fileID: 11400000, guid: 3008f75b68388fb47981cc01808375d0, type: 2}
   fonts:
   - {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   - {fileID: 11400000, guid: 44f6d281189b25e499f76acf22c19627, type: 2}
