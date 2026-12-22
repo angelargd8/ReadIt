@@ -15,6 +15,9 @@ public class InteractiveScene : MonoBehaviour
     [SerializeField] private Button observeButton;
     [SerializeField] private Button interactButton;
     [SerializeField] private Vector2 choiceMenuOffset = new Vector2(0f, 60f);
+    [Header("Exploración al regresar")]
+    [SerializeField] private string returnFromScene;
+    [SerializeField] private InteractiveObject[] returnOrder = System.Array.Empty<InteractiveObject>();
 
     private InteractiveObject selected;
     private DialogueData interaction;
@@ -25,6 +28,15 @@ public class InteractiveScene : MonoBehaviour
     private string pendingDestination;
     private float nextHint;
     private bool menuListenersBound;
+    private int returnStep = -1;
+
+    private void Awake()
+    {
+        if (string.IsNullOrEmpty(returnFromScene) || returnOrder.Length == 0) return;
+        var flow = FindFirstObjectByType<SceneFlowManager>();
+        if (flow != null && flow.PreviousContentSceneName == returnFromScene)
+            returnStep = 0;
+    }
 
     private void OnEnable()
     {
@@ -39,7 +51,7 @@ public class InteractiveScene : MonoBehaviour
 
     private void Start()
     {
-        if (openingDialogue != null)
+        if (returnStep < 0 && openingDialogue != null)
             events.RequestDialogue(openingDialogue, gameObject.scene.handle);
         else
             HintUnexplored();
@@ -58,16 +70,19 @@ public class InteractiveScene : MonoBehaviour
     {
         ResetTimer();
         foreach (var item in GetComponentsInChildren<InteractiveObject>())
-            if (item.CanInteract && item.Data != null && (item.Data.HasObservation || item.Data.HasUse))
+            if (CanSelect(item) && (item.Data.HasObservation || item.Data.HasUse))
                 item.ShowHint(shake);
     }
+
+    private bool CanSelect(InteractiveObject item) =>
+        item != null && item.Data != null && item.CanInteract &&
+        (returnStep < 0 || item == returnOrder[returnStep]);
 
     private void ResetTimer() => nextHint = Time.unscaledTime + idleSeconds;
 
     public void Select(InteractiveObject item)
     {
-        if (!isActiveAndEnabled || item.Data == null) return;
-        if (item == null || !item.CanInteract) return;
+        if (!isActiveAndEnabled || !CanSelect(item)) return;
         var data = item.Data;
         if (!data.HasObservation && !data.HasUse) return;
         if (activeDialogue != null) return;
@@ -206,7 +221,7 @@ public class InteractiveScene : MonoBehaviour
         if (string.IsNullOrWhiteSpace(text))
         {
             HideChoiceMenu();
-            selected.MarkExplored();
+            CompleteSelection();
             selected = null;
             ExecuteAction(data);
             return;
@@ -222,7 +237,7 @@ public class InteractiveScene : MonoBehaviour
         );
 
         HideChoiceMenu();
-        selected.MarkExplored();
+        if (returnStep < 0) selected.MarkExplored();
         events.RequestDialogue(interaction, gameObject.scene.handle);
         if (activeDialogue != interaction)
             ReleaseInteraction();
@@ -238,8 +253,18 @@ public class InteractiveScene : MonoBehaviour
 
     private void OnPage(DialogueNode node, int page, bool canGoBack)
     {
-        if (selected != null && activeDialogue == interaction && page > 1)
+        if (returnStep < 0 && selected != null && activeDialogue == interaction && page > 1)
             selected.MarkExplored();
+    }
+
+    private void CompleteSelection()
+    {
+        selected.MarkExplored();
+        if (returnStep >= 0 && returnStep + 1 < returnOrder.Length)
+        {
+            returnStep++;
+            HintUnexplored();
+        }
     }
 
     private void OnFinished(DialogueData dialogue)
@@ -247,6 +272,7 @@ public class InteractiveScene : MonoBehaviour
         if (dialogue == interaction)
         {
             InteractiveSO data = pendingData;
+            if (returnStep >= 0) CompleteSelection();
             ReleaseInteraction();
             if (data != null)
                 ExecuteAction(data);

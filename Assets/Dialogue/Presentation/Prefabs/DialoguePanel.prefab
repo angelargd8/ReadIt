@@ -978,7 +978,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -15}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6885491375242683140
@@ -1347,13 +1347,13 @@ MonoBehaviour:
   events: {fileID: 11400000, guid: 7ebb0f51d3342c242bb30baf49cb892b, type: 2}
   visualRoot: {fileID: 4671449329293316313}
   dialogueText: {fileID: 1949725211217895019}
+  accumulatePassages: 1
   previousButton: {fileID: 1142726377842489375}
   nextButton: {fileID: 3389581145319975652}
   nextButtonLabel: {fileID: 260718795682750257}
   pageIndicator: {fileID: 5859746817759673265}
   characterView: {fileID: 4581801153427638049}
   choicesView: {fileID: 7248833168779297134}
-  accumulatePassages: 1
   portraitTextOffset: 200
   speakerTextOffset: 60
   responsiveLayout:

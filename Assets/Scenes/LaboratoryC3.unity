@@ -654,6 +654,10 @@ MonoBehaviour:
   observeButton: {fileID: 0}
   interactButton: {fileID: 0}
   choiceMenuOffset: {x: 0, y: 60}
+  returnFromScene: VictorThoughts
+  returnOrder:
+  - {fileID: 481125002}
+  - {fileID: 481125004}
 --- !u!114 &481125002
 MonoBehaviour:
   m_ObjectHideFlags: 0

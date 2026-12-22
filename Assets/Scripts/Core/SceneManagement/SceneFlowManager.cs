@@ -10,6 +10,7 @@ public class SceneFlowManager : MonoBehaviour
     private Scene currentContentScene;
     private Scene loading;
     private float visibleUntil;
+    public string PreviousContentSceneName { get; private set; }
 
     public bool CanLoadScene(string sceneName)
     {
@@ -35,6 +36,7 @@ public class SceneFlowManager : MonoBehaviour
     public IEnumerator LoadScene(string sceneName)
     {
         Debug.Log($"[SceneFlow] Loading {sceneName}");
+        PreviousContentSceneName = currentContentScene.IsValid() ? currentContentScene.name : null;
         if (!loading.IsValid() || !loading.isLoaded)
             yield return ShowLoading();
 
