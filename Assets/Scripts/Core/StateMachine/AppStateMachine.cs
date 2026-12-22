@@ -175,13 +175,13 @@ public class AppStateMachine : MonoBehaviour
 
     private void HandleGameplayDestination(string destination)
     {
-        if (currentState != AppState.StudentHub ||
-            session.CurrentMode != AccessMode.Student)
+        if (session.CurrentMode != AccessMode.Student)
             return;
 
-        RequestTransition(
-            AppState.Gameplay,
-            destination);
+        if (currentState != AppState.StudentHub && currentState != AppState.Gameplay)
+            return;
+
+        RequestTransition(AppState.Gameplay, destination);
     }
 
     private void HandleNarrative(DialogueSO dialogue, string destination)
@@ -241,8 +241,12 @@ public class AppStateMachine : MonoBehaviour
         string sceneName,
         Action beforeLoad = null)
     {
-        if (IsTransitioning ||
-            currentState == nextState)
+        bool changingGameplayScene =
+            currentState == AppState.Gameplay &&
+            nextState == AppState.Gameplay &&
+            UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != sceneName;
+
+        if (IsTransitioning || (currentState == nextState && !changingGameplayScene))
             return;
 
         if (!sceneFlow.CanLoadScene(sceneName))

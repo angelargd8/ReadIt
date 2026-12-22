@@ -12,6 +12,22 @@ public class InteractiveObject : MonoBehaviour, IPointerClickHandler
     private Coroutine hint;
     private Quaternion restRotation;
 
+    [SerializeField] private InteractiveObject[] requiredObjects = new InteractiveObject[0];
+
+    public bool CanInteract
+    {
+        get
+        {
+            foreach (var item in requiredObjects)
+            {
+                if (item == null || !item.Explored)
+                    return false;
+            }
+
+            return true;
+        }
+    }
+
     public void OnPointerClick(PointerEventData eventData)
     {
         if (eventData.button == PointerEventData.InputButton.Left)

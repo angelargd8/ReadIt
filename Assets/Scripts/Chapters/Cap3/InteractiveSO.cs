@@ -6,7 +6,7 @@ using UnityEngine;
 )]
 public class InteractiveSO : ScriptableObject
 {
-    [Header("Información general")]
+    [Header("Informacion general")]
     [SerializeField] private string narratorName;
 
     [Header("Observar")]
@@ -36,7 +36,7 @@ public class InteractiveSO : ScriptableObject
     [SerializeField]
     private DialogueSO useDialogue;
 
-    // Información general
+    // Informacion general
     public string ObjectName => narratorName;
 
     // Observar
@@ -50,6 +50,11 @@ public class InteractiveSO : ScriptableObject
     public string UseText => useText;
     public InteractionAction UseAction => useAction;
     public DialogueSO UseDialogue => useDialogue;
+
+    [Tooltip("Escena que se abre al terminar el diÃ¡logo. VacÃ­o vuelve a la escena de origen.")]
+    [SerializeField] private string sceneAfterDialogue;
+
+    public string SceneAfterDialogue => sceneAfterDialogue;
 
     public string UseLabel =>
         string.IsNullOrWhiteSpace(useLabel)

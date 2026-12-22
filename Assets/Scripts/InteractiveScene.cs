@@ -8,6 +8,7 @@ public class InteractiveScene : MonoBehaviour
 {
     [SerializeField] private DialogueEventChannelsSO events;
     [SerializeField] private AppEventChannelsSO appEvents;
+    [SerializeField] private DialogueData openingDialogue;
     [SerializeField] private AnimationClip shake;
     [SerializeField, Min(1f)] private float idleSeconds = 15f;
     [SerializeField] private RectTransform choiceMenu;
@@ -36,7 +37,13 @@ public class InteractiveScene : MonoBehaviour
         ResetTimer();
     }
 
-    private void Start() => HintUnexplored();
+    private void Start()
+    {
+        if (openingDialogue != null)
+            events.RequestDialogue(openingDialogue, gameObject.scene.handle);
+        else
+            HintUnexplored();
+    }
 
     private void Update()
     {
@@ -51,7 +58,7 @@ public class InteractiveScene : MonoBehaviour
     {
         ResetTimer();
         foreach (var item in GetComponentsInChildren<InteractiveObject>())
-            if (item.Data != null && (item.Data.HasObservation || item.Data.HasUse))
+            if (item.CanInteract && item.Data != null && (item.Data.HasObservation || item.Data.HasUse))
                 item.ShowHint(shake);
     }
 
@@ -60,6 +67,7 @@ public class InteractiveScene : MonoBehaviour
     public void Select(InteractiveObject item)
     {
         if (!isActiveAndEnabled || item.Data == null) return;
+        if (item == null || !item.CanInteract) return;
         var data = item.Data;
         if (!data.HasObservation && !data.HasUse) return;
         if (activeDialogue != null) return;
@@ -72,8 +80,14 @@ public class InteractiveScene : MonoBehaviour
         }
 
         selected = item;
-        UpdateChoiceMenu(data);
         ResetTimer();
+
+        if (choiceMenu != null)
+            UpdateChoiceMenu(data);
+        else if (data.HasUse)
+            OpenUse();
+        else
+            OpenObservation();
     }
 
     private void UpdateChoiceMenu(InteractiveSO data)
@@ -185,7 +199,9 @@ public class InteractiveScene : MonoBehaviour
         pendingAction = action;
         pendingDialogue = dialogue;
         pendingData = data;
-        pendingDestination = gameObject.scene.name;
+        pendingDestination = string.IsNullOrWhiteSpace(data.SceneAfterDialogue)
+        ? gameObject.scene.name
+        : data.SceneAfterDialogue.Trim();
 
         if (string.IsNullOrWhiteSpace(text))
         {
@@ -237,6 +253,8 @@ public class InteractiveScene : MonoBehaviour
         }
         if (dialogue == activeDialogue) activeDialogue = null;
         ResetTimer();
+        if (dialogue == openingDialogue)
+            HintUnexplored();
     }
 
     private void OnCancelled(DialogueData dialogue)
@@ -296,7 +314,8 @@ public class InteractiveScene : MonoBehaviour
 
     private void OnDisable()
     {
-        if (interaction != null && interaction == activeDialogue) events.RequestCancel();
+        if (activeDialogue != null && (activeDialogue == interaction || activeDialogue == openingDialogue))
+            events.RequestCancel();
         if (observeButton != null)
             observeButton.onClick.RemoveListener(OpenObservation);
         if (interactButton != null)

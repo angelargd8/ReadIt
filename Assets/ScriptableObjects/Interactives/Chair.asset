@@ -23,3 +23,4 @@ MonoBehaviour:
     y acab\xE9 por considerar las consecuencias de lo que estaba haciendo. "
   useAction: 1
   useDialogue: {fileID: 11400000, guid: 4179e33def8f38e4a9c1402d9d9fe467, type: 2}
+  sceneAfterDialogue: VictorThoughts
