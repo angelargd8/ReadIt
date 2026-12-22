@@ -95,6 +95,7 @@ public class InteractiveScene : MonoBehaviour
         }
 
         selected = item;
+        data.PlayTouchSound(gameObject);
         ResetTimer();
 
         if (choiceMenu != null)

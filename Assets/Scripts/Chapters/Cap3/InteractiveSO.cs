@@ -9,6 +9,9 @@ public class InteractiveSO : ScriptableObject
     [Header("Informacion general")]
     [SerializeField] private string narratorName;
 
+    [Tooltip("Sonido opcional al tocar el objeto durante la exploración.")]
+    [SerializeField] private AudioClip touchSound;
+
     [Header("Observar")]
     [SerializeField] private bool canObserve;
 
@@ -38,6 +41,21 @@ public class InteractiveSO : ScriptableObject
 
     // Informacion general
     public string ObjectName => narratorName;
+
+    public void PlayTouchSound(GameObject sceneRoot)
+    {
+        if (touchSound == null) return;
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlaySFX(touchSound);
+            return;
+        }
+
+        // Al probar la escena directamente, Bootstrap no aporta su AudioManager.
+        if (!sceneRoot.TryGetComponent<AudioSource>(out var source))
+            source = sceneRoot.AddComponent<AudioSource>();
+        source.PlayOneShot(touchSound);
+    }
 
     // Observar
     public bool CanObserve => canObserve;

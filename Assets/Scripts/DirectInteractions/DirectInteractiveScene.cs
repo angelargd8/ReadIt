@@ -166,6 +166,8 @@ namespace Game.Systems.DirectInteractions
             }
 
             selected = item;
+            if (item.Data != null)
+                item.Data.PlayTouchSound(gameObject);
 
             ResetTimer();
 
