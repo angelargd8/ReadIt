@@ -15,5 +15,9 @@ MonoBehaviour:
   cardId: william_death
   title: William Shelley
   description: Mary's son William dies.
+  spanishTitle: "William Shelley"
+  spanishDescription: "Muere William, hijo de Mary."
+  spanishHint: "«Tres años después, el mar me arrebataría al poeta por quien una vez abandoné mi hogar.»"
+  englishHint: "“Three years later, the sea would take from me the poet for whom I once left home.”"
   historicalYear: 1819
   chronologicalOrder: 8

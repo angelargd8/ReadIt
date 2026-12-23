@@ -15,5 +15,9 @@ MonoBehaviour:
   cardId: fanny_imlay_death
   title: Fanny Imlay
   description: Mary's half-sister Fanny Imlay dies.
+  spanishTitle: "Fanny Imlay"
+  spanishDescription: "Muere Fanny Imlay, media hermana de Mary."
+  spanishHint: "«Antes de que terminara aquel año, finalmente podría compartir el apellido del hombre que amaba.»"
+  englishHint: "“Before that year was over, I would finally share the surname of the man I loved.”"
   historicalYear: 1816
   chronologicalOrder: 4

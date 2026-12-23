@@ -101,7 +101,8 @@ namespace Game.Minigames.Timeline
             if (incorrectCount > 0)
             {
                 CaptureEvaluatedDistribution();
-                controlsUI.SetFeedback($"Incorrect letters: {incorrectCount}");
+                string label = GameLanguage.Choose("Cartas fuera de lugar", "Misplaced letters");
+                controlsUI.SetFeedback($"{label}: {incorrectCount}");
                 return;
             }
 
@@ -113,7 +114,7 @@ namespace Game.Minigames.Timeline
 
             evaluatedDistribution = null;
             IsCompleted = true;
-            controlsUI.SetFeedback("The timeline is correct!");
+            controlsUI.SetFeedback(GameLanguage.Choose("¡La cronología es correcta!", "The timeline is correct!"));
             RefreshControls();
             Completed?.Invoke();
         }

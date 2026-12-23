@@ -38,7 +38,7 @@ public class LoginUIController : MonoBehaviour
         if (session == null)
         {
             statusText.text =
-                "Inicia la aplicaciÛn desde Bootstrap.";
+                GameLanguage.Choose("Inicia la aplicaci√≥n desde Bootstrap.", "Start the app from the Bootstrap scene.");
 
             loginButton.interactable = false;
             return;
@@ -51,7 +51,7 @@ public class LoginUIController : MonoBehaviour
             selectedMode != AccessMode.Teacher)
         {
             statusText.text =
-                "Selecciona un tipo de perfil.";
+                GameLanguage.Choose("Selecciona un tipo de perfil.", "Choose a profile type.");
 
             loginButton.interactable = false;
             return;
@@ -66,8 +66,8 @@ public class LoginUIController : MonoBehaviour
             selectedMode == AccessMode.Student;
 
         titleText.text = isStudent
-            ? "Acceso de estudiante"
-            : "Acceso de maestro";
+            ? GameLanguage.Choose("Acceso de estudiante", "Student sign-in")
+            : GameLanguage.Choose("Acceso de maestro", "Teacher sign-in");
 
         if (roleIcon != null)
         {
@@ -92,7 +92,7 @@ public class LoginUIController : MonoBehaviour
             string.IsNullOrEmpty(password))
         {
             statusText.text =
-                "Ingresa tu correo y contraseÒa.";
+                GameLanguage.Choose("Ingresa tu correo y contrase√±a.", "Enter your email and password.");
 
             return;
         }
@@ -100,7 +100,7 @@ public class LoginUIController : MonoBehaviour
         if (authService == null || events == null)
         {
             statusText.text =
-                "El servicio de autenticaciÛn no est· configurado.";
+                GameLanguage.Choose("El servicio de autenticaci√≥n no est√° configurado.", "The authentication service has not been configured.");
 
             return;
         }
@@ -117,7 +117,7 @@ public class LoginUIController : MonoBehaviour
         SetLoading(true);
 
         statusText.text =
-            "Verificando credenciales...";
+            GameLanguage.Choose("Verificando credenciales...", "Signing in...");
 
         AuthenticatedUser user = null;
         string errorMessage = null;
@@ -134,7 +134,7 @@ public class LoginUIController : MonoBehaviour
         if (user == null)
         {
             statusText.text = errorMessage ??
-                "No se pudo iniciar sesiÛn.";
+                GameLanguage.Choose("No se pudo iniciar sesi√≥n.", "Sign-in failed.");
 
             SetLoading(false);
             yield break;
@@ -144,14 +144,13 @@ public class LoginUIController : MonoBehaviour
             user.Role, selectedMode))
         {
             statusText.text =
-                "Tu cuenta no tiene permiso " +
-                "para acceder a este perfil.";
+                GameLanguage.Choose("Tu cuenta no tiene permiso para acceder a este perfil.", "Your account does not have permission to access this profile.");
 
             SetLoading(false);
             yield break;
         }
 
-        statusText.text = "Acceso correcto.";
+        statusText.text = GameLanguage.Choose("Acceso correcto.", "Signed in successfully.");
 
         SetLoading(false);
 

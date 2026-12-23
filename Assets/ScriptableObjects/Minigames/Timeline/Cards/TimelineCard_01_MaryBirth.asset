@@ -15,5 +15,9 @@ MonoBehaviour:
   cardId: mary_birth
   title: Mary Shelley
   description: Mary is born in London.
+  spanishTitle: "Mary Shelley"
+  spanishDescription: "Mary nace en Londres."
+  spanishHint: "«Dieciséis años después, el amor por un poeta me llevaría a abandonar mi hogar en secreto.»"
+  englishHint: "“Sixteen years later, my love for a poet would lead me to leave home in secret.”"
   historicalYear: 1797
   chronologicalOrder: 1

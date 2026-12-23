@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Ventana
   m_EditorClassIdentifier: Assembly-CSharp::InteractiveSO
   narratorName: Victor
+  touchSound: {fileID: 0}
   canObserve: 1
   observeText: Ya no tengo luz suficiente para trabajar
   observeAction: 0
@@ -22,3 +23,4 @@ MonoBehaviour:
   useText: 
   useAction: 0
   useDialogue: {fileID: 0}
+  sceneAfterDialogue: 

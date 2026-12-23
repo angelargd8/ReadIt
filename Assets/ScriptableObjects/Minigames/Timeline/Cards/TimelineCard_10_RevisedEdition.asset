@@ -15,5 +15,10 @@ MonoBehaviour:
   cardId: revised_edition
   title: The Revised Edition
   description: The revised edition of Frankenstein is published.
+  spanishTitle: "La edición revisada"
+  spanishDescription: "Se publica la edición revisada de <i>Frankenstein</i>."
+  spanishHint: "«Ahora lo recuerdo todo. Mi historia, mis pérdidas y mi creación. Finalmente, soy libre.»"
+  englishHint: "“Now I remember everything. My story, my losses and my creation. At last, I am free.”"
+  isFinalMemory: 1
   historicalYear: 1831
   chronologicalOrder: 10

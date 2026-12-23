@@ -15,5 +15,9 @@ MonoBehaviour:
   cardId: frankenstein_completed
   title: The Manuscript
   description: Mary finishes writing Frankenstein.
+  spanishTitle: "El manuscrito"
+  spanishDescription: "Mary termina de escribir <i>Frankenstein</i>."
+  spanishHint: "«Al comenzar el siguiente año, el mundo conocería a mi criatura, pero desconocería mi nombre.»"
+  englishHint: "“As the next year began, the world would come to know my creature, but my name would remain unknown.”"
   historicalYear: 1817
   chronologicalOrder: 6

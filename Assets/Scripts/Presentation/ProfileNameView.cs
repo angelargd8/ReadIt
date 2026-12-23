@@ -4,14 +4,31 @@ using UnityEngine;
 [RequireComponent(typeof(TextMeshProUGUI))]
 public class ProfileNameView : MonoBehaviour
 {
+    private TextMeshProUGUI label;
+    private string fallback;
+
+    private void Awake()
+    {
+        label = GetComponent<TextMeshProUGUI>();
+        fallback = label.text;
+    }
+
     private void OnEnable()
     {
-        var session = FindFirstObjectByType<SessionService>();
-        if (session == null || string.IsNullOrWhiteSpace(session.DisplayName))
-            return;
+        GameLanguage.Changed += Refresh;
+        Refresh();
+    }
 
-        var label = GetComponent<TextMeshProUGUI>();
+    private void OnDisable() => GameLanguage.Changed -= Refresh;
+
+    private void Refresh()
+    {
+        var session = FindFirstObjectByType<SessionService>();
         label.richText = false;
-        label.text = session.DisplayName;
+        if (session != null && !string.IsNullOrWhiteSpace(session.DisplayName))
+            label.text = session.DisplayName;
+        else
+            label.text = GameLanguage.IsEnglish && MenuLocalization.TryGetEnglish(fallback, out string english)
+                ? english : fallback;
     }
 }

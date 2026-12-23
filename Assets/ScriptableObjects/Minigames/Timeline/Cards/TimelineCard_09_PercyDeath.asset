@@ -15,5 +15,9 @@ MonoBehaviour:
   cardId: percy_death
   title: Percy Shelley
   description: Percy Shelley drowns in Italy.
+  spanishTitle: "Percy Shelley"
+  spanishDescription: "Percy Shelley muere ahogado en Italia."
+  spanishHint: "«Nueve años después, volvería a enfrentarme a mi criatura, esta vez para cambiar su historia.»"
+  englishHint: "“Nine years later, I would face my creature again, this time to change its story.”"
   historicalYear: 1822
   chronologicalOrder: 9

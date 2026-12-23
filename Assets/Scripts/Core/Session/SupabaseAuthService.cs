@@ -75,7 +75,7 @@ public class SupabaseAuthService : MonoBehaviour
             string.IsNullOrEmpty(password))
         {
             onError?.Invoke(
-                "Ingresa tu correo y contraseña.");
+                GameLanguage.Choose("Ingresa tu correo y contraseña.", "Enter your email and password."));
 
             yield break;
         }
@@ -102,7 +102,7 @@ public class SupabaseAuthService : MonoBehaviour
     {
         if (!IsConfigured)
         {
-            onError?.Invoke("Supabase no está configurado.");
+            onError?.Invoke(GameLanguage.Choose("Supabase no está configurado.", "Supabase has not been configured."));
             yield break;
         }
 
@@ -154,7 +154,7 @@ public class SupabaseAuthService : MonoBehaviour
             string.IsNullOrEmpty(auth.refresh_token))
         {
             onError?.Invoke(
-                "No se pudo recuperar la sesión.");
+                GameLanguage.Choose("No se pudo recuperar la sesión.", "Your session could not be restored."));
 
             yield break;
         }
@@ -225,7 +225,7 @@ public class SupabaseAuthService : MonoBehaviour
                     $"[SupabaseProfile] HTTP {request.responseCode}");
 
                 onError?.Invoke(
-                    "No se pudo consultar el perfil.");
+                    GameLanguage.Choose("No se pudo consultar el perfil.", "Your profile could not be retrieved."));
 
                 yield break;
             }
@@ -241,7 +241,7 @@ public class SupabaseAuthService : MonoBehaviour
 
         if (result?.profiles == null)
         {
-            onError?.Invoke("No se pudo leer el perfil.");
+            onError?.Invoke(GameLanguage.Choose("No se pudo leer el perfil.", "Your profile could not be read."));
             yield break;
         }
 
@@ -249,7 +249,7 @@ public class SupabaseAuthService : MonoBehaviour
         {
             onInvalid?.Invoke();
             onError?.Invoke(
-                "Tu cuenta no tiene un perfil asignado.");
+                GameLanguage.Choose("Tu cuenta no tiene un perfil asignado.", "Your account has no profile assigned."));
 
             yield break;
         }
@@ -263,7 +263,7 @@ public class SupabaseAuthService : MonoBehaviour
         {
             onInvalid?.Invoke();
             onError?.Invoke(
-                "El perfil no es válido.");
+                GameLanguage.Choose("El perfil no es válido.", "The profile is invalid."));
 
             yield break;
         }
@@ -288,7 +288,7 @@ public class SupabaseAuthService : MonoBehaviour
             default:
                 onInvalid?.Invoke();
                 onError?.Invoke(
-                    "El rol del usuario no es válido.");
+                    GameLanguage.Choose("El rol del usuario no es válido.", "The user role is invalid."));
 
                 yield break;
         }
@@ -333,19 +333,19 @@ public class SupabaseAuthService : MonoBehaviour
         {
             case 400:
             case 401:
-                return "Credenciales inválidas o cuenta no habilitada.";
+                return GameLanguage.Choose("Credenciales inválidas o cuenta no habilitada.", "Incorrect credentials or account disabled.");
 
             case 403:
-                return "Acceso denegado.";
+                return GameLanguage.Choose("Acceso denegado.", "Access denied.");
 
             case 429:
-                return "Demasiados intentos. Intenta más tarde.";
+                return GameLanguage.Choose("Demasiados intentos. Intenta más tarde.", "Too many attempts. Try again later.");
 
             case 0:
-                return "Comprueba tu conexión a internet.";
+                return GameLanguage.Choose("Comprueba tu conexión a internet.", "Check your internet connection.");
 
             default:
-                return "No se pudo conectar con el servidor.";
+                return GameLanguage.Choose("No se pudo conectar con el servidor.", "Could not connect to the server.");
         }
     }
 

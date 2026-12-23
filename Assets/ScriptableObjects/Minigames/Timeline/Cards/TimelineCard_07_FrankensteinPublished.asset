@@ -15,5 +15,9 @@ MonoBehaviour:
   cardId: frankenstein_published
   title: Frankenstein
   description: Frankenstein is published anonymously.
+  spanishTitle: "Frankenstein"
+  spanishDescription: "Se publica <i>Frankenstein</i> de forma anónima."
+  spanishHint: "«Mi criatura había cobrado vida entre las páginas, pero pronto perdería a mi pequeño de tres años.»"
+  englishHint: "“My creature had come to life on the page, but soon I would lose my three-year-old son.”"
   historicalYear: 1818
   chronologicalOrder: 7

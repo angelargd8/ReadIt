@@ -15,5 +15,9 @@ MonoBehaviour:
   cardId: mary_marriage
   title: Mary and Percy
   description: Mary and Percy Shelley marry.
+  spanishTitle: "Mary y Percy"
+  spanishDescription: "Mary y Percy Shelley se casan."
+  spanishHint: "«Con la llegada de la primavera, escribiría las últimas palabras de aquella pesadilla nacida en Suiza.»"
+  englishHint: "“When spring came, I would write the final words of the nightmare born in Switzerland.”"
   historicalYear: 1816
   chronologicalOrder: 5

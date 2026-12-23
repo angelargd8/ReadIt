@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Chair
   m_EditorClassIdentifier: Assembly-CSharp::InteractiveSO
   narratorName: Victor
+  touchSound: {fileID: 8300000, guid: d281fda343de2574dbbcad15538289c3, type: 3}
   canObserve: 0
   observeText: 
   observeAction: 0

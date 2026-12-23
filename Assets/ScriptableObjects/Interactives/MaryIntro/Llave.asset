@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Llave
   m_EditorClassIdentifier: Assembly-CSharp::InteractiveSO
   narratorName: 
+  touchSound: {fileID: 8300000, guid: e46c1a20868fabc49b5d0470e419e4bf, type: 3}
   canObserve: 1
   observeText: "Me pregunto qu\xE9 abrir\xE1, la tomar\xE9 por si acaso"
   observeAction: 0
@@ -22,3 +23,4 @@ MonoBehaviour:
   useText: 
   useAction: 0
   useDialogue: {fileID: 0}
+  sceneAfterDialogue: 

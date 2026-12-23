@@ -130,6 +130,7 @@ GameObject:
   - component: {fileID: 16577158}
   - component: {fileID: 16577160}
   - component: {fileID: 16577159}
+  - component: {fileID: 1871358790}
   m_Layer: 5
   m_Name: EmptyStateText
   m_TagString: Untagged
@@ -176,7 +177,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Seleecciona una carta para leerla.
+  m_text: Selecciona una carta para leerla.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -293,7 +294,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 100, y: 40}
-  m_SizeDelta: {x: 400, y: 640}
+  m_SizeDelta: {x: 450, y: 690}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &22806349
 MonoBehaviour:
@@ -444,7 +445,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1917461811168774684, guid: 14cd967241d106248b845c8b1c30ccc4, type: 3}
       propertyPath: m_text
-      value: ???
+      value: 1816
       objectReference: {fileID: 0}
     - target: {fileID: 2044792262598464787, guid: 14cd967241d106248b845c8b1c30ccc4, type: 3}
       propertyPath: m_Name
@@ -509,18 +510,6 @@ RectTransform:
   m_AnchoredPosition: {x: -9.999998, y: -100}
   m_SizeDelta: {x: -39.999996, y: 65}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1865412021
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 124223478}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 18a0c29b98b542a7be35900496d73367, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::TypographyTitle
 --- !u!114 &124223480
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1249,6 +1238,7 @@ GameObject:
   - component: {fileID: 459967257}
   - component: {fileID: 459967259}
   - component: {fileID: 459967258}
+  - component: {fileID: 1871358792}
   - component: {fileID: 1865412022}
   m_Layer: 5
   m_Name: CompletionTitle
@@ -1276,18 +1266,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -175}
   m_SizeDelta: {x: -120, y: 90}
   m_Pivot: {x: 0.5, y: 1}
---- !u!114 &1865412022
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 459967256}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 18a0c29b98b542a7be35900496d73367, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::TypographyTitle
 --- !u!114 &459967258
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1308,7 +1286,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Congratulations!
+  m_text: "\xA1Felicidades!"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1475,9 +1453,9 @@ MonoBehaviour:
   m_fontSize: 32
   m_fontSizeBase: 32
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_fontSizeMax: 32
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 256
@@ -1749,7 +1727,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1917461811168774684, guid: 14cd967241d106248b845c8b1c30ccc4, type: 3}
       propertyPath: m_text
-      value: ???
+      value: 1822
       objectReference: {fileID: 0}
     - target: {fileID: 2044792262598464787, guid: 14cd967241d106248b845c8b1c30ccc4, type: 3}
       propertyPath: m_Name
@@ -1870,7 +1848,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1917461811168774684, guid: 14cd967241d106248b845c8b1c30ccc4, type: 3}
       propertyPath: m_text
-      value: ???
+      value: 1816
       objectReference: {fileID: 0}
     - target: {fileID: 2044792262598464787, guid: 14cd967241d106248b845c8b1c30ccc4, type: 3}
       propertyPath: m_Name
@@ -2846,7 +2824,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1917461811168774684, guid: 14cd967241d106248b845c8b1c30ccc4, type: 3}
       propertyPath: m_text
-      value: ???
+      value: 1814
       objectReference: {fileID: 0}
     - target: {fileID: 2044792262598464787, guid: 14cd967241d106248b845c8b1c30ccc4, type: 3}
       propertyPath: m_Name
@@ -3242,7 +3220,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1917461811168774684, guid: 14cd967241d106248b845c8b1c30ccc4, type: 3}
       propertyPath: m_text
-      value: ???
+      value: 1818
       objectReference: {fileID: 0}
     - target: {fileID: 2044792262598464787, guid: 14cd967241d106248b845c8b1c30ccc4, type: 3}
       propertyPath: m_Name
@@ -3841,6 +3819,7 @@ GameObject:
   - component: {fileID: 1794423214}
   - component: {fileID: 1794423216}
   - component: {fileID: 1794423215}
+  - component: {fileID: 1871358793}
   m_Layer: 5
   m_Name: CompletionText
   m_TagString: Untagged
@@ -3887,7 +3866,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: You have successfully organized Mary Shelley's timeline.
+  m_text: "Has ordenado la l\xEDnea de tiempo de Mary Shelley."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -4061,7 +4040,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1917461811168774684, guid: 14cd967241d106248b845c8b1c30ccc4, type: 3}
       propertyPath: m_text
-      value: ???
+      value: 1816
       objectReference: {fileID: 0}
     - target: {fileID: 2044792262598464787, guid: 14cd967241d106248b845c8b1c30ccc4, type: 3}
       propertyPath: m_Name
@@ -4333,7 +4312,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1917461811168774684, guid: 14cd967241d106248b845c8b1c30ccc4, type: 3}
       propertyPath: m_text
-      value: ???
+      value: 1819
       objectReference: {fileID: 0}
     - target: {fileID: 2044792262598464787, guid: 14cd967241d106248b845c8b1c30ccc4, type: 3}
       propertyPath: m_Name
@@ -4360,6 +4339,100 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c04fd8ad184abd4aa35608b60442654, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Minigames.Timeline.TimelineSlot
+--- !u!114 &1865412021
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 124223478}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18a0c29b98b542a7be35900496d73367, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TypographyTitle
+--- !u!114 &1865412022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 459967256}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18a0c29b98b542a7be35900496d73367, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TypographyTitle
+--- !u!114 &1871358790
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 16577157}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 431eac91652447bfa06daa915a89cea2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Minigames.Timeline.TimelineLocalizedLabel
+  spanish: Selecciona una carta para leerla.
+  english: Select a letter to read it.
+--- !u!114 &1871358791
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1890496681}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 431eac91652447bfa06daa915a89cea2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Minigames.Timeline.TimelineLocalizedLabel
+  spanish: Comprobar orden
+  english: Check Timeline
+--- !u!114 &1871358792
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 459967256}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 431eac91652447bfa06daa915a89cea2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Minigames.Timeline.TimelineLocalizedLabel
+  spanish: "\xA1Felicidades!"
+  english: Congratulations!
+--- !u!114 &1871358793
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1794423213}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 431eac91652447bfa06daa915a89cea2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Minigames.Timeline.TimelineLocalizedLabel
+  spanish: "Has ordenado la l\xEDnea de tiempo de Mary Shelley."
+  english: You have successfully organized Mary Shelley's timeline.
+--- !u!114 &1871358794
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2044047138}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 431eac91652447bfa06daa915a89cea2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Minigames.Timeline.TimelineLocalizedLabel
+  spanish: Continuar
+  english: Continue
 --- !u!1 &1890496681
 GameObject:
   m_ObjectHideFlags: 0
@@ -4371,6 +4444,7 @@ GameObject:
   - component: {fileID: 1890496682}
   - component: {fileID: 1890496684}
   - component: {fileID: 1890496683}
+  - component: {fileID: 1871358791}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -4417,7 +4491,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Check Timeline
+  m_text: Comprobar orden
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -4740,6 +4814,7 @@ GameObject:
   - component: {fileID: 2044047139}
   - component: {fileID: 2044047141}
   - component: {fileID: 2044047140}
+  - component: {fileID: 1871358794}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -4786,7 +4861,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Continue
+  m_text: Continuar
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

@@ -26,6 +26,12 @@ namespace Game.Minigames.Timeline
         [SerializeField]
         private string description;
 
+        [SerializeField] private string spanishTitle;
+        [SerializeField, TextArea(3, 8)] private string spanishDescription;
+        [SerializeField, TextArea(2, 6)] private string spanishHint;
+        [SerializeField, TextArea(2, 6)] private string englishHint;
+        [SerializeField] private bool isFinalMemory;
+
         [Tooltip("Año en que ocurrio.")]
         [Min(1)]
         [SerializeField]
@@ -41,9 +47,14 @@ namespace Game.Minigames.Timeline
         // Propiedades públicas de solo lectura.
         public string CardId => cardId;
 
-        public string Title => title;
+        public string Title => GameLanguage.Choose(spanishTitle, title);
 
-        public string Description => description;
+        public string Description => GameLanguage.Choose(spanishDescription, description);
+
+        public string Hint => GameLanguage.Choose(spanishHint, englishHint);
+        public string HintLabel => isFinalMemory
+            ? GameLanguage.Choose("Recuerdo final:", "Final memory:")
+            : GameLanguage.Choose("Pista para la siguiente carta:", "Hint for the next card:");
 
         public int HistoricalYear => historicalYear;
 

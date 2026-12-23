@@ -15,5 +15,9 @@ MonoBehaviour:
   cardId: villa_diodati
   title: Villa Diodati
   description: The Villa Diodati ghost story contest inspires Frankenstein.
+  spanishTitle: "Villa Diodati"
+  spanishDescription: "El concurso de historias de fantasmas en Villa Diodati inspira <i>Frankenstein</i>."
+  spanishHint: "«Mientras imaginaba cómo devolver la vida a los muertos, el otoño me arrebataría a una de mis hermanas.»"
+  englishHint: "“As I imagined how to bring the dead back to life, autumn would take one of my sisters from me.”"
   historicalYear: 1816
   chronologicalOrder: 3

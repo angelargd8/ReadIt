@@ -15,5 +15,9 @@ MonoBehaviour:
   cardId: mary_elopement
   title: Journey to Europe
   description: Mary elopes to Europe with Percy Shelley.
+  spanishTitle: "Viaje a Europa"
+  spanishDescription: "Mary se fuga a Europa con Percy Shelley."
+  spanishHint: "«Dos veranos después, una noche de tormenta y un desafío entre amigos darían vida a mi peor pesadilla.»"
+  englishHint: "“Two summers later, a stormy night and a challenge among friends would bring my worst nightmare to life.”"
   historicalYear: 1814
   chronologicalOrder: 2

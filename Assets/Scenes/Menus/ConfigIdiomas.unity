@@ -1434,6 +1434,8 @@ GameObject:
   - component: {fileID: 2088004252}
   - component: {fileID: 2088004251}
   - component: {fileID: 2088004250}
+  - component: {fileID: 1871358800}
+  - component: {fileID: 890034126175}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -1441,6 +1443,18 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &890034126175
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2088004249}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f1cc4c7cb1f4772ac6901c62d1693fd, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
 --- !u!114 &2088004250
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1709,6 +1723,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2015db4cb927eb14190fc9a21701a4a3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AppNavigationUI
+--- !u!114 &1871358800
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2088004249}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f3edd8eae564fe69a921db0fee0de83, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::LanguageSettingsMenu
+  spanishButton: {fileID: 1871358801}
+  englishButton: {fileID: 1944783573}
+--- !u!114 &1871358801 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7666094112109204686, guid: 7a7622086c3c8ad458493c3ca8dd85b9, type: 3}
+  m_PrefabInstance: {fileID: 1237950075}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

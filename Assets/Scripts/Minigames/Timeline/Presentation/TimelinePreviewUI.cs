@@ -111,7 +111,10 @@ namespace Game.Minigames.Timeline
             CurrentData = data;
 
             previewTitle.text = data.Title;
-            previewText.text = data.Description;
+            string hint = data.Hint;
+            previewText.text = string.IsNullOrWhiteSpace(hint)
+                ? data.Description
+                : $"{data.Description}\n\n<color=#72533D>{data.HintLabel} <i>{hint}</i></color>";
 
             emptyState.SetActive(false);
             previewContent.SetActive(true);

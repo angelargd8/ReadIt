@@ -76,8 +76,8 @@ namespace Game.Minigames.Timeline
                 return;
             }
 
-            placedCardsText.text =
-                $"Letters placed: {placedCount}/{totalCount}";
+            string label = GameLanguage.Choose("Cartas colocadas", "Letters placed");
+            placedCardsText.text = $"{label}: {placedCount}/{totalCount}";
         }
 
         public void SetCheckInteractable(bool interactable)
