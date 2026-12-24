@@ -46,7 +46,9 @@ namespace Game.Presentation.Effects
         #region Public API
 
 
-        public void PlayShake()
+        public void PlayShake() => PlayShake(duration, intensity);
+
+        internal void PlayShake(float seconds, float shakeIntensity, bool buildUp = false)
         {
             if (!isActiveAndEnabled ||
                 IsShaking ||
@@ -61,7 +63,7 @@ namespace Game.Presentation.Effects
             IsShaking = true;
 
             shakeRoutine = StartCoroutine(
-                ShakeRoutine()
+                ShakeRoutine(Mathf.Max(0.01f, seconds), Mathf.Max(0f, shakeIntensity), buildUp)
             );
         }
 
@@ -93,15 +95,9 @@ namespace Game.Presentation.Effects
 
         #region Shake Execution
 
-        private IEnumerator ShakeRoutine()
+        private IEnumerator ShakeRoutine(float shakeDuration, float shakeIntensity, bool buildUp)
         {
             float elapsed = 0f;
-
-            float shakeDuration =
-                Mathf.Max(0.01f, duration);
-
-            float shakeIntensity =
-                Mathf.Max(0f, intensity);
 
             while (elapsed < shakeDuration)
             {
@@ -109,10 +105,8 @@ namespace Game.Presentation.Effects
                     elapsed / shakeDuration
                 );
 
-                // Reducir progresivamente
-                // la intensidad del movimiento.
-                float currentIntensity =
-                    shakeIntensity * (1f - progress);
+                float envelope = buildUp ? Mathf.SmoothStep(0.55f, 1f, progress) : 1f - progress;
+                float currentIntensity = shakeIntensity * envelope;
 
                 Vector2 offset =
                     Random.insideUnitCircle *

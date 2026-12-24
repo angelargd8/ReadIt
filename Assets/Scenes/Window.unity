@@ -450,6 +450,12 @@ MonoBehaviour:
   minInterval: 1
   maxInterval: 3
   blinkDuration: 0.15
+  finalShakeDuration: 3
+  finalShakeIntensity: 45
+  finalBlinkCount: 2
+  finalBlinkGap: 0.28
+  finalBlackoutDuration: 0.8
+  finalFadeDuration: 0.7
 --- !u!1 &703317009
 GameObject:
   m_ObjectHideFlags: 0
@@ -865,7 +871,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Presentation.Effects.ScreenShake
   duration: 0.45
-  intensity: 10
+  intensity: 9
   horizontal: 1
   vertical: 1
 --- !u!1 &2008821976
@@ -957,10 +963,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WindowScratchSurface
   brushRadius: 42
-  revealAt: 0.9
+  revealAt: 1
   onRevealed:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 324335149}
+        m_TargetAssemblyTypeName: WindowDisturbances, Assembly-CSharp
+        m_MethodName: PlayFinale
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
