@@ -4,7 +4,7 @@ namespace Game.Minigames.Timeline
 {
     [DisallowMultipleComponent]
     [RequireComponent(typeof(TimelineCardView))]
-    public class Timeline_Card : MonoBehaviour
+    public class Timeline_Card : MonoBehaviour, IHandCursorTarget
     {
         [Header("Component References")]
 
@@ -25,6 +25,7 @@ namespace Game.Minigames.Timeline
         public TimelineCardView View => cardView;
 
         public bool IsInitialized => cardData != null;
+        public bool CanUseHandCursor => IsInitialized && cardView != null && cardView.IsInteractable && cardView.BlocksRaycasts;
 
 
         public string CardId =>

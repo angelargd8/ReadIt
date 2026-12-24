@@ -7,7 +7,7 @@ using UnityEngine.EventSystems;
 namespace Game.Minigames.VictorThoughts
 {
     [RequireComponent(typeof(RectTransform))]
-    public class VictorThoughtCloud : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler
+    public class VictorThoughtCloud : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler, IHandCursorTarget
     {
         [SerializeField] private TMP_Text label;
         [Header("Movimiento en proporción al lado corto del área")]
@@ -19,6 +19,7 @@ namespace Game.Minigames.VictorThoughts
         [SerializeField, Min(0.1f)] private float throwSpeed = 1.15f;
 
         public TMP_Text Label => label;
+        public bool CanUseHandCursor => area != null && motion == Motion.Floating;
         public Vector2 HoverDirection { private get; set; }
 
         private enum Motion { Floating, Held, Thrown }
@@ -118,7 +119,7 @@ namespace Game.Minigames.VictorThoughts
 
         public void OnPointerDown(PointerEventData data)
         {
-            if (area == null || motion != Motion.Floating || data.button != PointerEventData.InputButton.Left ||
+            if (!CanUseHandCursor || data.button != PointerEventData.InputButton.Left ||
                 !TryGetPoint(data, out Vector2 point)) return;
             motion = Motion.Held;
             pointerId = data.pointerId;

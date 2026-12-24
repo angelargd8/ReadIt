@@ -8,7 +8,7 @@ using Game.Systems.Dialogue.Data;
 namespace Game.Systems.DirectInteractions
 {
     public class DirectInteractiveObject :
-        MonoBehaviour, IPointerClickHandler
+        MonoBehaviour, IPointerClickHandler, IHandCursorTarget
     {
         [Header("Interaction Data")]
         [SerializeField]
@@ -37,6 +37,8 @@ namespace Game.Systems.DirectInteractions
             );
 
         public bool Explored { get; private set; }
+        public bool CanUseHandCursor => interactionEnabled && HasDirectObservation &&
+            sceneController != null && sceneController.CanExplore();
 
         public bool InteractionEnabled =>
             interactionEnabled;
@@ -214,8 +216,7 @@ namespace Game.Systems.DirectInteractions
 
         private void LateUpdate()
         {
-            if (!Explored && interactionEnabled && HasDirectObservation &&
-                sceneController != null && sceneController.CanExplore())
+            if (!Explored && CanUseHandCursor)
                 outline.Show(image);
             else
                 outline.Hide();

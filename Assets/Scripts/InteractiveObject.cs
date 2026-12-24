@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class InteractiveObject : MonoBehaviour, IPointerClickHandler
+public class InteractiveObject : MonoBehaviour, IPointerClickHandler, IHandCursorTarget
 {
     [SerializeField] private InteractiveSO data;
     [SerializeField, TextArea] private string returnObservation;
@@ -14,6 +14,7 @@ public class InteractiveObject : MonoBehaviour, IPointerClickHandler
     public string ObservationText(bool onReturn) =>
         onReturn && !string.IsNullOrWhiteSpace(returnObservation) ? returnObservation : data.ObserveText;
     public bool Explored { get; private set; }
+    public bool CanUseHandCursor => scene != null && scene.CanInteractWith(this);
 
     private Coroutine hint;
     private Quaternion restRotation;
