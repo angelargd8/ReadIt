@@ -5,6 +5,7 @@ Shader "ReadIt/UI/Interactive Silhouette"
         [PerRendererData] _MainTex ("Sprite", 2D) = "white" {}
         _WidthPixels ("Width in screen pixels", Float) = 3
         _PulseSeconds ("Seconds per pulse", Float) = 1.4
+        _OutlineColor ("Outline color", Color) = (0.909804, 0.874510, 0.772549, 1)
         _SpriteBounds ("Sprite UV bounds", Vector) = (0,0,1,1)
         [HideInInspector] _StencilComp ("Stencil comparison", Float) = 8
         [HideInInspector] _Stencil ("Stencil ID", Float) = 0
@@ -43,6 +44,7 @@ Shader "ReadIt/UI/Interactive Silhouette"
                 fixed4 color : COLOR;
             };
             sampler2D _MainTex;
+            fixed4 _OutlineColor;
             float4 _SpriteBounds, _ClipRect;
             float _WidthPixels, _PulseSeconds;
 
@@ -76,7 +78,7 @@ Shader "ReadIt/UI/Interactive Silhouette"
                 half edge = saturate(sprite.a - lowest);
                 half pulse = 0.65 + 0.35 * cos(_Time.y * 6.283185 / max(_PulseSeconds, 0.2));
                 fixed4 result = sprite * i.color;
-                result.rgb = lerp(result.rgb, fixed3(1,1,1), edge * pulse);
+                result.rgb = lerp(result.rgb, _OutlineColor.rgb, edge * pulse);
                 #ifdef UNITY_UI_CLIP_RECT
                 result.a *= UnityGet2DClipping(i.localPosition, _ClipRect);
                 #endif
