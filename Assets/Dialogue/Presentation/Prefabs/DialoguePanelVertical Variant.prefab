@@ -345,12 +345,20 @@ PrefabInstance:
       value: 35
       objectReference: {fileID: 0}
     - target: {fileID: 5087669246636991568, guid: 2ad58510c5d7a26478c234c808750e0d, type: 3}
-      propertyPath: responsiveLayout.format
+      propertyPath: accumulatePassages
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5087669246636991568, guid: 2ad58510c5d7a26478c234c808750e0d, type: 3}
-      propertyPath: accumulatePassages
+      propertyPath: responsiveLayout.format
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5113921874162578724, guid: 2ad58510c5d7a26478c234c808750e0d, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5113921874162578724, guid: 2ad58510c5d7a26478c234c808750e0d, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5701499315383248746, guid: 2ad58510c5d7a26478c234c808750e0d, type: 3}
       propertyPath: m_Name
@@ -364,6 +372,14 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 2244213966789447225, guid: d66f208e91ce4e34c9d449157fd5f7cd, type: 3}
+    - target: {fileID: 6613877830187825159, guid: 2ad58510c5d7a26478c234c808750e0d, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6613877830187825159, guid: 2ad58510c5d7a26478c234c808750e0d, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7088002226841721350, guid: 2ad58510c5d7a26478c234c808750e0d, type: 3}
       propertyPath: m_Pivot.x
       value: 0

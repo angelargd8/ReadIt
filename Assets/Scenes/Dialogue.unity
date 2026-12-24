@@ -612,6 +612,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: DialoguePanelVertical Variant
       objectReference: {fileID: 0}
+    - target: {fileID: 4456754000761000571, guid: bbadb782f2127ca4fa7153ee3877a148, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4456754000761000571, guid: bbadb782f2127ca4fa7153ee3877a148, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6126007474587784086, guid: bbadb782f2127ca4fa7153ee3877a148, type: 3}
       propertyPath: m_SizeDelta.y
       value: 0
