@@ -26,6 +26,7 @@ public class InteractiveScene : MonoBehaviour
     private DialogueSO pendingDialogue;
     private InteractiveSO pendingData;
     private string pendingDestination;
+    private string pendingReturnScene;
     private float nextHint;
     private bool menuListenersBound;
     private int returnStep = -1;
@@ -185,12 +186,14 @@ public class InteractiveScene : MonoBehaviour
 
     private void OpenObservation()
     {
-        if (selected != null)
-            ExecuteInteraction(
-                selected.Data,
-                selected.Data.ObserveText,
-                selected.Data.ObserveAction,
-                selected.Data.ObserveDialogue);
+        if (selected == null) return;
+        string destination = returnStep >= 0 ? selected.SceneAfterReturnObservation : null;
+        ExecuteInteraction(
+            selected.Data,
+            selected.ObservationText(returnStep >= 0),
+            selected.Data.ObserveAction,
+            selected.Data.ObserveDialogue,
+            destination);
     }
 
     private void OpenUse()
@@ -207,7 +210,8 @@ public class InteractiveScene : MonoBehaviour
         InteractiveSO data,
         string text,
         InteractionAction action,
-        DialogueSO dialogue)
+        DialogueSO dialogue,
+        string destination = null)
     {
         if (selected == null || data == null)
             return;
@@ -215,9 +219,9 @@ public class InteractiveScene : MonoBehaviour
         pendingAction = action;
         pendingDialogue = dialogue;
         pendingData = data;
+        pendingReturnScene = string.IsNullOrWhiteSpace(destination) ? null : destination.Trim();
         pendingDestination = string.IsNullOrWhiteSpace(data.SceneAfterDialogue)
-        ? gameObject.scene.name
-        : data.SceneAfterDialogue.Trim();
+            ? gameObject.scene.name : data.SceneAfterDialogue.Trim();
 
         if (string.IsNullOrWhiteSpace(text))
         {
@@ -261,7 +265,7 @@ public class InteractiveScene : MonoBehaviour
     private void CompleteSelection()
     {
         selected.MarkExplored();
-        if (returnStep >= 0 && returnStep + 1 < returnOrder.Length)
+        if (pendingReturnScene == null && returnStep >= 0 && returnStep + 1 < returnOrder.Length)
         {
             returnStep++;
             HintUnexplored();
@@ -293,6 +297,7 @@ public class InteractiveScene : MonoBehaviour
             pendingDialogue = null;
             pendingData = null;
             pendingDestination = null;
+            pendingReturnScene = null;
         }
         if (dialogue == activeDialogue) activeDialogue = null;
         ResetTimer();
@@ -308,6 +313,14 @@ public class InteractiveScene : MonoBehaviour
         pendingDialogue = null;
         pendingData = null;
         pendingDestination = null;
+
+        if (pendingReturnScene != null)
+        {
+            string returnScene = pendingReturnScene;
+            pendingReturnScene = null;
+            appEvents.RequestGameplayDestination(returnScene);
+            return;
+        }
 
         switch (action)
         {

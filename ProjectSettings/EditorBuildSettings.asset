@@ -18,13 +18,13 @@ EditorBuildSettings:
     path: Assets/Scenes/Hubs/TeachersHub.unity
     guid: 352b728cb31627d4aa9e09f4f8b7c66f
   - enabled: 1
-    path: Assets/Scenes/MaryShelleyHome.unity
+    path: Assets/Scenes/Prototypes/MaryShelleyHome.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
   - enabled: 1
     path: Assets/Scenes/Timeline_V1.unity
     guid: b584228745535cd4684303b190aac754
   - enabled: 1
-    path: Assets/Scenes/Cap3.unity
+    path: Assets/Scenes/Prototypes/Cap3.unity
     guid: f41460eb8ec90774d9fc04af2c1123af
   - enabled: 1
     path: Assets/Scenes/Menus/Loading.unity
@@ -56,6 +56,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/VictorThoughts.unity
     guid: 3267322776ce1954db7c7ae2b5232bdf
+  - enabled: 1
+    path: Assets/Scenes/Window.unity
+    guid: f87bed4752da7e34d8fefab47f5700d5
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: 59344f10eeb4653438429470a245d4b9, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: f1533a9b136b01849a3bd2451a1becd4, type: 3}

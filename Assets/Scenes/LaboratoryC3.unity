@@ -649,7 +649,7 @@ MonoBehaviour:
   appEvents: {fileID: 11400000, guid: 9ead5899c6f2bd74aa0281e993b8d987, type: 2}
   openingDialogue: {fileID: 11400000, guid: 35ea00f9cece4bbdb14ae57d04cacef6, type: 2}
   shake: {fileID: 7400000, guid: 677d2000eb1c9334cb6bd4106a520a33, type: 2}
-  idleSeconds: 15
+  idleSeconds: 5
   choiceMenu: {fileID: 0}
   observeButton: {fileID: 0}
   interactButton: {fileID: 0}
@@ -671,6 +671,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractiveObject
   data: {fileID: 11400000, guid: 17f8d7a816bd80c47b57f7e63bb81dac, type: 2}
+  returnObservation: "Temblando y sin \xE1nimo, levant\xE9 mi vista a la ventana."
+  sceneAfterReturnObservation: Window
   requiredObjects: []
 --- !u!114 &481125003
 MonoBehaviour:
@@ -685,6 +687,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractiveObject
   data: {fileID: 11400000, guid: 5010e2b5b530797468123c9b55130db6, type: 2}
+  returnObservation: 
+  sceneAfterReturnObservation: 
   requiredObjects:
   - {fileID: 481125002}
   - {fileID: 481125004}
@@ -701,6 +705,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractiveObject
   data: {fileID: 11400000, guid: c45f725186d12a64782af5ecf4b98f78, type: 2}
+  returnObservation: 
+  sceneAfterReturnObservation: 
   requiredObjects: []
 --- !u!1 &891853634
 GameObject:

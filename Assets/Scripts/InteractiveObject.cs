@@ -5,8 +5,13 @@ using UnityEngine.EventSystems;
 public class InteractiveObject : MonoBehaviour, IPointerClickHandler
 {
     [SerializeField] private InteractiveSO data;
+    [SerializeField, TextArea] private string returnObservation;
+    [SerializeField] private string sceneAfterReturnObservation;
 
     public InteractiveSO Data => data;
+    public string SceneAfterReturnObservation => sceneAfterReturnObservation;
+    public string ObservationText(bool onReturn) =>
+        onReturn && !string.IsNullOrWhiteSpace(returnObservation) ? returnObservation : data.ObserveText;
     public bool Explored { get; private set; }
 
     private Coroutine hint;
