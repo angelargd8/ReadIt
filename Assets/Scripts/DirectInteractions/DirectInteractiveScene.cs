@@ -134,7 +134,7 @@ namespace Game.Systems.DirectInteractions
             ResetTimer();
         }
 
-        private bool CanExplore()
+        internal bool CanExplore()
         {
             return isActiveAndEnabled &&
                    explorationEnabled &&

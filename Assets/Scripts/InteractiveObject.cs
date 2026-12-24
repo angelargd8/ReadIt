@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 public class InteractiveObject : MonoBehaviour, IPointerClickHandler
 {
@@ -16,6 +17,9 @@ public class InteractiveObject : MonoBehaviour, IPointerClickHandler
 
     private Coroutine hint;
     private Quaternion restRotation;
+    [SerializeField] private InteractiveOutline outline = new InteractiveOutline();
+    private Image image;
+    private InteractiveScene scene;
 
     [SerializeField] private InteractiveObject[] requiredObjects = new InteractiveObject[0];
 
@@ -31,6 +35,18 @@ public class InteractiveObject : MonoBehaviour, IPointerClickHandler
 
             return true;
         }
+    }
+
+    private void OnEnable()
+    {
+        image = GetComponent<Image>();
+        scene = GetComponentInParent<InteractiveScene>();
+    }
+
+    private void LateUpdate()
+    {
+        if (scene != null && scene.CanHighlight(this)) outline.Show(image);
+        else outline.Hide();
     }
 
     public void OnPointerClick(PointerEventData eventData)
@@ -66,7 +82,13 @@ public class InteractiveObject : MonoBehaviour, IPointerClickHandler
         hint = null;
     }
 
-    private void OnDisable() => StopHint();
+    private void OnDisable()
+    {
+        outline.Hide();
+        StopHint();
+    }
+
+    private void OnDestroy() => outline.Dispose();
 
     private void StopHint()
     {

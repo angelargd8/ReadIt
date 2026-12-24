@@ -441,6 +441,9 @@ MonoBehaviour:
   data: {fileID: 11400000, guid: a3767788ef0356549b037be3dca55844, type: 2}
   observationDialogue: {fileID: 0}
   interactionEnabled: 1
+  outline:
+    widthPixels: 3
+    pulseSeconds: 1.4
 --- !u!114 &586713273
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1054,6 +1057,9 @@ MonoBehaviour:
   data: {fileID: 11400000, guid: 67a640a8092eae44fb3f7d1a6bed194d, type: 2}
   observationDialogue: {fileID: 0}
   interactionEnabled: 1
+  outline:
+    widthPixels: 3
+    pulseSeconds: 1.4
 --- !u!1 &1963434666
 GameObject:
   m_ObjectHideFlags: 0
@@ -1229,6 +1235,9 @@ MonoBehaviour:
   data: {fileID: 11400000, guid: 29ffd0a4623d0d645847148e2bfea5c3, type: 2}
   observationDialogue: {fileID: 0}
   interactionEnabled: 1
+  outline:
+    widthPixels: 3
+    pulseSeconds: 1.4
 --- !u!222 &1973865770
 CanvasRenderer:
   m_ObjectHideFlags: 0

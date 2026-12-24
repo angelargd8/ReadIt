@@ -79,6 +79,10 @@ public class InteractiveScene : MonoBehaviour
         item != null && item.Data != null && item.CanInteract &&
         (returnStep < 0 || item == returnOrder[returnStep]);
 
+    internal bool CanHighlight(InteractiveObject item) =>
+        isActiveAndEnabled && activeDialogue == null && !item.Explored && CanSelect(item) &&
+        (item.Data.HasObservation || item.Data.HasUse);
+
     private void ResetTimer() => nextHint = Time.unscaledTime + idleSeconds;
 
     public void Select(InteractiveObject item)

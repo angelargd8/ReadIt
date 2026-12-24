@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 using Game.Systems.Dialogue.Data;
 
@@ -42,6 +43,9 @@ namespace Game.Systems.DirectInteractions
 
         private Coroutine hint;
         private Quaternion restRotation;
+        [SerializeField] private InteractiveOutline outline = new InteractiveOutline();
+        private Image image;
+        private DirectInteractiveScene sceneController;
 
         #region Pointer Interaction
 
@@ -202,10 +206,28 @@ namespace Game.Systems.DirectInteractions
 
         #region Unity Lifecycle
 
+        private void OnEnable()
+        {
+            image = GetComponent<Image>();
+            sceneController = GetComponentInParent<DirectInteractiveScene>();
+        }
+
+        private void LateUpdate()
+        {
+            if (!Explored && interactionEnabled && HasDirectObservation &&
+                sceneController != null && sceneController.CanExplore())
+                outline.Show(image);
+            else
+                outline.Hide();
+        }
+
         private void OnDisable()
         {
+            outline.Hide();
             StopHint();
         }
+
+        private void OnDestroy() => outline.Dispose();
 
         #endregion
     }
