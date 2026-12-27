@@ -31,25 +31,41 @@ public class AppNavigationUI : MonoBehaviour
 
     public void OpenBookRoute(BookDefinitionSO book)
     {
+        OpenWithBookSound(() => RequestBookRoute(book));
+    }
+
+    public void OpenEvaluation()
+    {
+        if (events == null)
+        {
+            Debug.LogWarning("[AppNavigationUI] Falta AppEventChannels.", this);
+            return;
+        }
+
+        OpenWithBookSound(() => events.RequestEvaluation());
+    }
+
+    private void OpenWithBookSound(System.Action requestRoute)
+    {
         if (openingBook)
             return;
 
         if (openBookSound != null && AudioManager.Instance != null)
         {
-            StartCoroutine(OpenAfterBookSound(book));
+            StartCoroutine(OpenAfterBookSound(requestRoute));
             return;
         }
 
-        RequestBookRoute(book);
+        requestRoute();
     }
 
-    private IEnumerator OpenAfterBookSound(BookDefinitionSO book)
+    private IEnumerator OpenAfterBookSound(System.Action requestRoute)
     {
         openingBook = true;
         AudioManager.Instance.PlaySFX(openBookSound);
         yield return new WaitForSecondsRealtime(openBookSound.length);
         openingBook = false;
-        RequestBookRoute(book);
+        requestRoute();
     }
 
     private void RequestBookRoute(BookDefinitionSO book)
@@ -87,6 +103,34 @@ public class AppNavigationUI : MonoBehaviour
     {
         if (!events.TryRequestStudentHub())
             SceneFlowManager.LoadStandalone("StudentHub");
+    }
+
+    // Connect only to EvaluationManager.On Return To Student Hub.
+    public void ReturnFromEvaluation(EvaluationManager manager)
+    {
+        if (manager == null)
+        {
+            Debug.LogWarning("[AppNavigationUI] Falta EvaluationManager en el evento de regreso.", this);
+            return;
+        }
+
+        if (manager.gameObject.scene != gameObject.scene ||
+            manager.IsOperationInProgress ||
+            manager.CurrentState == EvaluationState.Submitting)
+        {
+            manager.CancelReturn();
+            Debug.LogWarning("[AppNavigationUI] Regreso de Evaluation no autorizado.", this);
+            return;
+        }
+
+        AppStateMachine[] machines = FindObjectsByType<AppStateMachine>(
+            FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+
+        if (machines.Length == 1 && machines[0].TryReturnFromEvaluation())
+            return;
+
+        manager.CancelReturn();
+        Debug.LogWarning("[AppNavigationUI] No se aceptó el regreso a StudentHub.", this);
     }
 
     public void OpenProfile() => OpenStudentMenu(AppState.Profile);

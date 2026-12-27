@@ -30,6 +30,8 @@ public class AppStateMachine : MonoBehaviour
 
     [SerializeField] private string timelineScene = "Timeline";
 
+    [SerializeField] private string evaluationScene = "Evaluation";
+
     [Header("Runtime State")]
     [SerializeField]
     private AppState currentState
@@ -67,6 +69,7 @@ public class AppStateMachine : MonoBehaviour
         events.NarrativeRequested += HandleNarrative;
         events.NarrativeCompleted += HandleNarrativeCompleted;
         events.TimelineRequested += HandleTimeline;
+        events.EvaluationRequested += HandleEvaluation;
         events.StudentHubRequested += HandleStudentHub;
         events.StudentMenuRequested += HandleStudentMenu;
     }
@@ -87,6 +90,7 @@ public class AppStateMachine : MonoBehaviour
         events.NarrativeRequested -= HandleNarrative;
         events.NarrativeCompleted -= HandleNarrativeCompleted;
         events.TimelineRequested -= HandleTimeline;
+        events.EvaluationRequested -= HandleEvaluation;
         events.StudentHubRequested -= HandleStudentHub;
         events.StudentMenuRequested -= HandleStudentMenu;
     }
@@ -208,8 +212,41 @@ public class AppStateMachine : MonoBehaviour
         RequestTransition(AppState.Timeline, timelineScene);
     }
 
+    private bool CanAccessEvaluationNavigation()
+    {
+        return isActiveAndEnabled &&
+            session.IsAuthenticated &&
+            session.CurrentMode == AccessMode.Student &&
+            RolePermissions.CanAccess(session.CurrentRole, AccessMode.Student);
+    }
+
+    private void HandleEvaluation()
+    {
+        if (currentState != AppState.StudentHub ||
+            !CanAccessEvaluationNavigation())
+            return;
+
+        RequestTransition(AppState.Evaluation, evaluationScene);
+    }
+
+    // Returns true only when the transition request is accepted.
+    public bool TryReturnFromEvaluation()
+    {
+        if (currentState != AppState.Evaluation ||
+            !CanAccessEvaluationNavigation())
+            return false;
+
+        return RequestTransition(AppState.StudentHub, studentHubScene);
+    }
+
     private void HandleStudentHub()
     {
+        if (currentState == AppState.Evaluation)
+        {
+            TryReturnFromEvaluation();
+            return;
+        }
+
         if ((currentState != AppState.Gameplay && currentState != AppState.Timeline && currentState != AppState.Profile) ||
             session.CurrentMode != AccessMode.Student)
             return;
@@ -236,7 +273,7 @@ public class AppStateMachine : MonoBehaviour
             RequestTransition(menu, menu.ToString());
     }
 
-    private void RequestTransition(
+    private bool RequestTransition(
         AppState nextState,
         string sceneName,
         Action beforeLoad = null)
@@ -247,13 +284,13 @@ public class AppStateMachine : MonoBehaviour
             UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != sceneName;
 
         if (IsTransitioning || (currentState == nextState && !changingGameplayScene))
-            return;
+            return false;
 
         if (!sceneFlow.CanLoadScene(sceneName))
         {
             Debug.LogError(
                 $"[AppState] Invalid scene: {sceneName}");
-            return;
+            return false;
         }
 
         IsTransitioning = true;
@@ -262,6 +299,8 @@ public class AppStateMachine : MonoBehaviour
 
         StartCoroutine(
             TransitionTo(nextState, sceneName));
+
+        return true;
     }
 
     private IEnumerator TransitionTo(

@@ -20,6 +20,7 @@ public class AppEventChannelsSO : ScriptableObject
     public event Action<DialogueSO, string> NarrativeRequested;
     public event Action<string> NarrativeCompleted;
     public event Action<string> GameplayDestinationRequested;
+    public event Action EvaluationRequested;
 
     public void RequestNarrative(DialogueSO dialogue, string destination)
     {
@@ -125,6 +126,10 @@ public class AppEventChannelsSO : ScriptableObject
         StudentMenuRequested.Invoke(menu);
         return true;
     }
+    public void RequestEvaluation()
+    {
+        EvaluationRequested?.Invoke();
+    }
 
     #endregion
 
@@ -137,3 +142,4 @@ public class AppEventChannelsSO : ScriptableObject
 
     #endregion
 }
+ 

@@ -1,4 +1,3 @@
-
 public enum AppState
 {
     Bootstrap,
@@ -11,5 +10,6 @@ public enum AppState
     ConfigTipografias,
     ConfigIdiomas,
     Login,
-    NarrativeDialogue
+    NarrativeDialogue,
+    Evaluation
 }
