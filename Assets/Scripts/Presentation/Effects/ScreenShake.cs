@@ -48,6 +48,8 @@ namespace Game.Presentation.Effects
 
         public void PlayShake() => PlayShake(duration, intensity);
 
+        public void PlayContinuous() => PlayShake(float.PositiveInfinity, intensity);
+
         internal void PlayShake(float seconds, float shakeIntensity, bool buildUp = false)
         {
             if (!isActiveAndEnabled ||

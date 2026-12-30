@@ -8,6 +8,7 @@ public sealed class WindowDisturbances : MonoBehaviour
 {
     [SerializeField] private ScreenShake shake;
     [SerializeField] private Image blackBackground;
+    [SerializeField] private AppEventChannelsSO appEvents;
 
     [Header("Timing (seconds)")]
     [SerializeField, Min(1f)] private float minInterval = 4f;
@@ -65,9 +66,15 @@ public sealed class WindowDisturbances : MonoBehaviour
         float blinkTrain = Mathf.Max(0, finalBlinkCount - 1) * (blinkDuration + finalBlinkGap);
         float shakeDuration = Mathf.Max(finalShakeDuration, blinkTrain);
         shake.PlayShake(shakeDuration, finalShakeIntensity, buildUp: true);
-        if (finalBlinkCount == 0) yield break;
-
         yield return new WaitForSecondsRealtime(shakeDuration - blinkTrain);
+        if (finalBlinkCount > 0)
+            yield return FinalBlackout();
+
+        appEvents.RequestGameplayDestination("LaboratoryC3");
+    }
+
+    private IEnumerator FinalBlackout()
+    {
         for (int i = 1; i < finalBlinkCount; i++)
         {
             yield return Blink();

@@ -1,3 +1,4 @@
+using Game.Presentation.Effects;
 using Game.Systems.Dialogue.Data;
 using Game.Systems.Dialogue.Events;
 using UnityEngine;
@@ -9,6 +10,11 @@ public class InteractiveScene : MonoBehaviour
     [SerializeField] private DialogueEventChannelsSO events;
     [SerializeField] private AppEventChannelsSO appEvents;
     [SerializeField] private DialogueData openingDialogue;
+    [SerializeField] private string alternateOpeningFromScene;
+    [SerializeField] private DialogueData alternateOpeningDialogue;
+    [SerializeField] private InteractiveObject alternateOpeningTarget;
+    [SerializeField] private string alternateOpeningDestination;
+    [SerializeField] private ScreenShake alternateOpeningShake;
     [SerializeField] private AnimationClip shake;
     [SerializeField, Min(1f)] private float idleSeconds = 15f;
     [SerializeField] private RectTransform choiceMenu;
@@ -29,13 +35,19 @@ public class InteractiveScene : MonoBehaviour
     private string pendingReturnScene;
     private float nextHint;
     private bool menuListenersBound;
+    private bool usingAlternateOpening;
     private int returnStep = -1;
 
     private void Awake()
     {
-        if (string.IsNullOrEmpty(returnFromScene) || returnOrder.Length == 0) return;
         var flow = FindFirstObjectByType<SceneFlowManager>();
-        if (flow != null && flow.PreviousContentSceneName == returnFromScene)
+        if (flow == null || string.IsNullOrEmpty(flow.PreviousContentSceneName)) return;
+        if (flow.PreviousContentSceneName == alternateOpeningFromScene && alternateOpeningDialogue != null)
+        {
+            usingAlternateOpening = true;
+            openingDialogue = alternateOpeningDialogue;
+        }
+        if (flow.PreviousContentSceneName == returnFromScene && returnOrder.Length > 0)
             returnStep = 0;
     }
 
@@ -52,6 +64,8 @@ public class InteractiveScene : MonoBehaviour
 
     private void Start()
     {
+        if (usingAlternateOpening && alternateOpeningShake != null)
+            alternateOpeningShake.PlayContinuous();
         if (returnStep < 0 && openingDialogue != null)
             events.RequestDialogue(openingDialogue, gameObject.scene.handle);
         else
@@ -77,6 +91,7 @@ public class InteractiveScene : MonoBehaviour
 
     private bool CanSelect(InteractiveObject item) =>
         item != null && item.Data != null && item.CanInteract &&
+        (!usingAlternateOpening || alternateOpeningTarget == null || item == alternateOpeningTarget) &&
         (returnStep < 0 || item == returnOrder[returnStep]);
 
     internal bool CanInteractWith(InteractiveObject item) =>
@@ -91,6 +106,12 @@ public class InteractiveScene : MonoBehaviour
     {
         if (!CanInteractWith(item)) return;
         var data = item.Data;
+        if (usingAlternateOpening && item == alternateOpeningTarget)
+        {
+            data.PlayTouchSound(gameObject);
+            appEvents.RequestGameplayDestination(alternateOpeningDestination);
+            return;
+        }
 
         if (selected == item && choiceMenu != null && choiceMenu.gameObject.activeSelf)
         {

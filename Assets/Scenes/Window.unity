@@ -447,6 +447,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WindowDisturbances
   shake: {fileID: 1749076984}
   blackBackground: {fileID: 226752613}
+  appEvents: {fileID: 11400000, guid: 9ead5899c6f2bd74aa0281e993b8d987, type: 2}
   minInterval: 1
   maxInterval: 3
   blinkDuration: 0.15
@@ -963,7 +964,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WindowScratchSurface
   brushRadius: 42
-  revealAt: 1
+  revealAt: 0.95
   onRevealed:
     m_PersistentCalls:
       m_Calls:
