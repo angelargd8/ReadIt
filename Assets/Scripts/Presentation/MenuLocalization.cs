@@ -31,6 +31,13 @@ public sealed class MenuLocalization : MonoBehaviour
         { "Cambiar a Mercy Christole SDF", "Use Mercy Christole SDF" },
         { "Cambiar a Avigea SDF", "Use Avigea SDF" },
         { "Cambiar a Liberation Sans", "Use Liberation Sans" },
+        {
+            "Le arrebataron a su madre al nacer, y la sociedad intentó silenciar su voz. " +
+            "Pero en la oscuridad de su duelo, Mary Shelley cosió cada una de sus pérdidas para dar vida a Frankenstein.",
+            "Her mother was taken from her at birth, and society tried to silence her voice. " +
+            "But in the darkness of her grief, Mary Shelley stitched her losses together to bring Frankenstein to life."
+        },
+        { "Entrar en la historia", "Enter the story" },
         { "Ingresa tus datos para iniciar sesión", "Enter your details to sign in" },
         { "Correo electrónico:", "Email:" },
         { "Correo Electrónico", "Email address" },
