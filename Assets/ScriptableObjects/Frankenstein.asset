@@ -16,4 +16,4 @@ MonoBehaviour:
   bookName: Frankenstein
   unlokedByDefault: 1
   introduction: {fileID: 0}
-  destinationScene: LaboratoryC3
+  destinationScene: MaryIntro
