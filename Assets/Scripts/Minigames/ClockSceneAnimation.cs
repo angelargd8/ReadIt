@@ -1,4 +1,5 @@
 using System.Collections;
+using Game.Presentation.Effects;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -11,6 +12,12 @@ public sealed class ClockSceneAnimation : MonoBehaviour
     [SerializeField] private Image victor;
     [SerializeField] private Sprite finalVictorSprite;
     [SerializeField, Min(0.01f)] private float slideSeconds = 0.8f;
+    [SerializeField, Min(0.01f)] private float exitSeconds = 2f;
+    [SerializeField] private AudioSource doorCreak;
+    [SerializeField] private ScreenShake finalShake;
+    [SerializeField] private RectTransform characterCreature;
+    [SerializeField, Min(0.01f)] private float creatureEntrySeconds = 1f;
+    [SerializeField] private AppEventChannelsSO appEvents;
 
     private RectTransform clock;
     private RectTransform screen;
@@ -32,7 +39,7 @@ public sealed class ClockSceneAnimation : MonoBehaviour
         while (SceneManager.GetSceneByName(SceneFlowManager.LoadingScene).IsValid())
             yield return null;
 
-        yield return Slide();
+        yield return Slide(slideSeconds);
         minuteHand.enabled = true;
     }
 
@@ -42,19 +49,44 @@ public sealed class ClockSceneAnimation : MonoBehaviour
         leaving = true;
         minuteHand.enabled = false;
         if (finalVictorSprite != null) victor.sprite = finalVictorSprite;
-        StartCoroutine(Slide());
+        StartCoroutine(PlayFinale());
     }
 
-    private IEnumerator Slide()
+    private IEnumerator PlayFinale()
+    {
+        yield return Slide(exitSeconds);
+        doorCreak.Play();
+        finalShake.PlayShake();
+        while (doorCreak.isPlaying || finalShake.IsShaking)
+            yield return null;
+
+        yield return EnterCreature();
+        appEvents.RequestGameplayDestination("Discussion");
+        gameObject.SetActive(false);
+    }
+
+    private IEnumerator EnterCreature()
+    {
+        Vector2 start = characterCreature.anchoredPosition;
+        float elapsed = 0f;
+        while (elapsed < creatureEntrySeconds)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float x = Mathf.SmoothStep(start.x, 0f, elapsed / creatureEntrySeconds);
+            characterCreature.anchoredPosition = new Vector2(x, start.y);
+            yield return null;
+        }
+    }
+
+    private IEnumerator Slide(float duration)
     {
         float elapsed = 0f;
-        while (elapsed < slideSeconds)
+        while (elapsed < duration)
         {
             yield return null;
             elapsed += Mathf.Min(Time.unscaledDeltaTime, 1f / 20f);
-            PositionClock(Mathf.Clamp01(elapsed / slideSeconds));
+            PositionClock(Mathf.Clamp01(elapsed / duration));
         }
-        if (leaving) gameObject.SetActive(false);
     }
 
     private void PositionClock(float progress)
@@ -64,7 +96,7 @@ public sealed class ClockSceneAnimation : MonoBehaviour
         float top = restY + clock.rect.yMax * clock.localScale.y;
         float t = Mathf.SmoothStep(0f, 1f, progress);
         float offset = leaving
-            ? Mathf.Min(-600f, screen.rect.yMin - top) * t
+            ? Mathf.Min(-600f, screen.rect.yMin - top - 16f) * t
             : Mathf.Max(600f, screen.rect.yMax - bottom) * (1f - t);
         clock.anchoredPosition = restPosition + Vector2.up * offset;
     }

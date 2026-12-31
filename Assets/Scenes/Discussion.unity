@@ -1160,7 +1160,7 @@ RectTransform:
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 715, y: 0}
+  m_SizeDelta: {x: 700, y: 0}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!114 &925882150
 MonoBehaviour:
@@ -1654,7 +1654,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 730, y: 0}
+  m_SizeDelta: {x: 700, y: 0}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!1 &1915500359
 GameObject:
@@ -1939,8 +1939,10 @@ MonoBehaviour:
     - "He padecido fatigas sin cuento, fr\xEDo y hambre."
     - "\xBFY te atreves a destruir mis esperanzas?"
     englishMessages:
-    - I crept along the shores of the Rhine, among its willow islands and over the summits of its hills.
-    - I have dwelt many months in the heaths of England and among the deserts of Scotland.
+    - I crept along the shores of the Rhine, among its willow islands and over the
+      summits of its hills.
+    - I have dwelt many months in the heaths of England and among the deserts of
+      Scotland.
     - I have endured incalculable fatigue, and cold, and hunger.
     - Do you dare destroy my hopes?
     fragments:
@@ -1994,14 +1996,15 @@ MonoBehaviour:
     - "Te crees desdichado, pero puedo hacerte tan miserable que hasta la luz del
       d\xEDa te resulte odiosa."
     englishMessages:
-    - You believe yourself miserable, but I can make you so wretched that the light of day will be hateful to you.
+    - You believe yourself miserable, but I can make you so wretched that the light
+      of day will be hateful to you.
     fragments:
     - "\xBFHabr\xE9 de soltar a sangre fr\xEDa"
     - por el mundo a un demonio
     - que se deleite en la muerte y la desdicha?
     englishFragments:
     - Shall I, in cool blood,
-    - set loose upon the earth a dæmon
+    - "set loose upon the earth a d\xE6mon"
     - whose delight is in death and wretchedness?
   - shakeCreature: 0
     messages:
@@ -2025,10 +2028,12 @@ MonoBehaviour:
     - "Tus horas transcurrir\xE1n entre el miedo y la desdicha, y pronto caer\xE1
       el rayo que te arrebatar\xE1 para siempre la felicidad."
     englishMessages:
-    - Shall each man find a wife for his bosom, and each beast have his mate, and I be alone?
+    - Shall each man find a wife for his bosom, and each beast have his mate, and
+      I be alone?
     - I had feelings of affection, and they were requited by detestation and scorn.
     - Man! You may hate, but beware!
-    - Your hours will pass in dread and misery, and soon the bolt will fall which must ravish from you your happiness for ever.
+    - Your hours will pass in dread and misery, and soon the bolt will fall which
+      must ravish from you your happiness for ever.
     fragments:
     - "\xA1Calla, demonio!"
     - No envenenes el aire
@@ -2049,9 +2054,10 @@ MonoBehaviour:
       sol que contempla tu miseria."
     englishMessages:
     - Are you to be happy while I grovel in the intensity of my wretchedness?
-    - You can blast my other passions, but revenge remains—
+    - "You can blast my other passions, but revenge remains\u2014"
     - revenge, henceforth dearer than light or food!
-    - I may die, but first you, my tyrant and tormentor, shall curse the sun that gazes on your misery.
+    - I may die, but first you, my tyrant and tormentor, shall curse the sun that
+      gazes on your misery.
     fragments:
     - Ya te he comunicado
     - "mi decisi\xF3n."
