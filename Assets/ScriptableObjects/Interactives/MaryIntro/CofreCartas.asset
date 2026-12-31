@@ -12,9 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e884efd499a2784438d5e95f07d779ba, type: 3}
   m_Name: CofreCartas
   m_EditorClassIdentifier: Assembly-CSharp::InteractiveSO
-  narratorName: 
+  narratorName: Cofre
+  englishObjectName: Chest
   canObserve: 1
   observeText: Parece que puedo abrirlo con esta llave.
+  englishObserveText: It looks like I can open it with this key.
   observeAction: 0
   observeDialogue: {fileID: 0}
   canUse: 0

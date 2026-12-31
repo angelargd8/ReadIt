@@ -14,12 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Systems.Dialogue.Data.DialogueData
   dialogueId: IntroMary
   dialogueName: ...
+  englishDialogueName: Mary
   displayTitle: 
+  englishDisplayTitle: Mary
   startNodeId: MLS1
   nodes:
   - nodeId: MLS1
     nodeType: 1
     speaker: {fileID: 0}
     dialogueText: "Rayos... Ahora tendr\xE9 que ordenar todas las cartas."
+    englishDialogueText: "Darn... Now I'll have to sort all the letters."
     nextNodeId: 
     choices: []

@@ -12,10 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e884efd499a2784438d5e95f07d779ba, type: 3}
   m_Name: Llave
   m_EditorClassIdentifier: Assembly-CSharp::InteractiveSO
-  narratorName: 
+  narratorName: Llave
+  englishObjectName: Key
   touchSound: {fileID: 8300000, guid: e46c1a20868fabc49b5d0470e419e4bf, type: 3}
   canObserve: 1
   observeText: "Me pregunto qu\xE9 abrir\xE1, la tomar\xE9 por si acaso"
+  englishObserveText: I wonder what it opens. I'll take it just in case.
   observeAction: 0
   observeDialogue: {fileID: 0}
   canUse: 0

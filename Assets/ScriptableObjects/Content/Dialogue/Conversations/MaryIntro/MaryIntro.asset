@@ -14,24 +14,29 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Systems.Dialogue.Data.DialogueData
   dialogueId: IntroMary
   dialogueName: ...
+  englishDialogueName: Mary
   displayTitle: 
+  englishDisplayTitle: Mary
   startNodeId: Intro1
   nodes:
   - nodeId: Intro1
     nodeType: 1
     speaker: {fileID: 0}
     dialogueText: ... mmm Una Casa.
+    englishDialogueText: "... Hmm, a house."
     nextNodeId: Intro2
     choices: []
   - nodeId: Intro2
     nodeType: 1
     speaker: {fileID: 0}
     dialogueText: Todo parece muy antiguo.
+    englishDialogueText: Everything looks very old.
     nextNodeId: Intro3
     choices: []
   - nodeId: Intro3
     nodeType: 1
     speaker: {fileID: 0}
     dialogueText: "Me llama la atenci\xF3n ..."
+    englishDialogueText: Something catches my attention...
     nextNodeId: 
     choices: []

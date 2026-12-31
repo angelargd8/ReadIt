@@ -14,19 +14,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Systems.Dialogue.Data.DialogueData
   dialogueId: IntroMary
   dialogueName: ...
+  englishDialogueName: Mary
   displayTitle: 
+  englishDisplayTitle: Mary
   startNodeId: MLD1
   nodes:
   - nodeId: MLD1
     nodeType: 1
     speaker: {fileID: 0}
     dialogueText: "Parece que hay muchas \xBFcartas?..."
+    englishDialogueText: "It looks like there are lots of... letters?"
     nextNodeId: MLD2
     choices: []
   - nodeId: MLD2
     nodeType: 1
     speaker: {fileID: 0}
     dialogueText: "Creo puedo abrir un poco m\xE1s la gabeta."
+    englishDialogueText: I think I can open the drawer a little farther.
     nextNodeId: MLD3
     choices: []
   - nodeId: MLD3
@@ -34,11 +38,13 @@ MonoBehaviour:
     speaker: {fileID: 0}
     dialogueText: "La gabeta parece estar atorada... solo necesito intentar con m\xE1s
       fuerza"
+    englishDialogueText: The drawer seems to be stuck... I just need to try a little harder.
     nextNodeId: MLD4
     choices: []
   - nodeId: MLD4
     nodeType: 1
     speaker: {fileID: 0}
     dialogueText: " \xA1Oh, no!"
+    englishDialogueText: "Oh, no!"
     nextNodeId: 
     choices: []

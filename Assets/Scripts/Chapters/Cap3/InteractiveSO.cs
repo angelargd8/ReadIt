@@ -8,6 +8,7 @@ public class InteractiveSO : ScriptableObject
 {
     [Header("Informacion general")]
     [SerializeField] private string narratorName;
+    [SerializeField] private string englishObjectName;
 
     [Tooltip("Sonido opcional al tocar el objeto durante la exploración.")]
     [SerializeField] private AudioClip touchSound;
@@ -49,7 +50,10 @@ public class InteractiveSO : ScriptableObject
     private DialogueSO useDialogue;
 
     // Informacion general
-    public string ObjectName => narratorName;
+    public string ObjectName =>
+        GameLanguage.IsEnglish && !string.IsNullOrWhiteSpace(englishObjectName)
+            ? englishObjectName
+            : narratorName;
 
     public void PlayTouchSound(GameObject sceneRoot)
     {

@@ -12,9 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e884efd499a2784438d5e95f07d779ba, type: 3}
   m_Name: Libros
   m_EditorClassIdentifier: Assembly-CSharp::InteractiveSO
-  narratorName: 
+  narratorName: Libros
+  englishObjectName: Books
   canObserve: 1
   observeText: "Parece que la persona que vive aqu\xED le gusta leer mucho."
+  englishObserveText: It looks like the person who lives here likes to read a lot.
   observeAction: 0
   observeDialogue: {fileID: 0}
   canUse: 0

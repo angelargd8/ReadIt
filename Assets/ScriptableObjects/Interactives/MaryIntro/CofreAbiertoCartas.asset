@@ -12,9 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e884efd499a2784438d5e95f07d779ba, type: 3}
   m_Name: CofreAbiertoCartas
   m_EditorClassIdentifier: Assembly-CSharp::InteractiveSO
-  narratorName: 
+  narratorName: Cofre
+  englishObjectName: Chest
   canObserve: 1
   observeText: Parece estar cerrado
+  englishObserveText: It seems to be closed.
   observeAction: 0
   observeDialogue: {fileID: 0}
   canUse: 0
