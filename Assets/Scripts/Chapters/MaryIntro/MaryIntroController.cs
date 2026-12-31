@@ -18,7 +18,8 @@ namespace Game.Chapters.MaryIntro
         ReadingLetters,
         ChestFalling,
         LettersScattered,
-        Transitioning
+        Transitioning,
+        BookAvailable
     }
 
     public class MaryIntroController : MonoBehaviour
@@ -71,6 +72,25 @@ namespace Game.Chapters.MaryIntro
         [SerializeField]
         private Sprite openedChestSprite;
 
+        [Header("Book Return")]
+        [SerializeField]
+        private GameObject frankensteinBook;
+
+        [SerializeField]
+        private Button frankensteinBookButton;
+
+        [SerializeField]
+        private ScreenShake bookShake;
+
+        [SerializeField]
+        private GameObject panelBook;
+
+        [SerializeField]
+        private Button continueBookButton;
+
+        [SerializeField]
+        private string bookSceneName = "LaboratoryC3";
+
         [Header("Exploration State")]
         [SerializeField]
         private bool hasKey;
@@ -107,8 +127,16 @@ namespace Game.Chapters.MaryIntro
 
         private Coroutine sceneTransitionRoutine;
 
+        private static bool returnFromTimelinePending;
+        private bool returningFromTimeline;
+        private DirectInteractiveObject frankensteinBookInteraction;
 
         #region Unity Lifecycle
+
+        public static void PrepareForTimelineReturn()
+        {
+            returnFromTimelinePending = true;
+        }
 
         private void Awake()
         {
@@ -124,9 +152,30 @@ namespace Game.Chapters.MaryIntro
                 return;
             }
 
+            frankensteinBookInteraction =
+                frankensteinBook.GetComponent<DirectInteractiveObject>();
+
+            if (frankensteinBookInteraction == null)
+            {
+                Debug.LogError(
+                    "[MaryIntro] FrankensteinBook needs a " +
+                    "DirectInteractiveObject component.",
+                    this
+                );
+
+                enabled = false;
+                return;
+            }
+
+            returningFromTimeline = returnFromTimelinePending;
+            returnFromTimelinePending = false;
+
             hasKey = false;
             chestOpened = false;
-            currentState = MaryIntroState.Introduction;
+            currentState = returningFromTimeline
+                ? MaryIntroState.BookAvailable
+                : MaryIntroState.Introduction;
+            IsCompleted = returningFromTimeline;
 
             closingDialogueRequested = false;
 
@@ -142,6 +191,11 @@ namespace Game.Chapters.MaryIntro
                 panelCartas.SetActive(false);
             }
 
+            panelBook.SetActive(false);
+            frankensteinBook.SetActive(returningFromTimeline);
+            frankensteinBookInteraction.SetAlwaysShowOutline(
+                returningFromTimeline
+            );
 
             initialized = true;
         }
@@ -165,6 +219,14 @@ namespace Game.Chapters.MaryIntro
 
             interactiveScene.InteractionCompleted +=
                 HandleInteractionCompleted;
+
+            frankensteinBookButton.onClick.AddListener(
+                HandleFrankensteinBookClicked
+            );
+
+            continueBookButton.onClick.AddListener(
+                HandleContinueBookClicked
+            );
         }
 
         private void Start()
@@ -172,7 +234,14 @@ namespace Game.Chapters.MaryIntro
             if (!initialized)
                 return;
 
-            BeginNarration();
+            if (returningFromTimeline)
+            {
+                bookShake.PlayContinuous();
+            }
+            else
+            {
+                BeginNarration();
+            }
         }
 
         private void OnDisable()
@@ -197,12 +266,25 @@ namespace Game.Chapters.MaryIntro
                 screenShake.StopShake();
             }
 
+            if (bookShake != null)
+            {
+                bookShake.StopShake();
+            }
+
             closingDialogueRequested = false;
 
             closingDialogueActive = false;
 
             if (!initialized)
                 return;
+
+            frankensteinBookButton.onClick.RemoveListener(
+                HandleFrankensteinBookClicked
+            );
+
+            continueBookButton.onClick.RemoveListener(
+                HandleContinueBookClicked
+            );
 
             dialogueEvents.DialogueStarted -=
                 HandleDialogueStarted;
@@ -819,7 +901,12 @@ namespace Game.Chapters.MaryIntro
                 chestImage == null ||
                 openedChestSprite == null ||
                 openedChestData == null ||
-                lettersDiscovery == null)
+                lettersDiscovery == null ||
+                frankensteinBook == null ||
+                frankensteinBookButton == null ||
+                bookShake == null ||
+                panelBook == null ||
+                continueBookButton == null)
             {
                 Debug.LogError(
                     "[MaryIntro] Missing required references.",
@@ -928,6 +1015,74 @@ namespace Game.Chapters.MaryIntro
             }
 
             return true;
+        }
+
+        private void HandleFrankensteinBookClicked()
+        {
+            if (!returningFromTimeline ||
+                !frankensteinBook.activeInHierarchy ||
+                sceneLoadRequested)
+            {
+                return;
+            }
+
+            frankensteinBookInteraction.SetAlwaysShowOutline(false);
+            bookShake.StopShake();
+            frankensteinBook.SetActive(false);
+            panelBook.SetActive(true);
+        }
+
+        private void HandleContinueBookClicked()
+        {
+            if (!returningFromTimeline ||
+                !panelBook.activeInHierarchy ||
+                sceneLoadRequested)
+            {
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(bookSceneName) ||
+                !Application.CanStreamedLevelBeLoaded(bookSceneName))
+            {
+                Debug.LogError(
+                    $"[MaryIntro] Scene unavailable: {bookSceneName}",
+                    this
+                );
+
+                return;
+            }
+
+            sceneLoadRequested = true;
+
+            try
+            {
+                AsyncOperation operation = SceneManager.LoadSceneAsync(
+                    bookSceneName,
+                    LoadSceneMode.Single
+                );
+
+                if (operation == null)
+                {
+                    sceneLoadRequested = false;
+                    Debug.LogError(
+                        "[MaryIntro] Unable to load the book destination.",
+                        this
+                    );
+
+                    return;
+                }
+
+                panelBook.SetActive(false);
+            }
+            catch (System.Exception exception)
+            {
+                sceneLoadRequested = false;
+                Debug.LogError(
+                    $"[MaryIntro] Book destination loading failed: " +
+                    $"{exception.Message}",
+                    this
+                );
+            }
         }
 
         #endregion

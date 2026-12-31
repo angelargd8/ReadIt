@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using Game.Chapters.MaryIntro;
 
 namespace Game.Minigames.Timeline
 {
@@ -227,6 +228,14 @@ namespace Game.Minigames.Timeline
                     );
 
                     return;
+                }
+
+                if (string.Equals(
+                    targetScene,
+                    "MaryIntro",
+                    StringComparison.Ordinal))
+                {
+                    MaryIntroController.PrepareForTimelineReturn();
                 }
 
                 Debug.Log(

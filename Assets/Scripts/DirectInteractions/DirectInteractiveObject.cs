@@ -45,9 +45,15 @@ namespace Game.Systems.DirectInteractions
 
         private Coroutine hint;
         private Quaternion restRotation;
+        private bool alwaysShowOutline;
         [SerializeField] private InteractiveOutline outline = new InteractiveOutline();
         private Image image;
         private DirectInteractiveScene sceneController;
+
+        public void SetAlwaysShowOutline(bool value)
+        {
+            alwaysShowOutline = value;
+        }
 
         #region Pointer Interaction
 
@@ -216,7 +222,8 @@ namespace Game.Systems.DirectInteractions
 
         private void LateUpdate()
         {
-            if (!Explored && CanUseHandCursor)
+            if (alwaysShowOutline ||
+                (!Explored && CanUseHandCursor))
                 outline.Show(image);
             else
                 outline.Hide();
