@@ -14,9 +14,11 @@ namespace Game.Systems.Dialogue.Data
         [Header("Identification")]
         [SerializeField] private string dialogueId;
         [SerializeField] private string dialogueName;
+        [SerializeField] private string englishDialogueName;
 
         [Tooltip("Title printed on the parchment. Defaults to Dialogue Name when empty.")]
         [SerializeField] private string displayTitle;
+        [SerializeField] private string englishDisplayTitle;
 
         [Header("Starting Point")]
         [SerializeField] private string startNodeId;
@@ -29,6 +31,14 @@ namespace Game.Systems.Dialogue.Data
         public string DialogueId => dialogueId;
         public string DialogueName => dialogueName;
         public string DisplayTitle => string.IsNullOrWhiteSpace(displayTitle) ? dialogueName : displayTitle;
+        public string GetDisplayTitle(bool english) =>
+            !english
+                ? DisplayTitle
+                : !string.IsNullOrWhiteSpace(englishDisplayTitle)
+                    ? englishDisplayTitle
+                    : !string.IsNullOrWhiteSpace(englishDialogueName)
+                        ? englishDialogueName
+                        : DisplayTitle;
         public string StartNodeId => startNodeId;
 
         public IReadOnlyList<DialogueNode> Nodes =>

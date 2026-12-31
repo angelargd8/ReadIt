@@ -1916,10 +1916,20 @@ MonoBehaviour:
     - "\xBFTe atreves a faltar a tu promesa?"
     - He soportado penalidades y miserias.
     - "Sal\xED de Suiza contigo."
+    englishMessages:
+    - You have destroyed the work which you began.
+    - What is it that you intend?
+    - Do you dare to break your promise?
+    - I have endured toil and misery.
+    - I left Switzerland with you.
     fragments:
     - "\xA1Vete!"
     - "S\xED, rompo"
     - mi promesa.
+    englishFragments:
+    - Begone!
+    - I do break
+    - my promise.
   - shakeCreature: 0
     messages:
     - "Avanc\xE9 a escondidas por las riberas del Rin, entre sus islas cubiertas
@@ -1928,21 +1938,39 @@ MonoBehaviour:
       de Escocia."
     - "He padecido fatigas sin cuento, fr\xEDo y hambre."
     - "\xBFY te atreves a destruir mis esperanzas?"
+    englishMessages:
+    - I crept along the shores of the Rhine, among its willow islands and over the summits of its hills.
+    - I have dwelt many months in the heaths of England and among the deserts of Scotland.
+    - I have endured incalculable fatigue, and cold, and hunger.
+    - Do you dare destroy my hopes?
     fragments:
     - "Jam\xE1s crear\xE9"
     - "otro ser como t\xFA,"
     - que te iguale
     - en deformidad y maldad.
+    englishFragments:
+    - Never will I create
+    - another like yourself,
+    - equal in deformity
+    - and wickedness.
   - shakeCreature: 0
     messages:
     - "\xA1Esclavo!"
     - "Antes intent\xE9 razonar contigo, pero has demostrado que no mereces mi condescendencia."
+    englishMessages:
+    - Slave!
+    - I before reasoned with you, but you have proved yourself unworthy of my condescension.
     fragments:
     - "Ya pas\xF3 la hora de mi indecisi\xF3n"
     - y ha llegado la de tu poder.
+    englishFragments:
+    - The hour of my irresolution is past,
+    - and the period of your power is arrived.
   - shakeCreature: 0
     messages:
     - Recuerda que tengo poder.
+    englishMessages:
+    - Remember that I have power.
     fragments:
     - Tus amenazas
     - no pueden inducirme
@@ -1952,21 +1980,42 @@ MonoBehaviour:
     - "en mi decisi\xF3n"
     - de no crearte
     - "una compa\xF1era de vicios."
+    englishFragments:
+    - Your threats cannot
+    - move me to do
+    - an act of wickedness;
+    - but they confirm me
+    - in a determination
+    - of not creating you
+    - a companion
+    - in vice.
   - shakeCreature: 0
     messages:
     - "Te crees desdichado, pero puedo hacerte tan miserable que hasta la luz del
       d\xEDa te resulte odiosa."
+    englishMessages:
+    - You believe yourself miserable, but I can make you so wretched that the light of day will be hateful to you.
     fragments:
     - "\xBFHabr\xE9 de soltar a sangre fr\xEDa"
     - por el mundo a un demonio
     - que se deleite en la muerte y la desdicha?
+    englishFragments:
+    - Shall I, in cool blood,
+    - set loose upon the earth a dæmon
+    - whose delight is in death and wretchedness?
   - shakeCreature: 0
     messages:
     - "T\xFA eres mi creador, pero yo soy tu amo."
     - "\xA1Obedece!"
+    englishMessages:
+    - You are my creator, but I am your master.
+    - Obey!
     fragments:
     - "\xA1Vete! Mi decisi\xF3n es firme"
     - "y tus palabras solo conseguir\xE1n avivar mi ira."
+    englishFragments:
+    - Begone! I am firm,
+    - and your words will only exasperate my rage.
   - shakeCreature: 1
     messages:
     - "\xBFHa de encontrar cada hombre una esposa a quien estrechar entre sus brazos
@@ -1975,11 +2024,21 @@ MonoBehaviour:
     - "\xA1Hombre! Puedes odiarme, pero \xA1cu\xEDdate!"
     - "Tus horas transcurrir\xE1n entre el miedo y la desdicha, y pronto caer\xE1
       el rayo que te arrebatar\xE1 para siempre la felicidad."
+    englishMessages:
+    - Shall each man find a wife for his bosom, and each beast have his mate, and I be alone?
+    - I had feelings of affection, and they were requited by detestation and scorn.
+    - Man! You may hate, but beware!
+    - Your hours will pass in dread and misery, and soon the bolt will fall which must ravish from you your happiness for ever.
     fragments:
     - "\xA1Calla, demonio!"
     - No envenenes el aire
     - con esas palabras
     - llenas de malicia.
+    englishFragments:
+    - Devil, cease;
+    - and do not poison the air
+    - with these sounds
+    - of malice.
   - shakeCreature: 1
     messages:
     - "\xBFHas de ser t\xFA feliz mientras yo me arrastro en el abismo de mi miseria?"
@@ -1988,30 +2047,56 @@ MonoBehaviour:
       el alimento!"
     - "Tal vez muera, pero antes t\xFA, mi tirano y mi verdugo, maldecir\xE1s al
       sol que contempla tu miseria."
+    englishMessages:
+    - Are you to be happy while I grovel in the intensity of my wretchedness?
+    - You can blast my other passions, but revenge remains—
+    - revenge, henceforth dearer than light or food!
+    - I may die, but first you, my tyrant and tormentor, shall curse the sun that gazes on your misery.
     fragments:
     - Ya te he comunicado
     - "mi decisi\xF3n."
+    englishFragments:
+    - I have declared my resolution
+    - to you.
   - shakeCreature: 0
     messages: []
+    englishMessages: []
     fragments:
     - Y no soy tan cobarde
     - como para doblegarme
     - ante unas palabras.
+    englishFragments:
+    - and I am no coward
+    - to bend beneath
+    - words.
   - shakeCreature: 1
     messages:
     - "Cu\xEDdate, pues nada temo y eso me hace poderoso."
     - "Acechar\xE9 con la astucia de la serpiente para poder morderte con su veneno."
     - "\xA1Hombre, te arrepentir\xE1s del da\xF1o que me haces!"
+    englishMessages:
+    - Beware, for I am fearless and therefore powerful.
+    - I will watch with the wiliness of a snake, that I may sting with its venom.
+    - Man, you shall repent of the injuries you inflict.
     fragments:
     - "D\xE9jame."
     - No
     - "ceder\xE9."
+    englishFragments:
+    - Leave me;
+    - I am
+    - inexorable.
   - shakeCreature: 0
     messages:
     - "Est\xE1 bien."
     - "Me voy, pero recuerda que estar\xE9 contigo en tu noche de bodas."
+    englishMessages:
+    - It is well.
+    - I go; but remember, I shall be with you on your wedding-night.
     fragments:
     - "\xA1Villano!"
+    englishFragments:
+    - Villain!
 --- !u!1001 &1975597297
 PrefabInstance:
   m_ObjectHideFlags: 0

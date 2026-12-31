@@ -16,6 +16,7 @@ MonoBehaviour:
   touchSound: {fileID: 0}
   canObserve: 1
   observeText: Ya no tengo luz suficiente para trabajar
+  englishObserveText: I no longer have enough light to work.
   observeAction: 0
   observeDialogue: {fileID: 0}
   canUse: 0

@@ -15,6 +15,7 @@ MonoBehaviour:
   narratorName: Victor
   canObserve: 1
   observeText: 'El cuerpo esta a medio terminar. '
+  englishObserveText: The body is only half-finished.
   observeAction: 0
   observeDialogue: {fileID: 0}
   canUse: 0

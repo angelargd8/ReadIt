@@ -14,12 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Systems.Dialogue.Data.DialogueData
   dialogueId: LABORATORY_C3_AFTER_WINDOW
   dialogueName: Laboratorio
+  englishDialogueName: Laboratory
   displayTitle: Víctor
+  englishDisplayTitle: Victor
   startNodeId: OPENING
   nodes:
   - nodeId: OPENING
     nodeType: 1
     speaker: {fileID: 0}
     dialogueText: Tengo que hacer pedazos en lo que he trabajado.
+    englishDialogueText: I must tear to pieces the thing on which I have been working.
     nextNodeId: ''
     choices: []

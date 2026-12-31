@@ -7,12 +7,17 @@ public class InteractiveObject : MonoBehaviour, IPointerClickHandler, IHandCurso
 {
     [SerializeField] private InteractiveSO data;
     [SerializeField, TextArea] private string returnObservation;
+    [SerializeField, TextArea] private string englishReturnObservation;
     [SerializeField] private string sceneAfterReturnObservation;
 
     public InteractiveSO Data => data;
     public string SceneAfterReturnObservation => sceneAfterReturnObservation;
     public string ObservationText(bool onReturn) =>
-        onReturn && !string.IsNullOrWhiteSpace(returnObservation) ? returnObservation : data.ObserveText;
+        onReturn && !string.IsNullOrWhiteSpace(returnObservation)
+            ? GameLanguage.IsEnglish && !string.IsNullOrWhiteSpace(englishReturnObservation)
+                ? englishReturnObservation
+                : returnObservation
+            : data.ObserveText;
     public bool Explored { get; private set; }
     public bool CanUseHandCursor => scene != null && scene.CanInteractWith(this);
 

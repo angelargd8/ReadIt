@@ -23,6 +23,9 @@ namespace Game.Systems.Dialogue.Data
         [SerializeField, TextArea(3, 8)]
         private string dialogueText;
 
+        [SerializeField, TextArea(3, 8)]
+        private string englishDialogueText;
+
         [Header("Navigation")]
         [SerializeField] private string nextNodeId;
 
@@ -38,6 +41,8 @@ namespace Game.Systems.Dialogue.Data
         public DialogueCharacterData Speaker => speaker;
 
         public string DialogueText => dialogueText;
+
+        public string EnglishDialogueText => englishDialogueText;
 
         public string NextNodeId => nextNodeId;
 
@@ -70,9 +75,14 @@ namespace Game.Systems.Dialogue.Data
         }
 
         // Object descriptions are read one sentence at a time in either panel format.
-        public static DialogueNode SinglePage(string id, string text, string nextId)
+        public static DialogueNode SinglePage(
+            string id,
+            string text,
+            string nextId,
+            string englishText = null)
         {
             var node = Narration(id, text);
+            node.englishDialogueText = englishText;
             node.nextNodeId = nextId;
             node.ShowOnlyThisPage = true;
             return node;

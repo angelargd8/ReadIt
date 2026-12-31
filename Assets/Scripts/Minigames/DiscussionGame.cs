@@ -15,7 +15,9 @@ public sealed class DiscussionGame : MonoBehaviour
     {
         public bool shakeCreature;
         [TextArea] public string[] messages;
+        [TextArea] public string[] englishMessages;
         [TextArea] public string[] fragments;
+        [TextArea] public string[] englishFragments;
     }
 
     [SerializeField] private ScreenShake creature;
@@ -36,6 +38,7 @@ public sealed class DiscussionGame : MonoBehaviour
     private bool solved;
     private bool advance;
     private const string Prompt = "Arrastra los fragmentos a los espacios en orden.";
+    private const string EnglishPrompt = "Drag the fragments into the slots in order.";
 
     private void Awake()
     {
@@ -53,15 +56,16 @@ public sealed class DiscussionGame : MonoBehaviour
         for (int i = 0; i < turns.Length; i++)
         {
             var turn = turns[i];
+            string[] fragments = GetFragments(turn);
             int offset = 0;
-            while (offset < turn.fragments.Length)
+            while (offset < fragments.Length)
             {
                 rightBox.gameObject.SetActive(false);
                 if (offset == 0) fragmentArea.gameObject.SetActive(false);
-                int remaining = turn.fragments.Length - offset;
+                int remaining = fragments.Length - offset;
                 int pages = Mathf.CeilToInt(remaining / 4f);
                 int count = Mathf.CeilToInt((float)remaining / pages);
-                BuildAnswer(turn, offset, count);
+                BuildAnswer(turn, fragments, offset, count);
                 if (offset == 0)
                 {
                     yield return Speak(turn);
@@ -70,7 +74,7 @@ public sealed class DiscussionGame : MonoBehaviour
                 while (!solved) yield return null;
                 yield return SendAnswer();
                 offset += count;
-                if (i == turns.Length - 1 && offset == turn.fragments.Length) yield break;
+                if (i == turns.Length - 1 && offset == fragments.Length) yield break;
 
                 float readingTime = Mathf.Max(2.5f, rightBox.GetComponentInChildren<TMP_Text>().text.Length / 15f);
                 for (float t = 0f; t < readingTime && !advance; t += Time.unscaledDeltaTime)
@@ -102,11 +106,12 @@ public sealed class DiscussionGame : MonoBehaviour
     private IEnumerator Speak(Turn turn)
     {
         if (turn.shakeCreature) creature.PlayContinuous();
-        bool splitFourMessages = turn.messages.Length == 4;
-        int firstBatchCount = splitFourMessages ? 2 : turn.messages.Length;
+        string[] turnMessages = GetMessages(turn);
+        bool splitFourMessages = turnMessages.Length == 4;
+        int firstBatchCount = splitFourMessages ? 2 : turnMessages.Length;
         for (int j = 0; j < firstBatchCount; j++)
         {
-            yield return ShowMessage(turn.messages[j], j, firstBatchCount, splitFourMessages);
+            yield return ShowMessage(turnMessages[j], j, firstBatchCount, splitFourMessages);
             if (j + 1 < firstBatchCount) yield return new WaitForSecondsRealtime(0.16f);
         }
 
@@ -114,16 +119,22 @@ public sealed class DiscussionGame : MonoBehaviour
         {
             yield return new WaitForSecondsRealtime(6f);
             for (int j = 0; j < firstBatchCount; j++)
-                LayoutMessage(messages[j], turn.messages[j], j, turn.messages.Length, false);
+                LayoutMessage(messages[j], turnMessages[j], j, turnMessages.Length, false);
         }
 
-        for (int j = firstBatchCount; j < turn.messages.Length; j++)
+        for (int j = firstBatchCount; j < turnMessages.Length; j++)
         {
-            yield return ShowMessage(turn.messages[j], j, turn.messages.Length);
-            if (j + 1 < turn.messages.Length) yield return new WaitForSecondsRealtime(0.16f);
+            yield return ShowMessage(turnMessages[j], j, turnMessages.Length);
+            if (j + 1 < turnMessages.Length) yield return new WaitForSecondsRealtime(0.16f);
         }
         creature.StopShake();
     }
+
+    private static string[] GetMessages(Turn turn) =>
+        GameLanguage.IsEnglish ? turn.englishMessages : turn.messages;
+
+    private static string[] GetFragments(Turn turn) =>
+        GameLanguage.IsEnglish ? turn.englishFragments : turn.fragments;
 
     private IEnumerator ShowMessage(string text, int index, int count, bool large = false)
     {
@@ -175,10 +186,10 @@ public sealed class DiscussionGame : MonoBehaviour
         return label;
     }
 
-    private void BuildAnswer(Turn turn, int offset, int count)
+    private void BuildAnswer(Turn turn, string[] fragments, int offset, int count)
     {
         solved = false;
-        instruction.text = Prompt;
+        instruction.text = GameLanguage.Choose(Prompt, EnglishPrompt);
         instruction.gameObject.SetActive(true);
         var order = new int[count];
         for (int i = 0; i < answerSlots.Length; i++)
@@ -206,7 +217,7 @@ public sealed class DiscussionGame : MonoBehaviour
             PositionPiece(slots[i], i, true);
             int index = order[i];
             var rect = bankPieces[i];
-            string text = turn.fragments[offset + index];
+            string text = fragments[offset + index];
             rect.GetComponentInChildren<TMP_Text>().text = text;
             var piece = rect.GetComponent<DiscussionFragment>();
             piece.SetUp(this, index, i, text);
@@ -249,7 +260,10 @@ public sealed class DiscussionGame : MonoBehaviour
         }
         solved = pieces.TrueForAll(p => p.Slot == p.AnswerIndex);
         instruction.text = pieces.TrueForAll(p => p.Slot >= 0) && !solved
-            ? "Cambia de lugar los fragmentos para completar la respuesta." : Prompt;
+            ? GameLanguage.Choose(
+                "Cambia de lugar los fragmentos para completar la respuesta.",
+                "Rearrange the fragments to complete the response.")
+            : GameLanguage.Choose(Prompt, EnglishPrompt);
     }
 
     private IEnumerator SendAnswer()

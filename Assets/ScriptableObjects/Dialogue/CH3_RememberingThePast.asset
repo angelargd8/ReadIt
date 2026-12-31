@@ -13,12 +13,14 @@ MonoBehaviour:
   m_Name: CH3_RememberingThePast
   m_EditorClassIdentifier: Assembly-CSharp::DialogueSO
   dialogueTitle: Victor
+  englishDialogueTitle: Victor
   pages:
   - characterName: Victor
     characterSprite: {fileID: -622086430413047212, guid: 1c2a5d78f4879fa499e04b21becf2536, type: 3}
     text: "Tres a\xF1os atr\xE1s me hab\xEDa ocupado en la misma tarea.\n\nY hab\xEDa
       creado un demonio cuya barbarie sin igual me hab\xEDa destrozado el coraz\xF3n
       y lo hab\xEDa colmado para siempre del m\xE1s amargo remordimiento. "
+    englishText: "Three years before, I was engaged in the same manner and had created a fiend whose unparalleled barbarity had desolated my heart and filled it forever with the bitterest remorse."
   - characterName: Victor
     characterSprite: {fileID: -622086430413047212, guid: 1c2a5d78f4879fa499e04b21becf2536, type: 3}
     text: "Ahora estaba a punto de dar forma a otro ser cuyo car\xE1cter me era igualmente
@@ -29,3 +31,4 @@ MonoBehaviour:
       probabilidad ser\xEDa capaz de pensar y razonar, podr\xEDa negarse a cumplir
       un pacto acordado antes de su creaci\xF3n. \n\nHasta podr\xEDan odiarse el
       uno al otro. "
+    englishText: "I was now about to form another being of whose dispositions I was alike ignorant. She might become ten thousand times more malignant than her mate and delight, for its own sake, in murder and wretchedness. He had sworn to quit the neighbourhood of man and hide himself in deserts, but she had not. And she, who in all probability was to become a thinking and reasoning animal, might refuse to comply with a compact made before her creation. They might even hate each other."

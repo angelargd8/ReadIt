@@ -730,6 +730,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractiveObject
   data: {fileID: 11400000, guid: 17f8d7a816bd80c47b57f7e63bb81dac, type: 2}
   returnObservation: "Temblando y sin \xE1nimo, levant\xE9 mi vista a la ventana."
+  englishReturnObservation: "I trembled and my heart failed within me as I looked up at the window."
   sceneAfterReturnObservation: Window
   outline:
     widthPixels: 4

@@ -14,25 +14,30 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Systems.Dialogue.Data.DialogueData
   dialogueId: CAP3_INTRODUCTION
   dialogueName: "Introducci\xF3n Cap3"
+  englishDialogueName: Chapter 3 Introduction
   displayTitle: "La creaci\xF3n"
+  englishDisplayTitle: The Creation
   startNodeId: INTRO_01
   nodes:
   - nodeId: INTRO_01
     nodeType: 1
     speaker: {fileID: 0}
     dialogueText: Una noche me encontraba sentado en mi laboratorio;
+    englishDialogueText: I sat one evening in my laboratory;
     nextNodeId: INTRO_02
     choices: []
   - nodeId: INTRO_02
     nodeType: 1
     speaker: {fileID: 0}
     dialogueText: "el sol se hab\xEDa puesto,"
+    englishDialogueText: the sun had set,
     nextNodeId: INTRO_03
     choices: []
   - nodeId: INTRO_03
     nodeType: 1
     speaker: {fileID: 0}
     dialogueText: y la luna empezaba a asomar por entre las olas;
+    englishDialogueText: and the moon was just rising from the sea;
     nextNodeId: INTRO_04
     choices: []
   - nodeId: INTRO_04
@@ -40,6 +45,7 @@ MonoBehaviour:
     speaker: {fileID: 0}
     dialogueText: "no ten\xEDa suficiente luz para seguir trabajando y permanec\xEDa
       ocioso,"
+    englishDialogueText: I had not sufficient light for my employment, and I remained idle,
     nextNodeId: INTRO_05
     choices: []
   - nodeId: INTRO_05
@@ -47,11 +53,13 @@ MonoBehaviour:
     speaker: {fileID: 0}
     dialogueText: "pregunt\xE1ndome si deb\xEDa dar por terminada la jornada o, por
       el contrario,"
+    englishDialogueText: considering whether I should leave my labour for the night or
     nextNodeId: INTRO_06
     choices: []
   - nodeId: INTRO_06
     nodeType: 1
     speaker: {fileID: 0}
     dialogueText: "hacer un esfuerzo y continuar mi labor y acelerar as\xED su final"
+    englishDialogueText: hasten its conclusion by unremitting attention to it.
     nextNodeId: 
     choices: []

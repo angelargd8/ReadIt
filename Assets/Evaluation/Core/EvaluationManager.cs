@@ -1605,15 +1605,21 @@ public class EvaluationManager : MonoBehaviour
         if (submissionUncertain)
         {
             bookUI.ShowExitConfirmation(
-                "No hemos podido confirmar si Supabase " +
-                "registró tu evaluación.\n\n" +
-                "Es posible que el intento ya se haya " +
-                "almacenado. Si sales, perderás la " +
-                "información local necesaria para " +
-                "recuperar directamente este resultado.",
-                currentState == EvaluationState.Error
-                    ? "Volver al error"
-                    : "Continuar evaluación");
+                GameLanguage.Choose(
+                    "No hemos podido confirmar si Supabase " +
+                    "registró tu evaluación.\n\n" +
+                    "Es posible que el intento ya se haya " +
+                    "almacenado. Si sales, perderás la " +
+                    "información local necesaria para " +
+                    "recuperar directamente este resultado.",
+                    "We could not confirm whether Supabase " +
+                    "recorded your assessment.\n\n" +
+                    "The attempt may already be stored. If you leave, " +
+                    "you will lose the local information needed to " +
+                    "recover this result directly."),
+                GameLanguage.Choose(
+                    "Volver al error",
+                    "Return to error"));
 
             return;
         }
@@ -1623,20 +1629,27 @@ public class EvaluationManager : MonoBehaviour
         {
             string message =
                 pendingSubmission == null
-                    ? "Si abandonas la evaluación antes " +
-                      "de enviarla, perderás las respuestas " +
-                      "seleccionadas.\n\nNo se consumirá " +
-                      "un intento si todavía no has enviado " +
-                      "la evaluación."
-                    : "Si abandonas ahora, perderás las " +
-                      "respuestas conservadas y la solicitud " +
-                      "de envío pendiente.";
+                    ? GameLanguage.Choose(
+                        "Si abandonas la evaluación antes " +
+                        "de enviarla, perderás las respuestas " +
+                        "seleccionadas.\n\nNo se consumirá " +
+                        "un intento si todavía no has enviado " +
+                        "la evaluación.",
+                        "If you leave before submitting the assessment, " +
+                        "you will lose your selected answers.\n\nAn attempt " +
+                        "will not be used if you have not submitted yet.")
+                    : GameLanguage.Choose(
+                        "Si abandonas ahora, perderás las " +
+                        "respuestas conservadas y la solicitud " +
+                        "de envío pendiente.",
+                        "If you leave now, you will lose your saved answers " +
+                        "and the pending submission request.");
 
             bookUI.ShowExitConfirmation(
                 message,
-                currentState == EvaluationState.Error
-                    ? "Volver al error"
-                    : "Continuar evaluación");
+                GameLanguage.Choose(
+                    "Volver al error",
+                    "Return to error"));
 
             return;
         }

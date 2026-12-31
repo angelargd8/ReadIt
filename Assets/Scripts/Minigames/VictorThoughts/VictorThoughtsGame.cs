@@ -32,9 +32,11 @@ namespace Game.Minigames.VictorThoughts
             "¿Tenía yo derecho a imponer, en beneficio propio, semejante maldición a todas las generaciones venideras?"
         };
 
+        [SerializeField, TextArea(2, 4)] private string[] englishThoughts;
         [SerializeField] private UnityEvent onCompleted = new UnityEvent();
 
         private readonly List<VictorThoughtCloud> clouds = new List<VictorThoughtCloud>();
+        private string[] activeThoughts;
         private RectTransform area;
         private int nextThought;
         private int cleared;
@@ -44,8 +46,10 @@ namespace Game.Minigames.VictorThoughts
         private void Start()
         {
             area = (RectTransform)transform;
+            activeThoughts = GameLanguage.IsEnglish ? englishThoughts : thoughts;
             if (faceAnchor == null || cloudPrefab == null || cloudPrefab.Label == null ||
-                thoughts == null || thoughts.Length == 0 || System.Array.Exists(thoughts, string.IsNullOrWhiteSpace))
+                activeThoughts == null || activeThoughts.Length == 0 ||
+                System.Array.Exists(activeThoughts, string.IsNullOrWhiteSpace))
             {
                 Debug.LogError("Revisa Face Anchor, Cloud Prefab, su Label y la lista de pensamientos.", this);
                 enabled = false;
@@ -56,13 +60,13 @@ namespace Game.Minigames.VictorThoughts
 
         private void Update()
         {
-            if (nextThought >= thoughts.Length) return;
+            if (nextThought >= activeThoughts.Length) return;
             int capacity = Mathf.Min(maxClouds, 1 + cleared / clearsPerExtraCloud);
             if (clouds.Count >= capacity) return;
             // La pregunta final llega cuando Víctor ya ha despejado los demás pensamientos.
-            if (nextThought == thoughts.Length - 1 && clouds.Count > 0) return;
+            if (nextThought == activeThoughts.Length - 1 && clouds.Count > 0) return;
 
-            float progress = cleared / (float)Mathf.Max(1, thoughts.Length - 1);
+            float progress = cleared / (float)Mathf.Max(1, activeThoughts.Length - 1);
             float interval = nextThought == 0 ? firstDelay : Mathf.Lerp(initialInterval, finalInterval, progress);
             timeWithRoom += Time.unscaledDeltaTime;
             if (timeWithRoom < interval) return;
@@ -70,7 +74,7 @@ namespace Game.Minigames.VictorThoughts
 
             VictorThoughtCloud cloud = Instantiate(cloudPrefab, area, false);
             int corner = (firstCorner + nextThought) % 4;
-            cloud.Initialize(area, faceAnchor, thoughts[nextThought], corner, OnCloudCleared);
+            cloud.Initialize(area, faceAnchor, activeThoughts[nextThought], corner, OnCloudCleared);
             clouds.Add(cloud);
             nextThought++;
             ArrangeClouds();
@@ -81,7 +85,7 @@ namespace Game.Minigames.VictorThoughts
             clouds.Remove(cloud);
             cleared++;
             ArrangeClouds();
-            if (cleared == thoughts.Length) onCompleted.Invoke();
+            if (cleared == activeThoughts.Length) onCompleted.Invoke();
         }
 
         private void ArrangeClouds()

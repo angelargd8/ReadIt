@@ -18,6 +18,9 @@ public class InteractiveSO : ScriptableObject
     [SerializeField, TextArea(3, 10)]
     private string observeText;
 
+    [SerializeField, TextArea(3, 10)]
+    private string englishObserveText;
+
     [SerializeField]
     private InteractionAction observeAction;
 
@@ -30,8 +33,14 @@ public class InteractiveSO : ScriptableObject
     [SerializeField]
     private string useLabel = "Usar";
 
+    [SerializeField]
+    private string englishUseLabel = "Use";
+
     [SerializeField, TextArea(3, 10)]
     private string useText;
+
+    [SerializeField, TextArea(3, 10)]
+    private string englishUseText;
 
     [SerializeField]
     private InteractionAction useAction;
@@ -59,13 +68,19 @@ public class InteractiveSO : ScriptableObject
 
     // Observar
     public bool CanObserve => canObserve;
-    public string ObserveText => observeText;
+    public string ObserveText =>
+        GameLanguage.IsEnglish && !string.IsNullOrWhiteSpace(englishObserveText)
+            ? englishObserveText
+            : observeText;
     public InteractionAction ObserveAction => observeAction;
     public DialogueSO ObserveDialogue => observeDialogue;
 
     // Usar
     public bool CanUse => canUse;
-    public string UseText => useText;
+    public string UseText =>
+        GameLanguage.IsEnglish && !string.IsNullOrWhiteSpace(englishUseText)
+            ? englishUseText
+            : useText;
     public InteractionAction UseAction => useAction;
     public DialogueSO UseDialogue => useDialogue;
 
@@ -75,9 +90,9 @@ public class InteractiveSO : ScriptableObject
     public string SceneAfterDialogue => sceneAfterDialogue;
 
     public string UseLabel =>
-        string.IsNullOrWhiteSpace(useLabel)
-            ? "Usar"
-            : useLabel;
+        GameLanguage.IsEnglish
+            ? string.IsNullOrWhiteSpace(englishUseLabel) ? "Use" : englishUseLabel
+            : string.IsNullOrWhiteSpace(useLabel) ? "Usar" : useLabel;
 
     // Validaciones
     public bool HasObservation =>

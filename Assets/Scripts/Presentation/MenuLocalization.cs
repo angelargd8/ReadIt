@@ -16,6 +16,7 @@ public sealed class MenuLocalization : MonoBehaviour
         { "Ingresar", "Continue" },
         { "Regresar", "Back" },
         { "Mi perfil", "My profile" },
+        { "Evaluación", "Evaluation" },
         { "Nombre", "Name" },
         { "Configuración adicional", "Additional settings" },
         { "Cambiar Idioma", "Change language" },

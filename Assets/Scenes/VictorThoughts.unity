@@ -891,6 +891,17 @@ MonoBehaviour:
   - "Sus amenazas diab\xF3licas me hab\xEDan privado del juicio."
   - "\xBFTen\xEDa yo derecho a imponer, en beneficio propio, semejante maldici\xF3n
     a todas las generaciones venideras?"
+  englishThoughts:
+  - "What if she turned from him in disgust to the superior beauty of man?"
+  - "She might leave him, and he would be alone again, provoked by the fresh desertion of one of his own kind."
+  - "But what if they had children?"
+  - "What if they multiplied?"
+  - "What if they were like him?"
+  - "A race of devils might be propagated upon the earth and make the existence of humankind precarious and full of terror."
+  - "What if future ages cursed me as their pest?"
+  - "My selfishness had not hesitated to buy its own peace at the price, perhaps, of the existence of the whole human race."
+  - "His fiendish threats had struck me senseless."
+  - "Had I the right, for my own benefit, to inflict this curse upon everlasting generations?"
   onCompleted:
     m_PersistentCalls:
       m_Calls:

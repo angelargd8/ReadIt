@@ -190,7 +190,7 @@ namespace Game.Systems.Dialogue.Presentation
             currentNode = null;
             passages.Clear();
             currentDialogue = dialogue;
-            responsiveLayout?.SetTitle(dialogue.DisplayTitle);
+            responsiveLayout?.SetTitle(dialogue.GetDisplayTitle(GameLanguage.IsEnglish));
 
             totalPages =
                 CalculateLinearPageCount(dialogue);
@@ -221,7 +221,11 @@ namespace Game.Systems.Dialogue.Presentation
             currentNode = node;
             canReturnToPreviousNode = canGoBack;
             fragments.Clear();
-            fragments.AddRange(DialogueNode.SplitText(node.DialogueText));
+            string text = GameLanguage.IsEnglish &&
+                          !string.IsNullOrWhiteSpace(node.EnglishDialogueText)
+                ? node.EnglishDialogueText
+                : node.DialogueText;
+            fragments.AddRange(DialogueNode.SplitText(text));
             if (fragments.Count == 0)
                 fragments.Add(string.Empty); // A choices-only node can have no prompt.
             fragmentIndex = movingBack ? fragments.Count - 1 : 0;
@@ -321,10 +325,9 @@ namespace Game.Systems.Dialogue.Presentation
             nextButton.interactable =
                 !IsLastFragment || !node.HasChoices;
 
-            nextButtonLabel.text =
-                IsLastFragment && node.IsEndNode
-                    ? finishLabel
-                    : nextLabel;
+            nextButtonLabel.text = GameLanguage.IsEnglish
+                ? IsLastFragment && node.IsEndNode ? "X" : ">"
+                : IsLastFragment && node.IsEndNode ? finishLabel : nextLabel;
 
             pageIndicator.text =
                 totalPages > 0
@@ -482,7 +485,11 @@ namespace Game.Systems.Dialogue.Presentation
                     return 0;
 
                 int fragmentCount = 0;
-                foreach (string fragment in DialogueNode.SplitText(node.DialogueText))
+                string text = GameLanguage.IsEnglish &&
+                              !string.IsNullOrWhiteSpace(node.EnglishDialogueText)
+                    ? node.EnglishDialogueText
+                    : node.DialogueText;
+                foreach (string fragment in DialogueNode.SplitText(text))
                     fragmentCount++;
                 count += Mathf.Max(1, fragmentCount);
 

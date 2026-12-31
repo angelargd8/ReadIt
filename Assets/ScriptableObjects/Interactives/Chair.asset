@@ -20,8 +20,10 @@ MonoBehaviour:
   observeDialogue: {fileID: 0}
   canUse: 1
   useLabel: Recostarme
+  englishUseLabel: Sit down
   useText: "Mientras segu\xEDa all\xED sentado, una reflexi\xF3n me llev\xF3 a otra
     y acab\xE9 por considerar las consecuencias de lo que estaba haciendo. "
+  englishUseText: "As I sat, a train of reflection occurred to me which led me to consider the effects of what I was now doing."
   useAction: 1
   useDialogue: {fileID: 11400000, guid: 4179e33def8f38e4a9c1402d9d9fe467, type: 2}
   sceneAfterDialogue: VictorThoughts

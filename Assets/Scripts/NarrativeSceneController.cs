@@ -63,9 +63,10 @@ public sealed class NarrativeSceneController : MonoBehaviour
                 yield break;
             }
             pages.Add(DialogueNode.SinglePage(i.ToString(), page.Text,
-                i + 1 < source.PageCount ? (i + 1).ToString() : null));
+                i + 1 < source.PageCount ? (i + 1).ToString() : null,
+                page.EnglishText));
         }
-        runtime = DialogueData.CreateRuntime(source.DialogueTitle, pages);
+        runtime = DialogueData.CreateRuntime(source.GetLocalizedDialogueTitle(), pages);
         events.DialogueNodeChanged += RenderCharacter;
         events.DialogueFinished += Finish;
         events.DialogueCancelled += Cancel;

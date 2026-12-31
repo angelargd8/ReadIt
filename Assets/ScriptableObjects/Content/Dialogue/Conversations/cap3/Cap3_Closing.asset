@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Systems.Dialogue.Data.DialogueData
   dialogueId: CAP3_CLOSING
   dialogueName: Cierre Cap3
+  englishDialogueName: Chapter 3 Closing
   displayTitle: "La creaci\xF3n"
+  englishDisplayTitle: The Creation
   startNodeId: END_01
   nodes:
   - nodeId: END_01
@@ -23,6 +25,7 @@ MonoBehaviour:
     dialogueText: "Aquel engendro me vio destruir la criatura en cuya futura existencia
       hab\xEDa fundado sus esperanzas de felicidad, y, con un aullido de diab\xF3lica
       desesperaci\xF3n y venganza, se alej\xF3."
+    englishDialogueText: The wretch saw me destroy the creature on whose future existence he depended for happiness, and with a howl of devilish despair and revenge, withdrew.
     nextNodeId: END_02
     choices: []
   - nodeId: END_02
@@ -30,5 +33,6 @@ MonoBehaviour:
     speaker: {fileID: 0}
     dialogueText: "Sal\xED de la habitaci\xF3n, y, cerrando la puerta, me hice la
       solemne promesa de no reanudar jam\xE1s mi labor."
+    englishDialogueText: I left the room, and locking the door, made a solemn vow in my own heart never to resume my labours.
     nextNodeId: 
     choices: []

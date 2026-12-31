@@ -60,6 +60,60 @@ public class EvaluationQuestionUI : MonoBehaviour
         "D"
     };
 
+    private static readonly string[] EnglishQuestionTexts =
+    {
+        "Victor fears the female creature \"might become ten thousand times more ____________ than her mate.\"",
+        "Victor worries she \"might refuse to comply with a ____________ made before her creation.\"",
+        "Looking at the whole passage, which fear does Victor return to again and again?",
+        "Victor fears that \"a race of ____________ would be propagated upon the earth.\"",
+        "What changes in Victor's thinking in this passage?",
+        "Between 1814 and 1817 Mary was pregnant several times, lost her first baby, " +
+            "and was pregnant again when she married Percy. Which statement best connects " +
+            "this context to the passage?",
+        "Where does Victor see the creature watching him?",
+        "Victor calls the female \"the creature on whose future existence he depended " +
+            "for happiness.\" This phrase measures her worth mainly by",
+        "Victor answers the creature, \"The hour of my ____________ is past.\"",
+        "The creature says, \"You are my creator, but I am your master; obey!\" " +
+            "This line most clearly shows",
+        "The creature says his \"feelings of affection\" were answered with ____________ and scorn.",
+        "Before leaving, the creature warns, \"I shall be with you on your ____________.\"",
+        "The creature cries, \"Shall each man find a wife for his bosom, and each beast " +
+            "have his mate, and I be alone?\" He imagines a female companion mainly as",
+        "Victor decides he will die on his wedding night. Which reading is best supported?",
+        "How is Elizabeth present in this passage?",
+        "Both females so far, the unfinished creature and Elizabeth, are defined by what men " +
+            "decide or imagine about them. Which statement best evaluates this pattern?",
+        "Clerval asks Victor to meet him at ____________ so they can travel south together.",
+        "Victor says he felt \"as if a film had been taken from before my eyes.\" " +
+            "The image suggests",
+        "In 1815 Mary's first baby, Clara, was born premature and died after a few days, " +
+            "and Mary later recorded a dream in which the baby came back to life when warmed " +
+            "by the fire. How does this experience deepen Victor's feeling that he \"had " +
+            "mangled the living flesh of a human being\"?",
+        "Mary's mother, the feminist writer Mary Wollstonecraft, died ten days after Mary " +
+            "was born. Which reading of the female creature's destruction is most thoughtful " +
+            "in light of this?",
+        "Victor sinks the basket in darkness, and says he felt \"as if I was about the " +
+            "commission of a dreadful ____________.\"",
+        "\"How mutable are our feelings, and how strange is that clinging love we have of life " +
+            "even in the excess of misery!\" This line shows that",
+        "A classmate argues that Victor's near-death at sea reflects Percy Shelley's drowning. " +
+            "What is the main weakness in this argument?",
+        "Victor is taken to Mr. ____________, a magistrate, to account for a gentleman found " +
+            "murdered the night before.",
+        "In what country does Victor come ashore?",
+        "The townspeople judge Victor by his appearance and surround him with suspicion before " +
+            "he can explain himself. Which earlier part of the novel does this scene most " +
+            "clearly echo?",
+        "Frankenstein was first published in 1818 without Mary's name, and some readers assumed " +
+            "Percy had written it. Which interpretation draws on this fact most responsibly?",
+        "Mary began Frankenstein in June 1816 during a ghost story contest suggested by " +
+            "____________, and she was only ____________ years old when it was published.",
+        "The 1831 third edition, the text most schools use, was revised by Mary herself, and " +
+            "critics still debate whether her changes made the novel less ____________."
+    };
+
 
     // ==================================================
     // INTERNAL STATE
@@ -355,13 +409,21 @@ public class EvaluationQuestionUI : MonoBehaviour
 
             // Display question texts.
             txtQuestionNumber.text =
-                $"Pregunta {question.question_number}";
+                GameLanguage.Choose(
+                    $"Pregunta {question.question_number}",
+                    $"Question {question.question_number}");
 
             txtLevel.text =
-                $"Nivel {question.level}";
+                GameLanguage.Choose(
+                    $"Nivel {question.level}",
+                    $"Level {question.level}");
 
+            int localizedIndex = question.question_number - 1;
             txtQuestion.text =
-                question.question_text;
+                GameLanguage.IsEnglish &&
+                localizedIndex < EnglishQuestionTexts.Length
+                    ? EnglishQuestionTexts[localizedIndex]
+                    : question.question_text;
 
             // Display options in fixed A-D order.
             for (int i = 0; i < OptionCount; i++)

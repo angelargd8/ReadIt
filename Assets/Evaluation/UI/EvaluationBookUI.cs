@@ -15,6 +15,26 @@ using UnityEngine.UI;
 [DisallowMultipleComponent]
 public class EvaluationBookUI : MonoBehaviour
 {
+    private static readonly Dictionary<string, string> EnglishStaticLabels =
+        new Dictionary<string, string>
+        {
+            { "Instrucciones", "Instructions" },
+            { "Evaluación finalizada", "Assessment complete" },
+            { "Regresar", "Back" },
+            { "Regresar menu principal", "Return to main menu" },
+            { "Intentar Nuevamente", "Try again" },
+            { "Finalizar evaluación", "Submit assessment" },
+            { "¿Salir de la evaluación?", "Leave the assessment?" },
+            {
+                "Debes responder todas las preguntas antes de finalizar la evaluación.",
+                "Answer all questions before submitting the assessment."
+            },
+            {
+                "Evaluación registrada correctamente.",
+                "Assessment submitted successfully."
+            }
+        };
+
     // ==================================================
     // PANELS
     // ==================================================
@@ -244,6 +264,7 @@ public class EvaluationBookUI : MonoBehaviour
         }
 
         RegisterButtonEvents();
+        ApplyButtonLabels();
 
         leftQuestionPage.AnswerChanged +=
             HandleAnswerChanged;
@@ -471,6 +492,44 @@ public class EvaluationBookUI : MonoBehaviour
     // BUTTON EVENTS
     // ==================================================
 
+    private void ApplyButtonLabels()
+    {
+        if (!GameLanguage.IsEnglish)
+            return;
+
+        SetButtonLabel(btnStartEvaluation, "Start assessment");
+        SetButtonLabel(btnReturn, "Return to main menu");
+        SetButtonLabel(btnPrevious, "Previous");
+        SetButtonLabel(btnNext, "Next");
+        SetButtonLabel(btnFinish, "Submit assessment");
+        SetButtonLabel(btnReturnToHub, "Return to main menu");
+        SetButtonLabel(btnUnavailableReturn, "Return to main menu");
+        SetButtonLabel(btnRetry, "Try again");
+        SetButtonLabel(btnErrorReturn, "Return to main menu");
+        SetButtonLabel(btnConfirmExit, "Leave assessment");
+        txtCancelExitLabel.text = "Continue assessment";
+
+        foreach (TMP_Text label in GetComponentsInChildren<TMP_Text>(true))
+        {
+            if (EnglishStaticLabels.TryGetValue(label.text, out string english))
+                label.text = english;
+        }
+    }
+
+    private static void SetButtonLabel(Button button, string english)
+    {
+        var label = button.GetComponentInChildren<TMP_Text>(true);
+        if (label == null)
+        {
+            Debug.LogError(
+                $"[EvaluationBookUI] No se encontró texto para el botón {button.name}.",
+                button);
+            return;
+        }
+
+        label.text = english;
+    }
+
     private void RegisterButtonEvents()
     {
         BindButton(
@@ -644,10 +703,11 @@ public class EvaluationBookUI : MonoBehaviour
         if (!initialized)
             return;
 
-        txtLoadingMessage.text =
-            string.IsNullOrWhiteSpace(message)
-            ? "Consultando información de la evaluación."
-            : message;
+        txtLoadingMessage.text = GameLanguage.IsEnglish
+            ? "Loading evaluation..."
+            : string.IsNullOrWhiteSpace(message)
+                ? "Consultando información de la evaluación."
+                : message;
     }
 
     public void SetSubmittingMessage(string message)
@@ -655,11 +715,12 @@ public class EvaluationBookUI : MonoBehaviour
         if (!initialized)
             return;
 
-        txtSubmittingMessage.text =
-            string.IsNullOrWhiteSpace(message)
-            ? "Estamos registrando tus respuestas.\n\n" +
-              "No cierres la evaluación durante este proceso."
-            : message;
+        txtSubmittingMessage.text = GameLanguage.IsEnglish
+            ? "Submitting your answers.\n\nDo not close the evaluation during this process."
+            : string.IsNullOrWhiteSpace(message)
+                ? "Estamos registrando tus respuestas.\n\n" +
+                  "No cierres la evaluación durante este proceso."
+                : message;
     }
 
 
@@ -691,25 +752,44 @@ public class EvaluationBookUI : MonoBehaviour
             return false;
         }
 
-        txtTitle.text = evaluation.title;
+        bool english = GameLanguage.IsEnglish;
+        txtTitle.text = english
+            ? "Frankenstein, Chapter 20: While You Read"
+            : evaluation.title;
 
-        txtDescription.text =
-            evaluation.description ?? string.Empty;
+        txtDescription.text = english
+            ? "Reading comprehension assessment for Chapter 20 of Frankenstein."
+            : evaluation.description ?? string.Empty;
 
         txtDescription.gameObject.SetActive(
-            !string.IsNullOrWhiteSpace(
-                evaluation.description));
+            english ||
+            !string.IsNullOrWhiteSpace(evaluation.description));
 
-        txtInstructions.text =
-            evaluation.instructions;
+        txtInstructions.text = english
+            ? "Read each question carefully.\n\n" +
+              "Select one of the four answer options.\n\n" +
+              "You can move forward and back through the book pages " +
+              "to review or change your answers.\n\n" +
+              "You must answer all 29 questions before submitting " +
+              "the evaluation.\n\n" +
+              "Each correct answer is worth one point.\n\n" +
+              "At the end, you can see your score.\n\n" +
+              "If you leave the evaluation before submitting it, " +
+              "you will lose your selected answers.\n\n" +
+              "When you are ready, press the Start Assessment button."
+            : evaluation.instructions;
 
         txtTotalQuestions.text =
-            $"Preguntas: {evaluation.total_questions}";
+            GameLanguage.Choose(
+                $"Preguntas: {evaluation.total_questions}",
+                $"Questions: {evaluation.total_questions}");
 
         txtAttempts.text =
-            $"Intentos disponibles: " +
-            $"{evaluation.remaining_attempts}/" +
-            $"{evaluation.max_attempts}";
+            GameLanguage.Choose(
+                $"Intentos disponibles: {evaluation.remaining_attempts}/" +
+                $"{evaluation.max_attempts}",
+                $"Attempts available: {evaluation.remaining_attempts}/" +
+                $"{evaluation.max_attempts}");
 
         // Reset the presentation of any previous attempt.
         ResetSpread();
@@ -920,39 +1000,46 @@ public class EvaluationBookUI : MonoBehaviour
 
     private void RefreshProgressTexts()
     {
-        txtProgress.text =
-            $"Respondidas: {answeredQuestions}/" +
-            $"{totalQuestions}\n" +
-            $"Vista {currentView} de {totalViews}";
+        txtProgress.text = GameLanguage.Choose(
+            $"Respondidas: {answeredQuestions}/{totalQuestions}\n" +
+            $"Vista {currentView} de {totalViews}",
+            $"Answered: {answeredQuestions}/{totalQuestions}\n" +
+            $"Page {currentView} of {totalViews}");
 
-        txtFinishProgress.text =
-            $"Preguntas respondidas: " +
-            $"{answeredQuestions}/{totalQuestions}";
+        txtFinishProgress.text = GameLanguage.Choose(
+            $"Preguntas respondidas: {answeredQuestions}/{totalQuestions}",
+            $"Questions answered: {answeredQuestions}/{totalQuestions}");
 
         int remainingQuestions =
             totalQuestions - answeredQuestions;
 
         if (remainingQuestions == 0)
         {
-            txtFinishMessage.text =
+            txtFinishMessage.text = GameLanguage.Choose(
                 "Has respondido todas las preguntas.\n\n" +
                 "Puedes revisar tus respuestas antes " +
-                "de finalizar la evaluación.";
+                "de finalizar la evaluación.",
+                "You have answered all the questions.\n\n" +
+                "You can review your answers before submitting.");
         }
         else if (remainingQuestions == 1)
         {
-            txtFinishMessage.text =
+            txtFinishMessage.text = GameLanguage.Choose(
                 "Todavía falta una pregunta por responder.\n\n" +
                 "Puedes regresar a las páginas anteriores " +
-                "para completar o revisar tus respuestas.";
+                "para completar o revisar tus respuestas.",
+                "One question is still unanswered.\n\n" +
+                "You can go back to complete or review your answers.");
         }
         else
         {
-            txtFinishMessage.text =
+            txtFinishMessage.text = GameLanguage.Choose(
                 $"Todavía faltan {remainingQuestions} " +
                 "preguntas por responder.\n\n" +
                 "Puedes regresar a las páginas anteriores " +
-                "para completar o revisar tus respuestas.";
+                "para completar o revisar tus respuestas.",
+                $"{remainingQuestions} questions are still unanswered.\n\n" +
+                "You can go back to complete or review your answers.");
         }
     }
 
@@ -989,7 +1076,9 @@ public class EvaluationBookUI : MonoBehaviour
         }
 
         txtResultEvaluation.text =
-            evaluationTitle;
+            GameLanguage.IsEnglish
+                ? "Frankenstein, Chapter 20: While You Read"
+                : evaluationTitle;
 
         txtScore.text =
             $"{result.score} / {result.total_questions}";
@@ -1006,10 +1095,14 @@ public class EvaluationBookUI : MonoBehaviour
                 CultureInfo.InvariantCulture) + " %";
 
         txtAttemptNumber.text =
-            $"Intento {result.attempt_number}";
+            GameLanguage.Choose(
+                $"Intento {result.attempt_number}",
+                $"Attempt {result.attempt_number}");
 
         txtSavedConfirmation.text =
-            "Evaluación registrada correctamente.";
+            GameLanguage.Choose(
+                "Evaluación registrada correctamente.",
+                "Assessment submitted successfully.");
 
         txtSavedConfirmation.gameObject.SetActive(true);
 
@@ -1033,7 +1126,9 @@ public class EvaluationBookUI : MonoBehaviour
 
         txtUnavailableMessage.text =
             string.IsNullOrWhiteSpace(message)
-            ? "Esta evaluación no está disponible actualmente."
+            ? GameLanguage.Choose(
+                "Esta evaluación no está disponible actualmente.",
+                "This evaluation is not currently available.")
             : message;
 
         bool showAttempts =
@@ -1048,10 +1143,11 @@ public class EvaluationBookUI : MonoBehaviour
 
         if (showAttempts)
         {
-            txtUnavailableAttempts.text =
-                $"Intentos disponibles: " +
-                $"{remainingAttempts.Value}/" +
-                $"{maxAttempts.Value}";
+            txtUnavailableAttempts.text = GameLanguage.Choose(
+                $"Intentos disponibles: {remainingAttempts.Value}/" +
+                $"{maxAttempts.Value}",
+                $"Attempts available: {remainingAttempts.Value}/" +
+                $"{maxAttempts.Value}");
         }
         else
         {
@@ -1073,7 +1169,9 @@ public class EvaluationBookUI : MonoBehaviour
 
         txtErrorMessage.text =
             string.IsNullOrWhiteSpace(message)
-            ? "No se pudo completar la operación."
+            ? GameLanguage.Choose(
+                "No se pudo completar la operación.",
+                "The operation could not be completed.")
             : message;
 
         retryAllowed = allowRetry;
@@ -1110,10 +1208,13 @@ public class EvaluationBookUI : MonoBehaviour
 
         txtExitMessage.text = message;
 
-        txtCancelExitLabel.text =
-            string.IsNullOrWhiteSpace(cancelLabel)
-            ? "Cancelar"
-            : cancelLabel;
+        txtCancelExitLabel.text = GameLanguage.IsEnglish
+            ? currentState == EvaluationState.Error
+                ? "Return to error"
+                : "Continue assessment"
+            : string.IsNullOrWhiteSpace(cancelLabel)
+                ? "Cancelar"
+                : cancelLabel;
 
         exitConfirmationOpen = true;
 
