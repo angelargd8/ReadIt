@@ -1,0 +1,267 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using Game.Presentation.Effects;
+using TMPro;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+[DisallowMultipleComponent]
+public sealed class DiscussionGame : MonoBehaviour
+{
+    [Serializable]
+    private class Turn
+    {
+        public bool shakeCreature;
+        [TextArea] public string[] messages;
+        [TextArea] public string[] fragments;
+    }
+
+    [SerializeField] private Image background;
+    [SerializeField] private ScreenShake creature;
+    [SerializeField] private RectTransform leftBox;
+    [SerializeField] private RectTransform rightBox;
+    [SerializeField] private RectTransform fragmentArea;
+    [SerializeField] private RectTransform answerRow;
+    [SerializeField] private RectTransform bankRow;
+    [SerializeField] private RectTransform[] answerSlots;
+    [SerializeField] private RectTransform[] bankPieces;
+    [SerializeField] private TMP_Text instruction;
+    [SerializeField] private Turn[] turns;
+
+    private readonly List<RectTransform> messages = new List<RectTransform>();
+    private readonly List<RectTransform> slots = new List<RectTransform>();
+    private readonly List<DiscussionFragment> pieces = new List<DiscussionFragment>();
+    private Vector2 discussionAnchor;
+    private DiscussionFragment dragged;
+    private bool solved;
+    private bool advance;
+    private bool fragmentAreaShown;
+    private const string Prompt = "Arrastra los fragmentos a los espacios en orden.";
+
+    private void Awake()
+    {
+        leftBox.gameObject.SetActive(false);
+        rightBox.gameObject.SetActive(false);
+        fragmentArea.gameObject.SetActive(false);
+        discussionAnchor = background.rectTransform.anchorMin;
+        background.rectTransform.anchorMin = Vector2.zero;
+        var button = rightBox.gameObject.AddComponent<Button>();
+        button.transition = Selectable.Transition.None;
+        button.onClick.AddListener(() => advance = true);
+    }
+
+    private IEnumerator Start()
+    {
+        while (SceneManager.GetSceneByName(SceneFlowManager.LoadingScene).IsValid()) yield return null;
+        yield return new WaitForSecondsRealtime(2f);
+        background.rectTransform.anchorMin = discussionAnchor;
+        for (int i = 0; i < turns.Length; i++)
+        {
+            var turn = turns[i];
+            int offset = 0;
+            while (offset < turn.fragments.Length)
+            {
+                rightBox.gameObject.SetActive(false);
+                int remaining = turn.fragments.Length - offset;
+                int pages = Mathf.CeilToInt(remaining / 4f);
+                int count = Mathf.CeilToInt((float)remaining / pages);
+                BuildAnswer(turn, offset, count);
+                if (offset == 0)
+                {
+                    yield return Speak(turn);
+                    if (!fragmentAreaShown) yield return RevealFragmentArea();
+                }
+                while (!solved) yield return null;
+                yield return SendAnswer();
+                offset += count;
+                if (i == turns.Length - 1 && offset == turn.fragments.Length) yield break;
+
+                float readingTime = Mathf.Max(2.5f, rightBox.GetComponentInChildren<TMP_Text>().text.Length / 15f);
+                for (float t = 0f; t < readingTime && !advance; t += Time.unscaledDeltaTime)
+                    yield return null;
+            }
+        }
+    }
+
+    private IEnumerator RevealFragmentArea()
+    {
+        Canvas.ForceUpdateCanvases();
+        Vector2 restPosition = fragmentArea.anchoredPosition;
+        float distance = fragmentArea.rect.height;
+        fragmentArea.anchoredPosition = restPosition + Vector2.down * distance;
+        fragmentArea.gameObject.SetActive(true);
+
+        const float duration = 0.7f;
+        for (float elapsed = 0f; elapsed < duration; elapsed += Time.unscaledDeltaTime)
+        {
+            float progress = Mathf.SmoothStep(0f, 1f, elapsed / duration);
+            fragmentArea.anchoredPosition =
+                Vector2.Lerp(restPosition + Vector2.down * distance, restPosition, progress);
+            yield return null;
+        }
+
+        fragmentArea.anchoredPosition = restPosition;
+        fragmentAreaShown = true;
+    }
+
+    private IEnumerator Speak(Turn turn)
+    {
+        if (turn.shakeCreature) creature.PlayContinuous();
+        for (int j = 0; j < turn.messages.Length; j++)
+        {
+            yield return ShowMessage(turn.messages[j], j, turn.messages.Length);
+            if (j + 1 < turn.messages.Length) yield return new WaitForSecondsRealtime(0.16f);
+        }
+        creature.StopShake();
+    }
+
+    private IEnumerator ShowMessage(string text, int index, int count)
+    {
+        var box = Instantiate(leftBox, transform);
+        float height = Mathf.Min(0.21f, 0.63f / count);
+        float top = 0.97f - index * height;
+        float pressure = count == 1 ? 0.5f : (float)index / (count - 1);
+        float left = 0.12f + index * 0.018f;
+        Fit(box, new Vector2(left, top - height + 0.004f),
+            new Vector2(left + Mathf.Lerp(0.47f, 0.74f, pressure), top));
+        ConfigureLabel(box, text, true, Mathf.Lerp(34f, 44f, pressure));
+        messages.Add(box);
+        box.localScale = Vector3.one * 0.35f;
+        box.gameObject.SetActive(true);
+        for (float t = 0; t < 0.18f; t += Time.unscaledDeltaTime)
+        {
+            box.localScale = Vector3.one * Mathf.SmoothStep(0.35f, 1f, t / 0.18f);
+            yield return null;
+        }
+        box.localScale = Vector3.one;
+    }
+
+    private static void Fit(RectTransform rect, Vector2 min, Vector2 max)
+    {
+        rect.anchorMin = min;
+        rect.anchorMax = max;
+        rect.offsetMin = rect.offsetMax = Vector2.zero;
+    }
+
+    private static TMP_Text ConfigureLabel(RectTransform box, string text, bool speech, float maxSize)
+    {
+        var label = box.GetComponentInChildren<TMP_Text>(true);
+        Fit(label.rectTransform, new Vector2(0.065f, speech ? 0.28f : 0.1f), new Vector2(0.935f, 0.90f));
+        label.alignment = TextAlignmentOptions.Center;
+        label.enableAutoSizing = true;
+        label.fontSizeMin = 18f;
+        label.fontSizeMax = maxSize;
+        label.raycastTarget = false;
+        label.text = text;
+        return label;
+    }
+
+    private void BuildAnswer(Turn turn, int offset, int count)
+    {
+        solved = false;
+        instruction.text = Prompt;
+        instruction.gameObject.SetActive(true);
+        var order = new int[count];
+        for (int i = 0; i < answerSlots.Length; i++)
+        {
+            var slot = answerSlots[i];
+            slot.gameObject.SetActive(i < count);
+            bankPieces[i].gameObject.SetActive(i < count);
+            if (i >= count) continue;
+            order[i] = i;
+            slots.Add(slot);
+        }
+        for (int i = count - 1; i > 0; i--)
+        {
+            int j = UnityEngine.Random.Range(0, i + 1);
+            (order[i], order[j]) = (order[j], order[i]);
+        }
+        bool shuffled = false;
+        for (int i = 0; i < count; i++)
+            if (order[i] != i) shuffled = true;
+        if (count > 1 && !shuffled)
+            (order[0], order[1]) = (order[1], order[0]);
+
+        for (int i = 0; i < count; i++)
+        {
+            PositionPiece(slots[i], i, true);
+            int index = order[i];
+            var rect = bankPieces[i];
+            string text = turn.fragments[offset + index];
+            rect.GetComponentInChildren<TMP_Text>().text = text;
+            var piece = rect.GetComponent<DiscussionFragment>();
+            piece.SetUp(this, index, i, text);
+            pieces.Add(piece);
+        }
+    }
+
+    internal void PositionPiece(RectTransform rect, int index, bool inAnswer)
+    {
+        float width = Mathf.Min(0.36f, 0.94f / slots.Count);
+        float x = (1f - width * slots.Count) * 0.5f + width * index;
+        rect.SetParent(inAnswer ? answerRow : bankRow, false);
+        rect.localScale = Vector3.one;
+        Fit(rect, new Vector2(x + 0.004f, 0f), new Vector2(x + width - 0.004f, 1f));
+        if (inAnswer && rect.TryGetComponent<DiscussionFragment>(out _)) rect.SetAsLastSibling();
+    }
+
+    internal bool BeginDrag(DiscussionFragment piece)
+    {
+        if (solved || dragged != null) return false;
+        dragged = piece;
+        return true;
+    }
+
+    internal void Drop(DiscussionFragment piece, Vector2 point, Camera camera)
+    {
+        if (dragged != piece) return;
+        dragged = null;
+        int target = slots.FindIndex(s => RectTransformUtility.RectangleContainsScreenPoint(s, point, camera));
+        if (target >= 0)
+        {
+            var displaced = pieces.Find(p => p != piece && p.Slot == target);
+            if (displaced != null) displaced.Place(piece.Slot);
+            piece.Place(target);
+        }
+        else
+        {
+            bool inBank = RectTransformUtility.RectangleContainsScreenPoint(bankRow, point, camera);
+            piece.Place(inBank ? -1 : piece.Slot);
+        }
+        solved = pieces.TrueForAll(p => p.Slot == p.AnswerIndex);
+        instruction.text = pieces.TrueForAll(p => p.Slot >= 0) && !solved
+            ? "Cambia de lugar los fragmentos para completar la respuesta." : Prompt;
+    }
+
+    private IEnumerator SendAnswer()
+    {
+        advance = false;
+        foreach (var box in messages) Destroy(box.gameObject);
+        messages.Clear();
+        foreach (var slot in slots) slot.gameObject.SetActive(false);
+        slots.Clear();
+        instruction.gameObject.SetActive(false);
+
+        pieces.Sort((a, b) => a.Slot.CompareTo(b.Slot));
+        var label = ConfigureLabel(rightBox, string.Join(" ", pieces.ConvertAll(p => p.Text)), true, 46f);
+        rightBox.gameObject.SetActive(true);
+        label.enabled = false;
+        var origins = pieces.ConvertAll(p => p.transform.localPosition);
+        for (float t = 0; t < 0.33f; t += Time.unscaledDeltaTime)
+        {
+            float u = Mathf.SmoothStep(0f, 1f, t / 0.33f);
+            for (int i = 0; i < pieces.Count; i++)
+            {
+                var piece = pieces[i].transform;
+                piece.localPosition = Vector3.Lerp(origins[i], piece.parent.InverseTransformPoint(rightBox.position), u);
+                piece.localScale = Vector3.one * (1f - u);
+            }
+            yield return null;
+        }
+        foreach (var piece in pieces) piece.gameObject.SetActive(false);
+        pieces.Clear();
+        label.enabled = true;
+    }
+}
