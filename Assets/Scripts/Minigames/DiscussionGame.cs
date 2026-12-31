@@ -21,6 +21,8 @@ public sealed class DiscussionGame : MonoBehaviour
     }
 
     [SerializeField] private ScreenShake creature;
+    [SerializeField] private RectTransform victor;
+    [SerializeField] private Button buttonJump;
     [SerializeField] private RectTransform leftBox;
     [SerializeField] private RectTransform rightBox;
     [SerializeField] private RectTransform fragmentArea;
@@ -45,6 +47,8 @@ public sealed class DiscussionGame : MonoBehaviour
         leftBox.gameObject.SetActive(false);
         rightBox.gameObject.SetActive(false);
         fragmentArea.gameObject.SetActive(false);
+        buttonJump.gameObject.SetActive(false);
+        buttonJump.onClick.AddListener(() => advance = true);
         var button = rightBox.gameObject.AddComponent<Button>();
         button.transition = Selectable.Transition.None;
         button.onClick.AddListener(() => advance = true);
@@ -56,6 +60,11 @@ public sealed class DiscussionGame : MonoBehaviour
         for (int i = 0; i < turns.Length; i++)
         {
             var turn = turns[i];
+            if (i == turns.Length - 1)
+            {
+                yield return PlayFinalTurn(turn);
+                yield break;
+            }
             string[] fragments = GetFragments(turn);
             int offset = 0;
             while (offset < fragments.Length)
@@ -74,13 +83,65 @@ public sealed class DiscussionGame : MonoBehaviour
                 while (!solved) yield return null;
                 yield return SendAnswer();
                 offset += count;
-                if (i == turns.Length - 1 && offset == fragments.Length) yield break;
-
-                float readingTime = Mathf.Max(2.5f, rightBox.GetComponentInChildren<TMP_Text>().text.Length / 15f);
-                for (float t = 0f; t < readingTime && !advance; t += Time.unscaledDeltaTime)
-                    yield return null;
+                yield return WaitForReply();
             }
         }
+    }
+
+    private IEnumerator PlayFinalTurn(Turn turn)
+    {
+        rightBox.gameObject.SetActive(false);
+        fragmentArea.gameObject.SetActive(false);
+        yield return Speak(turn);
+
+        advance = false;
+        buttonJump.GetComponentInChildren<TMP_Text>(true).text = GameLanguage.Choose("Saltar", "Jump");
+        buttonJump.gameObject.SetActive(true);
+        while (!advance) yield return null;
+
+        buttonJump.gameObject.SetActive(false);
+        ClearMessages();
+        ConfigureLabel(rightBox, string.Join(" ", GetFragments(turn)), true, 46f);
+        rightBox.gameObject.SetActive(true);
+        advance = false;
+        yield return WaitForReply();
+
+        rightBox.gameObject.SetActive(false);
+        yield return PlayChase();
+    }
+
+    private IEnumerator WaitForReply()
+    {
+        float readingTime = Mathf.Max(2.5f, rightBox.GetComponentInChildren<TMP_Text>().text.Length / 15f);
+        for (float t = 0f; t < readingTime && !advance; t += Time.unscaledDeltaTime)
+            yield return null;
+    }
+
+    private IEnumerator PlayChase()
+    {
+        var escaping = (RectTransform)creature.transform;
+        Vector2 start = escaping.anchoredPosition;
+        Vector2 exit = start + Vector2.right * (escaping.rect.width + 8f);
+        const float headStart = 0.18f;
+        const float pursuit = 0.70f;
+        for (float t = 0f; t < headStart + pursuit; t += Time.unscaledDeltaTime)
+        {
+            escaping.anchoredPosition = Vector2.Lerp(start, exit, Mathf.SmoothStep(0f, 1f, t / 0.55f));
+            SetVictorPosition(Mathf.SmoothStep(0f, 1f, (t - headStart) / pursuit));
+            yield return null;
+        }
+        escaping.anchoredPosition = exit;
+        escaping.gameObject.SetActive(false);
+        SetVictorPosition(1f);
+        victor.gameObject.AddComponent<ScreenShake>().PlayShake(0.28f, 4f);
+    }
+
+    private void SetVictorPosition(float progress)
+    {
+        // Move from left-aligned to right-aligned while keeping the portrait inside the frame.
+        victor.anchorMin = new Vector2(progress, victor.anchorMin.y);
+        victor.anchorMax = new Vector2(progress, victor.anchorMax.y);
+        victor.pivot = new Vector2(progress, victor.pivot.y);
     }
 
     private IEnumerator RevealFragmentArea()
@@ -266,11 +327,16 @@ public sealed class DiscussionGame : MonoBehaviour
             : GameLanguage.Choose(Prompt, EnglishPrompt);
     }
 
+    private void ClearMessages()
+    {
+        foreach (var box in messages) Destroy(box.gameObject);
+        messages.Clear();
+    }
+
     private IEnumerator SendAnswer()
     {
         advance = false;
-        foreach (var box in messages) Destroy(box.gameObject);
-        messages.Clear();
+        ClearMessages();
         foreach (var slot in slots) slot.gameObject.SetActive(false);
         slots.Clear();
         instruction.gameObject.SetActive(false);
