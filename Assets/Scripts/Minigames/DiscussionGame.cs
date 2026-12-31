@@ -18,7 +18,6 @@ public sealed class DiscussionGame : MonoBehaviour
         [TextArea] public string[] fragments;
     }
 
-    [SerializeField] private Image background;
     [SerializeField] private ScreenShake creature;
     [SerializeField] private RectTransform leftBox;
     [SerializeField] private RectTransform rightBox;
@@ -33,11 +32,9 @@ public sealed class DiscussionGame : MonoBehaviour
     private readonly List<RectTransform> messages = new List<RectTransform>();
     private readonly List<RectTransform> slots = new List<RectTransform>();
     private readonly List<DiscussionFragment> pieces = new List<DiscussionFragment>();
-    private Vector2 discussionAnchor;
     private DiscussionFragment dragged;
     private bool solved;
     private bool advance;
-    private bool fragmentAreaShown;
     private const string Prompt = "Arrastra los fragmentos a los espacios en orden.";
 
     private void Awake()
@@ -45,8 +42,6 @@ public sealed class DiscussionGame : MonoBehaviour
         leftBox.gameObject.SetActive(false);
         rightBox.gameObject.SetActive(false);
         fragmentArea.gameObject.SetActive(false);
-        discussionAnchor = background.rectTransform.anchorMin;
-        background.rectTransform.anchorMin = Vector2.zero;
         var button = rightBox.gameObject.AddComponent<Button>();
         button.transition = Selectable.Transition.None;
         button.onClick.AddListener(() => advance = true);
@@ -55,8 +50,6 @@ public sealed class DiscussionGame : MonoBehaviour
     private IEnumerator Start()
     {
         while (SceneManager.GetSceneByName(SceneFlowManager.LoadingScene).IsValid()) yield return null;
-        yield return new WaitForSecondsRealtime(2f);
-        background.rectTransform.anchorMin = discussionAnchor;
         for (int i = 0; i < turns.Length; i++)
         {
             var turn = turns[i];
@@ -64,6 +57,7 @@ public sealed class DiscussionGame : MonoBehaviour
             while (offset < turn.fragments.Length)
             {
                 rightBox.gameObject.SetActive(false);
+                if (offset == 0) fragmentArea.gameObject.SetActive(false);
                 int remaining = turn.fragments.Length - offset;
                 int pages = Mathf.CeilToInt(remaining / 4f);
                 int count = Mathf.CeilToInt((float)remaining / pages);
@@ -71,7 +65,7 @@ public sealed class DiscussionGame : MonoBehaviour
                 if (offset == 0)
                 {
                     yield return Speak(turn);
-                    if (!fragmentAreaShown) yield return RevealFragmentArea();
+                    yield return RevealFragmentArea();
                 }
                 while (!solved) yield return null;
                 yield return SendAnswer();
@@ -103,13 +97,27 @@ public sealed class DiscussionGame : MonoBehaviour
         }
 
         fragmentArea.anchoredPosition = restPosition;
-        fragmentAreaShown = true;
     }
 
     private IEnumerator Speak(Turn turn)
     {
         if (turn.shakeCreature) creature.PlayContinuous();
-        for (int j = 0; j < turn.messages.Length; j++)
+        bool splitFourMessages = turn.messages.Length == 4;
+        int firstBatchCount = splitFourMessages ? 2 : turn.messages.Length;
+        for (int j = 0; j < firstBatchCount; j++)
+        {
+            yield return ShowMessage(turn.messages[j], j, firstBatchCount, splitFourMessages);
+            if (j + 1 < firstBatchCount) yield return new WaitForSecondsRealtime(0.16f);
+        }
+
+        if (splitFourMessages)
+        {
+            yield return new WaitForSecondsRealtime(6f);
+            for (int j = 0; j < firstBatchCount; j++)
+                LayoutMessage(messages[j], turn.messages[j], j, turn.messages.Length, false);
+        }
+
+        for (int j = firstBatchCount; j < turn.messages.Length; j++)
         {
             yield return ShowMessage(turn.messages[j], j, turn.messages.Length);
             if (j + 1 < turn.messages.Length) yield return new WaitForSecondsRealtime(0.16f);
@@ -117,16 +125,10 @@ public sealed class DiscussionGame : MonoBehaviour
         creature.StopShake();
     }
 
-    private IEnumerator ShowMessage(string text, int index, int count)
+    private IEnumerator ShowMessage(string text, int index, int count, bool large = false)
     {
         var box = Instantiate(leftBox, transform);
-        float height = Mathf.Min(0.21f, 0.63f / count);
-        float top = 0.97f - index * height;
-        float pressure = count == 1 ? 0.5f : (float)index / (count - 1);
-        float left = 0.12f + index * 0.018f;
-        Fit(box, new Vector2(left, top - height + 0.004f),
-            new Vector2(left + Mathf.Lerp(0.47f, 0.74f, pressure), top));
-        ConfigureLabel(box, text, true, Mathf.Lerp(34f, 44f, pressure));
+        LayoutMessage(box, text, index, count, large);
         messages.Add(box);
         box.localScale = Vector3.one * 0.35f;
         box.gameObject.SetActive(true);
@@ -136,6 +138,21 @@ public sealed class DiscussionGame : MonoBehaviour
             yield return null;
         }
         box.localScale = Vector3.one;
+    }
+
+    private static void LayoutMessage(RectTransform box, string text, int index, int count, bool large)
+    {
+        float height = Mathf.Min(0.21f, 0.63f / count);
+        if (large) height = 0.24f;
+        float top = 0.97f - index * height;
+        float pressure = count == 1 ? 0.5f : (float)index / (count - 1);
+        float left = 0.12f + index * 0.018f;
+        float width = large
+            ? Mathf.Lerp(0.64f, 0.78f, pressure)
+            : Mathf.Lerp(0.47f, 0.74f, pressure);
+        Fit(box, new Vector2(left, top - height + 0.004f),
+            new Vector2(left + width, top));
+        ConfigureLabel(box, text, true, Mathf.Lerp(34f, 44f, pressure));
     }
 
     private static void Fit(RectTransform rect, Vector2 min, Vector2 max)

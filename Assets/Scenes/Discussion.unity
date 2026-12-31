@@ -132,6 +132,10 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 1626746721726643923, guid: 8fdbc4200a1f38a4fa85cdf8403c83ce, type: 3}
+      propertyPath: m_fontSize
+      value: 28
+      objectReference: {fileID: 0}
+    - target: {fileID: 1626746721726643923, guid: 8fdbc4200a1f38a4fa85cdf8403c83ce, type: 3}
       propertyPath: m_fontColor.b
       value: 1
       objectReference: {fileID: 0}
@@ -154,6 +158,10 @@ PrefabInstance:
     - target: {fileID: 1626746721726643923, guid: 8fdbc4200a1f38a4fa85cdf8403c83ce, type: 3}
       propertyPath: m_enableAutoSizing
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1626746721726643923, guid: 8fdbc4200a1f38a4fa85cdf8403c83ce, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 2971867515336903845, guid: 8fdbc4200a1f38a4fa85cdf8403c83ce, type: 3}
       propertyPath: m_Color.b
@@ -333,6 +341,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1626746721726643923, guid: 8fdbc4200a1f38a4fa85cdf8403c83ce, type: 3}
+      propertyPath: m_fontSize
+      value: 28
+      objectReference: {fileID: 0}
+    - target: {fileID: 1626746721726643923, guid: 8fdbc4200a1f38a4fa85cdf8403c83ce, type: 3}
       propertyPath: m_fontColor.b
       value: 1
       objectReference: {fileID: 0}
@@ -355,6 +367,10 @@ PrefabInstance:
     - target: {fileID: 1626746721726643923, guid: 8fdbc4200a1f38a4fa85cdf8403c83ce, type: 3}
       propertyPath: m_enableAutoSizing
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1626746721726643923, guid: 8fdbc4200a1f38a4fa85cdf8403c83ce, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 2971867515336903845, guid: 8fdbc4200a1f38a4fa85cdf8403c83ce, type: 3}
       propertyPath: m_Color.b
@@ -608,7 +624,7 @@ GameObject:
   - component: {fileID: 562581816}
   - component: {fileID: 562581815}
   m_Layer: 5
-  m_Name: Victor
+  m_Name: Creature
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -766,6 +782,10 @@ PrefabInstance:
     - target: {fileID: 1626746721726643923, guid: 8fdbc4200a1f38a4fa85cdf8403c83ce, type: 3}
       propertyPath: m_text
       value: "S\xED, rompo"
+      objectReference: {fileID: 0}
+    - target: {fileID: 1626746721726643923, guid: 8fdbc4200a1f38a4fa85cdf8403c83ce, type: 3}
+      propertyPath: m_fontSize
+      value: 34
       objectReference: {fileID: 0}
     - target: {fileID: 1626746721726643923, guid: 8fdbc4200a1f38a4fa85cdf8403c83ce, type: 3}
       propertyPath: m_fontSizeMax
@@ -1137,11 +1157,11 @@ RectTransform:
   - {fileID: 562581814}
   m_Father: {fileID: 1915500360}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0.38, y: 1}
+  m_AnchorMin: {x: 1, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0, y: 0}
+  m_SizeDelta: {x: 715, y: 0}
+  m_Pivot: {x: 1, y: 0.5}
 --- !u!114 &925882150
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1155,7 +1175,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Presentation.Effects.ScreenShake
   duration: 0.45
-  intensity: 9
+  intensity: 4
   horizontal: 1
   vertical: 1
 --- !u!224 &991939198 stripped
@@ -1316,6 +1336,10 @@ PrefabInstance:
     - target: {fileID: 1626746721726643923, guid: 8fdbc4200a1f38a4fa85cdf8403c83ce, type: 3}
       propertyPath: m_text
       value: "\xA1Vete!"
+      objectReference: {fileID: 0}
+    - target: {fileID: 1626746721726643923, guid: 8fdbc4200a1f38a4fa85cdf8403c83ce, type: 3}
+      propertyPath: m_fontSize
+      value: 34
       objectReference: {fileID: 0}
     - target: {fileID: 1626746721726643923, guid: 8fdbc4200a1f38a4fa85cdf8403c83ce, type: 3}
       propertyPath: m_fontSizeMax
@@ -1506,7 +1530,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4291817727
   m_fontColor: {r: 1, g: 0.94, b: 0.81, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -1519,7 +1543,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -1627,11 +1651,11 @@ RectTransform:
   - {fileID: 461418320}
   m_Father: {fileID: 1915500360}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.62, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 1, y: 0}
+  m_SizeDelta: {x: 730, y: 0}
+  m_Pivot: {x: 0, y: 0.5}
 --- !u!1 &1915500359
 GameObject:
   m_ObjectHideFlags: 0
@@ -1662,8 +1686,8 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1792143354}
   - {fileID: 925882149}
+  - {fileID: 1792143354}
   m_Father: {fileID: 1963442418}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.34}
@@ -1867,7 +1891,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07cc7770aaf348a886764f3ec1e87960, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DiscussionGame
-  background: {fileID: 1915500361}
   creature: {fileID: 925882150}
   leftBox: {fileID: 651195067}
   rightBox: {fileID: 1319428778}
@@ -1921,10 +1944,14 @@ MonoBehaviour:
     messages:
     - Recuerda que tengo poder.
     fragments:
-    - Tus amenazas no pueden inducirme
-    - a cometer una maldad.
-    - "Solo me reafirman en mi decisi\xF3n"
-    - "de no crearte una compa\xF1era de vicios."
+    - Tus amenazas
+    - no pueden inducirme
+    - a cometer
+    - una maldad.
+    - Solo me reafirman
+    - "en mi decisi\xF3n"
+    - de no crearte
+    - "una compa\xF1era de vicios."
   - shakeCreature: 0
     messages:
     - "Te crees desdichado, pero puedo hacerte tan miserable que hasta la luz del
@@ -2164,6 +2191,10 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 1626746721726643923, guid: 8fdbc4200a1f38a4fa85cdf8403c83ce, type: 3}
+      propertyPath: m_fontSize
+      value: 28
+      objectReference: {fileID: 0}
+    - target: {fileID: 1626746721726643923, guid: 8fdbc4200a1f38a4fa85cdf8403c83ce, type: 3}
       propertyPath: m_fontColor.b
       value: 1
       objectReference: {fileID: 0}
@@ -2186,6 +2217,10 @@ PrefabInstance:
     - target: {fileID: 1626746721726643923, guid: 8fdbc4200a1f38a4fa85cdf8403c83ce, type: 3}
       propertyPath: m_enableAutoSizing
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1626746721726643923, guid: 8fdbc4200a1f38a4fa85cdf8403c83ce, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 2971867515336903845, guid: 8fdbc4200a1f38a4fa85cdf8403c83ce, type: 3}
       propertyPath: m_Color.b
@@ -2346,6 +2381,10 @@ PrefabInstance:
       value: Has destruido la obra que comenzaste.
       objectReference: {fileID: 0}
     - target: {fileID: 5736430917242996951, guid: 1a50ebb0b9922c04e8727acaf013e58e, type: 3}
+      propertyPath: m_fontSize
+      value: 34
+      objectReference: {fileID: 0}
+    - target: {fileID: 5736430917242996951, guid: 1a50ebb0b9922c04e8727acaf013e58e, type: 3}
       propertyPath: m_fontSizeMax
       value: 34
       objectReference: {fileID: 0}
@@ -2453,6 +2492,10 @@ PrefabInstance:
     - target: {fileID: 1626746721726643923, guid: 8fdbc4200a1f38a4fa85cdf8403c83ce, type: 3}
       propertyPath: m_text
       value: mi promesa.
+      objectReference: {fileID: 0}
+    - target: {fileID: 1626746721726643923, guid: 8fdbc4200a1f38a4fa85cdf8403c83ce, type: 3}
+      propertyPath: m_fontSize
+      value: 34
       objectReference: {fileID: 0}
     - target: {fileID: 1626746721726643923, guid: 8fdbc4200a1f38a4fa85cdf8403c83ce, type: 3}
       propertyPath: m_fontSizeMax
